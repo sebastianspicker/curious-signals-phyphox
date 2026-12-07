@@ -1,5 +1,7 @@
 # Known issues in the Curious Signals alpha
 
+> Written for alpha testers before the repository was archived. The limitations below still apply; no fixes will follow.
+
 Thank you for testing. This alpha is meant to find problems, so expect some.
 This page lists what we already know about, what you can do in the meantime,
 and how to tell us about anything new.

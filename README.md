@@ -3,6 +3,8 @@
 [![ci](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/ci.yml)
 [![pages](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/pages.yml/badge.svg)](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/pages.yml)
 
+> **Archived research project.** This repository is no longer maintained and is provided "as is", without warranty or support. It was part of a research project on classroom physics and astronomy experiments with an Arduino Nano 33 BLE Sense and phyphox, including 21 papers. **Alternatives:** [phyphox](https://phyphox.org/), [Vernier Go Direct](https://www.vernier.com/go-direct), [PASCO wireless sensors](https://www.pasco.com/products/sensors). See [Alternatives](#alternatives).
+
 Plug an original Arduino Nano 33 BLE Sense into a laptop, flash one sketch, and
 read its sensors live in the [phyphox](https://phyphox.org) app on a phone. No
 server, no account, and no mobile app to build.
@@ -12,12 +14,15 @@ server, no account, and no mobile app to build.
 <details>
 <summary>Status and limitations</summary>
 
-Curious Signals is an independent exploratory project combining classroom sensor software,
-experiment drafts and research materials. Developed independently alongside my main
-professional work. The kit and analysis tools are reference implementations for adapting
-experiments to a particular apparatus and teaching context. Draft app, BLE and apparatus
-checks remain outstanding where documented; the research papers retain their own evidence and
-provenance statements.
+**Project status: archived research project.** Curious Signals was part of a research
+project on classroom physics and astronomy experiments with an Arduino Nano 33 BLE Sense
+and phyphox, including 21 papers. It is no longer maintained and is provided "as is".
+The kit and analysis tools are reference implementations; review and test them before
+reuse. Responsibility for adapting them to a particular apparatus and teaching context
+lies with you. Draft app, BLE and apparatus checks remain outstanding where documented.
+The firmware change that re-arms the colour sensor after each read (RGBC on every frame)
+has not been compiled or bench-tested on hardware. The research papers retain their own
+evidence and provenance statements.
 
 **Disclaimer.** Review calibration, acquisition and interpretation limits for each experiment,
 and validate the actual hardware and phyphox setup. Example workflows and lesson measurements
@@ -303,6 +308,16 @@ Know the limits before you build a lesson around it:
 Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the dependency rules
 and the reasoning behind them, [CONTRIBUTING.md](CONTRIBUTING.md) for the
 day-to-day workflows, and [docs/ci.md](docs/ci.md) for what runs in CI.
+
+## Alternatives
+
+These projects are maintained and cover similar classroom sensor experiments.
+
+| Project | What it is | Type | Link |
+| --- | --- | --- | --- |
+| phyphox | Smartphone sensors as physics experiments (RWTH Aachen) | open source | <https://phyphox.org/> |
+| Vernier Go Direct | Wireless and USB classroom science sensors | commercial | <https://www.vernier.com/go-direct> |
+| PASCO wireless sensors | Bluetooth classroom physics sensors | commercial | <https://www.pasco.com/products/sensors> |
 
 ## License
 

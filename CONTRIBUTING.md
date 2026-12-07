@@ -1,5 +1,7 @@
 # Contributing
 
+> **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
+
 Thanks for looking. This is a small set of teaching artifacts, so the most
 useful contributions tend to be corrections, clearer explanations, or a
 genuinely missing capability rather than broad rewrites.
