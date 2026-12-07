@@ -18,11 +18,6 @@ source .venv/bin/activate
 python -m pip install -e '.[dev]'
 ```
 
-The paper pipeline (`make check-papers`, `make papers`) needs Python 3.12 or
-newer, because Python 3.12 changed how `sum()` adds floats and the published
-numbers were computed that way. Add the `papers` extra for PDF assembly:
-`python -m pip install -e '.[dev,papers]'`.
-
 Scientific XML regression fixtures run as part of `make validate` and can also
 be run with `make check-experiment-math`. They exercise actual analysis blocks
 with known physical inputs, invalid values and repeated processing cycles.
@@ -76,15 +71,11 @@ in the same change.
 
 ## Changing an additional draft
 
-Edit `experiments/drafts/<id>.phyphox` and its companion under `docs/drafts/`
-together. Register every file in `docs/drafts/manifest.json`, including its
-actual acquisition type, hardware, source anchors and material limitations.
-Keep the Draft title and category until native and physical validation supports
+Edit `experiments/drafts/<id>.phyphox`. Keep the Draft title and category until native and physical validation supports
 promotion. These files do not pass through the core generator.
 
 ```sh
 make check-drafts
-make bundle-drafts
 ```
 
 The checks evaluate actual XML, including repeated processing, missing inputs,
@@ -92,8 +83,9 @@ calibration domains and Record/Clear behavior. They run within `make validate`.
 Phyphox buttons replace destination buffers; use singleton pending snapshots
 and request-gated analysis when collecting rows. Native arithmetic can produce
 infinity, so a zero-denominator guard alone does not guarantee a NaN. Preserve
-raw data and acquired clocks. See [validation notes](docs/drafts/validation.md)
-for optional full-schema checks and the app/hardware checks still required.
+raw data and acquired clocks. Optional full-schema checks take
+`--rng` and `--sch` for `scripts/check_drafts.py`; app and hardware checks are
+still required.
 
 ## Changing the firmware or the protocol
 

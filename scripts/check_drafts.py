@@ -20,13 +20,13 @@ from curious_signals.phyphox_xml import _data_errors  # noqa: E402
 
 
 def inside(root: Path, name: str, folder: str) -> Path:
-    """Resolve a manifest path while rejecting absolute paths and traversal."""
+    """Resolve a path while rejecting absolute paths and traversal."""
     relative = Path(name)
     if relative.is_absolute() or ".." in relative.parts:
-        raise ValueError(f"Unsafe manifest path: {name}")
+        raise ValueError(f"Unsafe path: {name}")
     path = root / relative
     if not path.resolve().is_relative_to((root / folder).resolve()) or not path.is_file():
-        raise ValueError(f"Missing or misplaced manifest artifact: {name}")
+        raise ValueError(f"Missing or misplaced artifact: {name}")
     return path
 
 
@@ -101,34 +101,40 @@ def check_xml(path: Path, entry: dict, contract: dict) -> list[str]:
     return errors
 
 
+FIXTURE_SCRIPTS = (
+    "scripts/check_draft_optics.py",
+    "scripts/check_draft_photometry.py",
+    "scripts/check_draft_mechanics.py",
+    "scripts/check_draft_observations.py",
+    "scripts/check_draft_adapters.py",
+)
+
+
 def check(root: Path, *, fixtures: bool = True) -> dict:
-    catalog = json.loads((root / "docs/drafts/manifest.json").read_text(encoding="utf-8"))
-    entries = catalog["experiments"]
-    if catalog.get("schema_version") != 1 or not entries:
-        raise ValueError("Invalid or empty draft manifest")
+    # Manual observation tools are the drafts without automatic input.
+    entries = []
+    for path in sorted((root / "experiments/drafts").rglob("*.phyphox")):
+        inputs = ET.parse(path).getroot().find("input")
+        manual = inputs is None or not len(inputs)
+        entries.append(
+            {
+                "id": path.stem,
+                "experiment": str(path.relative_to(root)),
+                "acquisition": "manual" if manual else "live",
+            }
+        )
+    catalog = {"experiments": entries}
+    if not entries:
+        raise ValueError("No draft experiments found")
     ids = [entry["id"] for entry in entries]
-    if len(ids) != len(set(ids)) or any(
-        not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", x) for x in ids
-    ):
-        raise ValueError("Duplicate or invalid draft id")
+    if any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", x) for x in ids):
+        raise ValueError("Invalid draft id")
     contract = json.loads((root / "protocol/contract.json").read_text(encoding="utf-8"))
     errors: list[str] = []
     covered = set()
-    manuscripts = set()
     for entry in entries:
-        if entry["acquisition"] not in {"live", "manual", "adapter"}:
-            raise ValueError(f"Unknown acquisition type: {entry['id']}")
-        if not all(entry.get(key) for key in ("title", "hardware", "sources", "limitations")):
-            raise ValueError(f"Incomplete draft metadata: {entry['id']}")
         path = inside(root, entry["experiment"], "experiments/drafts")
-        if path.name != entry["id"] + ".phyphox":
-            raise ValueError(f"Draft id and filename disagree: {entry['id']}")
-        manuscript = inside(root, entry["manuscript"], "docs/drafts")
-        text = manuscript.read_text(encoding="utf-8")
-        if not text.startswith("# ") or "draft" not in text.lower():
-            errors.append(f"{manuscript.name}: missing title or draft status")
         covered.add(path.resolve())
-        manuscripts.add(manuscript.resolve())
         errors.extend(check_xml(path, entry, contract))
     actual = {p.resolve() for p in (root / "experiments/drafts").rglob("*.phyphox")}
     if covered != actual:
@@ -145,7 +151,7 @@ def check(root: Path, *, fixtures: bool = True) -> dict:
         raise ValueError("\n".join(errors))
     if fixtures:
         covered_slugs: list[str] = []
-        for name in catalog["fixture_scripts"]:
+        for name in FIXTURE_SCRIPTS:
             path = inside(root, name, "scripts")
             spec = importlib.util.spec_from_file_location(path.stem, path)
             if spec is None or spec.loader is None:
@@ -154,12 +160,12 @@ def check(root: Path, *, fixtures: bool = True) -> dict:
             spec.loader.exec_module(module)
             module.check(root)
             covered_slugs += module.SLUGS
-        # Fixture scripts hard-code their slugs; they must cover exactly the manifest ids.
+        # Fixture scripts hard-code their slugs; they must cover exactly the draft ids.
         if sorted(covered_slugs) != sorted(ids):
             raise ValueError(
-                f"Fixture slugs differ from manifest ids: {sorted(set(covered_slugs) ^ set(ids))}"
+                f"Fixture slugs differ from draft ids: {sorted(set(covered_slugs) ^ set(ids))}"
             )
-    print(f"Checked {len(entries)} draft experiments and {len(manuscripts)} companion manuscripts.")
+    print(f"Checked {len(entries)} draft experiments.")
     return catalog
 
 

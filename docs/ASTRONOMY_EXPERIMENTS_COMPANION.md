@@ -9,11 +9,6 @@ All of them use English as the root locale and include German and French
 translations; phyphox falls back to the English text on any other device
 language.
 
-For detailed sensor physics, apparatus schematics, calibration procedures,
-measurement models, and worked example-data analyses, see the corresponding
-papers in the [research companion collection](papers/README.md). Acquisition
-and reproduction details are collected in the accompanying documentation.
-
 A few things the files themselves do not settle:
 
 - The SensorTag paths assume the CC2650 SensorTag (BMP280, TMP007 and OPT3001
@@ -166,5 +161,4 @@ Implementation checks follow the official [phyphox analysis semantics](https://p
 [BLE timestamp documentation](https://phyphox.org/docs/file-format/bluetooth-low-energy/)
 and [format validators](https://phyphox.org/docs/reference/validators/).
 The [TMP007 datasheet](https://www.ti.com/lit/ds/sbos685c/sbos685c.pdf) specifies
-the signed temperature words. Sensor physics and the remaining primary
-references are developed in the research companions.
+the signed temperature words.

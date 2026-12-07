@@ -21,8 +21,6 @@ test = [
     "ruff>=0.12,<1.0",
 ]
 browser = ["playwright>=1.58,<2"]
-# Vector-preserving PDF assembly and continuous collection pagination.
-papers = ["PyMuPDF>=1.28.2,<2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -45,5 +43,4 @@ known-first-party = ["curious_signals"]
 # Read by Codacy's Bandit (config-file mode).
 [tool.bandit]
 # B101: asserts are the check mechanism in scripts/ and the analysis self-tests; CI never runs -O.
-# B311: random only seeds simulated sensor noise in example-data/; nothing in this repo is crypto.
-skips = ["B101", "B311"]
+skips = ["B101"]

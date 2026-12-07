@@ -27,20 +27,16 @@ sensor clocks. The focused interpreter covers the modules used by the fixtures;
 it does not replace Android/iOS import or hardware testing.
 
 Validation also runs `scripts/check_drafts.py`: all additional drafts must have
-a companion and metadata entry, valid container/export references and a real
+valid container/export references and a real
 declared acquisition path. Five numerical fixture groups exercise their XML,
 including native button replacement, empty inputs, IEEE nonfinite values,
 calibration gates and repeated capture/clear cycles. Full official RelaxNG and
-Schematron validation is an additional explicit check documented in
-[the draft validation notes](drafts/validation.md); those schemas and lxml are
+Schematron validation is an additional explicit check
+(`scripts/check_drafts.py --rng ... --sch ...`); those schemas and lxml are
 not part of the default dependency set.
 
 `scripts/check_doc_links.py` fails if a tracked Markdown file links to
 a path the repository does not contain, such as the gitignored `output/`.
-
-Finally, the two example-data validators check every CSV in both manifests:
-increasing time, no infinite values, detector count ranges, magnitudes and
-decoded raw words.
 
 `make check-generated` rebuilds in a temporary directory and compares bytes. CI
 never runs `make build`, so a job can fail on drift but can never rewrite a
@@ -95,8 +91,7 @@ exact tag and refuses tags whose commit is not on the default branch. It
 reruns `make validate` and
 `make check-generated`, then publishes a GitHub release for that tag with the
 `make bundle` ZIP of the seven core experiments, a ZIP of the astronomy
-collection, the `make bundle-drafts` ZIP of the twenty-eight drafts (XML, licences
-and attribution notes, not the companion collection), and every core, astronomy and
+collection, a ZIP of the twenty-eight drafts, and every core, astronomy and
 draft `.phyphox` file as a separate asset; it fails if two of those files share
 a name. Only this job gets
 `contents: write`.

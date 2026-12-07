@@ -59,8 +59,6 @@ those copies from drifting apart:
 | `experiments/*.phyphox` | Seven generated, importable core experiments | Tracked distributable artifacts |
 | `experiments/astronomy/` | Eight directly maintained astronomy experiments | Independent importable artifacts |
 | `experiments/drafts/` | Twenty-eight directly maintained additional drafts | Separate draft category; actual acquisition identified per file |
-| `docs/drafts/` | Editable companion manuscripts, source review and manifest | Maps drafts to hardware, sources, limitations and fixtures |
-| `arxiv/<paper>/` | Independent TeX source, cited bibliography, figures and data for each topic paper, with a local PDF proof | One arXiv submission per folder; matching `YYYY-MM_paper-title` TeX/PDF names; PDF excluded from upload ZIP |
 | `demo/` | Deterministic example traces for the core mode shapes | Static browser content; not a BLE client |
 | `arduino/toolchain.json` | Pinned board core, sensor libraries, and FQBN | Firmware build reproducibility contract |
 | `src/curious_signals/` | Contract parsing, XML generation, validation, parity, bundling, and Arduino provisioning/compilation | Internal contributor tooling |
@@ -73,84 +71,8 @@ never enters the core generator.
 
 Additional drafts may use the existing Nano protocol, external sensor protocols
 or explicitly entered observations. `scripts/check_drafts.py` validates their
-manifest coverage, structural references and acquisition contracts, then calls
+coverage, structural references and acquisition contracts, then calls
 five focused XML fixture groups.
-
-The twenty-one topic papers cover all forty-three experiments. The paper
-manifest separates the forty-three `analysis_sources` from the canonical
-`papers`, whose `analysis_ids` partition those sources. The original fifteen
-reductions, twenty-eight additional reductions and fifteen supplementary
-analyses retain their own source IDs. The draft manifest links each device to
-its canonical paper and retains the experimental validation status.
-
-`make bundle-drafts` packages the reviewed XML and editable companions locally
-under `output/drafts/`; it does not add them to the core release bundle.
-
-How a CSV becomes a page in the retrospective:
-
-```mermaid
-flowchart LR
-    gen["generate_*example_data.py"]
-    csv[("example-data/*.csv")]
-    prep["prepare_examples.py<br/>prepare_drafts.py"]
-    derived[("docs/papers/data/<br/>*-analysis.json")]
-    tex["Paper LaTeX<br/>docs/papers/"]
-    arxiv["prepare_arxiv.py"]
-    proofs[("arxiv/ folders<br/>and PDF proofs")]
-    build["build.py"]
-    retro["build_retrospective.py"]
-    pdf[("output/pdf/")]
-
-    gen -->|fixed seeds| csv
-    csv -->|read, never modified| prep
-    prep -->|"plot CSVs, reductions"| derived
-    derived -->|pgfplots data, numbers| tex
-    tex -->|make arxiv| arxiv
-    arxiv -->|compile, zip, recompile| proofs
-    proofs -->|make papers| build
-    build -->|stage| retro
-    retro -->|PyMuPDF assembly| pdf
-```
-
-The reductions in `prep` call the topic modules in `docs/papers/analysis/`;
-their results are committed, so `build.py` only re-runs both preparers with
-`--check` to prove the committed numbers are still current. It then reuses
-fresh arXiv proofs, re-runs `prepare_arxiv.py --only <slug>` for stale ones,
-and hands the staged PDFs to `build_retrospective.py`. Nothing in this chain
-reads recorded hardware data.
-
-Where in the code:
-
-- [example-data/generate_example_data.py](../example-data/generate_example_data.py),
-  [example-data/generate_draft_example_data.py](../example-data/generate_draft_example_data.py)
-- [docs/papers/prepare_examples.py](papers/prepare_examples.py),
-  [docs/papers/prepare_drafts.py](papers/prepare_drafts.py),
-  [docs/papers/analysis/](papers/analysis/)
-- [docs/papers/manifest.json](papers/manifest.json): papers and their analysis sources
-- [docs/papers/prepare_arxiv.py](papers/prepare_arxiv.py),
-  [docs/papers/build.py](papers/build.py),
-  [docs/papers/build_retrospective.py](papers/build_retrospective.py)
-
-`make arxiv` prepares the twenty-one canonical papers as independent submission
-sources. `docs/papers/prepare_arxiv.py` copies each article's required inputs,
-adds the retrospective title note, and builds in temporary directories outside
-the checkout. It verifies the final upload ZIPs by extracting and compiling
-them again. Source folders and adjacent ignored PDF proofs live under `arxiv/`;
-upload archives and verification records live under the ignored `output/` tree.
-`make check-arxiv` checks source freshness, proof hashes and upload ZIP contents
-without rewriting artifacts.
-
-`make papers` validates or refreshes those standalone proofs and uses them for
-the individual PDFs and collection. `docs/papers/build_retrospective.py` compiles
-the cover, overview and full-title contents from `collection.tex`, then uses
-PyMuPDF to assemble the existing article PDFs. Only the local page numeral is
-replaced; scientific text and vector figures retain their original layout.
-Continuous Arabic numbering counts the unprinted cover as page 1 and matches
-PDF page labels, contents ranges and bookmarks. Article links are resolved and
-remapped to their collection destinations. A build report binds the source
-hashes, pagination, links and output archives; `make check-retrospective` checks
-them without rebuilding. The dedicated retrospective source ZIP includes the
-final article PDFs and sources needed to rebuild independently of this checkout.
 
 ## Runtime data flow
 
@@ -296,11 +218,10 @@ flowchart LR
 
 `release.yml` refuses a tag that is not on the default branch, runs
 `make validate` and `make check-generated`, then publishes the three ZIPs
-(`make bundle`, the astronomy folder, `make bundle-drafts`) and every
+(`make bundle`, the astronomy folder, the drafts folder) and every
 `.phyphox` file under one flat namespace. `pages.yml` deploys `demo/` with no
 build step. In `ci.yml`, only the security scan runs on every push; the XML
-and Arduino jobs run on manual dispatch and Dependabot pull requests. Papers
-and arXiv packages are built locally and never published by a workflow.
+and Arduino jobs run on manual dispatch and Dependabot pull requests.
 
 Where in the code:
 

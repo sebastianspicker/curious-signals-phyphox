@@ -1,4 +1,4 @@
-<!-- Original Curious Signals draft; source context: docs/drafts/seasons-obliquity.md. Record uses BLE-filled singleton snapshots and one-shot analysis append. -->
+<!-- Original Curious Signals draft. Record uses BLE-filled singleton snapshots and one-shot analysis append. -->
 <phyphox version="1.17" locale="en">
   <title>Draft: Seasons and obliquity observations</title>
   <category>Curious Signals drafts</category>

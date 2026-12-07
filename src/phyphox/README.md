@@ -27,10 +27,6 @@ receive time. Receive time is a delivery timestamp, not a second sensor clock.
 | Light/RGB | Separate covered-sensor dark subtraction. A raw-channel ceiling indicator screens for the approximately 4100-count limit set by the pinned four-cycle integration; it does not certify linearity. |
 | Analogue inputs | Independent `U = kq + c` calibrations. The default `k = 3300/1023 mV/count` is a nominal endpoint scale. Keep pin voltages within 0–3.3 V and account for source impedance and loading. |
 
-The existing example CSVs and papers describe the acquisition revision that
-preceded these changes. Their original numerical results are retained; see
-[acquisition notes](../../docs/papers/implementation-notes.md) for the distinction.
-
 ## Editing
 
 Work on the `.phyphox.xml` sources and the shared include files. Treat the

@@ -1,4 +1,4 @@
-<!-- Event analysis adapted from the corrected transit experiment by Sebastian J. Spicker at Astrolab, University of Cologne; GPL-3.0, see repository LICENSE. Original Curious Signals Nano draft adaptation. Source lesson attribution and limits: docs/drafts/nano-transit.md. -->
+<!-- Event analysis adapted from the corrected transit experiment by Sebastian J. Spicker at Astrolab, University of Cologne; GPL-3.0, see repository LICENSE. Original Curious Signals Nano draft adaptation. -->
 <phyphox version="1.17" locale="en">
   <title>Draft: Nano transit photometry</title>
   <category>Curious Signals drafts</category>

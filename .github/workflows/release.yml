@@ -72,10 +72,7 @@ jobs:
           make bundle
           mv phyphox-experiments.zip dist/
           (cd experiments/astronomy && zip -X -q ../../dist/astronomy-experiments.zip ./*.phyphox)
-          # Drafts: XML, licences and attribution notes; the collection ZIP also
-          # carries the paper companions and is not a release asset.
-          make bundle-drafts
-          mv output/drafts/curious-signals-draft-experiments.zip dist/
+          (cd experiments/drafts && zip -X -q ../../dist/curious-signals-draft-experiments.zip ./*.phyphox)
           # Individual files share one namespace in the release.
           dupes="$(for f in experiments/*.phyphox experiments/astronomy/*.phyphox experiments/drafts/*.phyphox; do basename "$f"; done | sort | uniq -d)"
           if [ -n "$dupes" ]; then
