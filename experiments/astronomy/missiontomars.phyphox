@@ -8,7 +8,7 @@
 
         In this experiment air pressure is used as an analogue for atmosphere and safety questions around a spaceship prototype. Different measurements are performed and compared with reference values. The setup is a classroom model and not a complete mission simulation.
 
-        The same file supports either the phone pressure sensor or the pressure sensor of the TI SensorTag. Both measurement paths record air pressure [hPa] as a function of time [s] and report duration, maximum, minimum, average value, and pressure range.
+        The same file supports either the phone pressure sensor or the pressure sensor of the TI CC2650 SensorTag (BMP280; not the older CC2541 SensorTag). Both measurement paths record air pressure [hPa] as a function of time [s] and report duration, maximum, minimum, average value, and pressure range.
   </description>
   <translations>
         <translation locale="de">
@@ -19,7 +19,7 @@
 
         In diesem Experiment wird der Luftdruck als Analogie für Atmosphären- und Sicherheitsfragen eines Raumschiff-Prototyps untersucht. Verschiedene Messungen werden durchgeführt und mit Referenzwerten verglichen. Der Versuch ist ein Klassenzimmermodell und keine vollständige Missionssimulation.
 
-        Dieselbe Datei unterstützt entweder den Luftdrucksensor des Smartphones oder den Drucksensor des TI SensorTag. Beide Messpfade erfassen den Luftdruck [hPa] in Abhängigkeit von der Zeit [s] und geben Messdauer, Maximum, Minimum, Mittelwert und Druckspanne aus.
+        Dieselbe Datei unterstützt entweder den Luftdrucksensor des Smartphones oder den Drucksensor des TI CC2650 SensorTag (BMP280; nicht das ältere CC2541 SensorTag). Beide Messpfade erfassen den Luftdruck [hPa] in Abhängigkeit von der Zeit [s] und geben Messdauer, Maximum, Minimum, Mittelwert und Druckspanne aus.
     </description>
             <string original="Smartphone Air Pressure Data">Smartphone Luftdruckwerte</string>
             <string original="Use this tab for measurements with the phone pressure sensor.">Nutze diesen Tab für Messungen mit dem Drucksensor des Smartphones.</string>
@@ -52,7 +52,7 @@
 
         Dans cette expérience, la pression de l'air est utilisée comme analogie pour des questions d'atmosphère et de sécurité autour d'un prototype de vaisseau spatial. Différentes mesures sont effectuées et comparées à des valeurs de référence. Le montage est un modèle de salle de classe et non une simulation complète de mission.
 
-        Le même fichier prend en charge soit le capteur de pression du téléphone, soit le capteur de pression du TI SensorTag. Les deux chaînes de mesure enregistrent la pression de l'air [hPa] en fonction du temps [s] et donnent la durée, la valeur maximale, la valeur minimale, la moyenne et l'étendue de pression.
+        Le même fichier prend en charge soit le capteur de pression du téléphone, soit le capteur de pression du TI SensorTag CC2650 (BMP280 ; pas l'ancien SensorTag CC2541). Les deux chaînes de mesure enregistrent la pression de l'air [hPa] en fonction du temps [s] et donnent la durée, la valeur maximale, la valeur minimale, la moyenne et l'étendue de pression.
     </description>
             <string original="Smartphone Air Pressure Data">Données de pression du smartphone</string>
             <string original="Use this tab for measurements with the phone pressure sensor.">Utilise cet onglet pour les mesures avec le capteur de pression du téléphone.</string>

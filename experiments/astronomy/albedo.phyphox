@@ -14,7 +14,7 @@
     </description>
     <string original="Phone reflectance proxy">Reflexionsproxy Smartphone</string>
     <string original="Use this tab with the phone light sensor under fixed geometry.">Nutze diesen Tab mit dem Lichtsensor des Smartphones bei fester Geometrie.</string>
-    <string original="Relative Light Level">Relatives Lichtniveau</string>
+    <string original="Light level">Lichtniveau</string>
     <string original="Maximum signal">Maximales Signal</string>
     <string original="Minimum signal">Minimales Signal</string>
     <string original="Reflectance proxy">Reflexionsproxy</string>
@@ -22,7 +22,7 @@
     <string original="Use this tab with the TI SensorTag light sensor under fixed geometry.">Nutze diesen Tab mit dem Lichtsensor des TI SensorTag bei fester Geometrie.</string>
     <string original="Phone Raw">Smartphone Rohdaten</string>
     <string original="SensorTag Raw">SensorTag Rohdaten</string>
-    <string original="Relative light level (a.u.)">Relatives Lichtniveau (a.u.)</string>
+    <string original="Illuminance indication (lx)">Beleuchtungsstärke-Anzeige (lx)</string>
     <string original="Setup">Aufbau</string>
     <string original="Calibration">Kalibrierung</string>
     <string original="Full-record contrast">Kontrast der gesamten Messung</string>
@@ -30,6 +30,9 @@
     <string original="Dark/background mean">Dunkel-/Hintergrundmittelwert</string>
     <string original="Reference mean">Referenzmittelwert</string>
     <string original="Sample mean">Probenmittelwert</string>
+    <string original="Dark/background mean (lx)">Dunkel-/Hintergrundmittelwert (lx)</string>
+    <string original="Reference mean (lx)">Referenzmittelwert (lx)</string>
+    <string original="Sample mean (lx)">Probenmittelwert (lx)</string>
     <string original="Relative reflectance">Relativer Reflexionsfaktor</string>
     <string original="Signal source (1 phone, 2 SensorTag, 3 Owon)">Signalquelle (1 Telefon, 2 SensorTag, 3 Owon)</string>
     <string original="Owon model (1 B35T, 2 W18B)">Owon-Modell (1 B35T, 2 W18B)</string>
@@ -58,7 +61,7 @@
     </description>
     <string original="Phone reflectance proxy">Proxy de réflectance téléphone</string>
     <string original="Use this tab with the phone light sensor under fixed geometry.">Utilise cet onglet avec le capteur de lumière du téléphone dans une géométrie fixe.</string>
-    <string original="Relative Light Level">Niveau lumineux relatif</string>
+    <string original="Light level">Niveau lumineux</string>
     <string original="Maximum signal">Signal maximal</string>
     <string original="Minimum signal">Signal minimal</string>
     <string original="Reflectance proxy">Proxy de réflectance</string>
@@ -66,7 +69,7 @@
     <string original="Use this tab with the TI SensorTag light sensor under fixed geometry.">Utilise cet onglet avec le capteur de lumière du TI SensorTag dans une géométrie fixe.</string>
     <string original="Phone Raw">Données brutes téléphone</string>
     <string original="SensorTag Raw">Données brutes SensorTag</string>
-    <string original="Relative light level (a.u.)">Niveau lumineux relatif (u.a.)</string>
+    <string original="Illuminance indication (lx)">Indication d’éclairement (lx)</string>
     <string original="Setup">Montage</string>
     <string original="Calibration">Étalonnage</string>
     <string original="Full-record contrast">Contraste sur tout le relevé</string>
@@ -74,6 +77,9 @@
     <string original="Dark/background mean">Moyenne sombre/fond</string>
     <string original="Reference mean">Moyenne de référence</string>
     <string original="Sample mean">Moyenne de l’échantillon</string>
+    <string original="Dark/background mean (lx)">Moyenne sombre/fond (lx)</string>
+    <string original="Reference mean (lx)">Moyenne de référence (lx)</string>
+    <string original="Sample mean (lx)">Moyenne de l’échantillon (lx)</string>
     <string original="Relative reflectance">Réflectance relative</string>
     <string original="Signal source (1 phone, 2 SensorTag, 3 Owon)">Source (1 téléphone, 2 SensorTag, 3 Owon)</string>
     <string original="Owon model (1 B35T, 2 W18B)">Modèle Owon (1 B35T, 2 W18B)</string>
@@ -267,14 +273,14 @@
   <views>
   <view label="Phone reflectance proxy">
     <info label="Use this tab with the phone light sensor under fixed geometry." />
-    <graph label="Relative Light Level" labelX="t" unitX="s" labelY="Signal" unitY="a.u." partialUpdate="false">
+    <graph label="Light level" labelX="t" unitX="s" labelY="Signal" unitY="lx" partialUpdate="false">
       <input axis="x">phone_t</input>
       <input axis="y">phone_amplitude</input>
     </graph>
-    <value label="Maximum signal" size="2" precision="1" scientific="false" unit="a.u." factor="1">
+    <value label="Maximum signal" size="2" precision="1" scientific="false" unit="lx" factor="1">
       <input>phone_max_amplitude</input>
     </value>
-    <value label="Minimum signal" size="2" precision="1" scientific="false" unit="a.u." factor="1">
+    <value label="Minimum signal" size="2" precision="1" scientific="false" unit="lx" factor="1">
       <input>phone_min_amplitude</input>
     </value>
     <value label="Full-record contrast" size="2" precision="2" scientific="false" unit="%" factor="1">
@@ -283,13 +289,13 @@
     <edit label="Use entered means (0 or 1)" default="0" decimal="false" signed="true" min="0" max="1">
       <output>phone_use_means</output>
     </edit>
-    <edit label="Dark/background mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Dark/background mean" default="0" decimal="true" signed="true" unit="lx">
       <output>phone_dark</output>
     </edit>
-    <edit label="Reference mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Reference mean" default="0" decimal="true" signed="true" unit="lx">
       <output>phone_reference</output>
     </edit>
-    <edit label="Sample mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Sample mean" default="0" decimal="true" signed="true" unit="lx">
       <output>phone_sample</output>
     </edit>
     <value label="Relative reflectance" precision="4">
@@ -298,14 +304,14 @@
   </view>
   <view label="SensorTag reflectance proxy">
     <info label="Use this tab with the TI SensorTag light sensor under fixed geometry." />
-    <graph label="Relative Light Level" labelX="t" unitX="s" labelY="Signal" unitY="a.u." partialUpdate="false">
+    <graph label="Light level" labelX="t" unitX="s" labelY="Signal" unitY="lx" partialUpdate="false">
       <input axis="x">st_t</input>
       <input axis="y">st_amplitude</input>
     </graph>
-    <value label="Maximum signal" size="2" precision="1" scientific="false" unit="a.u." factor="1">
+    <value label="Maximum signal" size="2" precision="1" scientific="false" unit="lx" factor="1">
       <input>st_max_amplitude</input>
     </value>
-    <value label="Minimum signal" size="2" precision="1" scientific="false" unit="a.u." factor="1">
+    <value label="Minimum signal" size="2" precision="1" scientific="false" unit="lx" factor="1">
       <input>st_min_amplitude</input>
     </value>
     <value label="Full-record contrast" size="2" precision="2" scientific="false" unit="%" factor="1">
@@ -314,13 +320,13 @@
     <edit label="Use entered means (0 or 1)" default="0" decimal="false" signed="true" min="0" max="1">
       <output>st_use_means</output>
     </edit>
-    <edit label="Dark/background mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Dark/background mean" default="0" decimal="true" signed="true" unit="lx">
       <output>st_dark</output>
     </edit>
-    <edit label="Reference mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Reference mean" default="0" decimal="true" signed="true" unit="lx">
       <output>st_reference</output>
     </edit>
-    <edit label="Sample mean" default="0" decimal="true" signed="true" unit="a.u.">
+    <edit label="Sample mean" default="0" decimal="true" signed="true" unit="lx">
       <output>st_sample</output>
     </edit>
     <value label="Relative reflectance" precision="4">
@@ -338,23 +344,23 @@
   <export>
   <set name="Phone Raw">
     <data name="t (s)">phone_t</data>
-    <data name="Relative light level (a.u.)">phone_amplitude</data>
+    <data name="Illuminance indication (lx)">phone_amplitude</data>
   </set>
   <set name="SensorTag Raw">
     <data name="t (s)">st_t</data>
-    <data name="Relative light level (a.u.)">st_amplitude</data>
+    <data name="Illuminance indication (lx)">st_amplitude</data>
   </set>
   <set name="Phone reduction">
-    <data name="Dark/background mean">phone_dark</data>
-    <data name="Reference mean">phone_reference</data>
-    <data name="Sample mean">phone_sample</data>
+    <data name="Dark/background mean (lx)">phone_dark</data>
+    <data name="Reference mean (lx)">phone_reference</data>
+    <data name="Sample mean (lx)">phone_sample</data>
     <data name="Use entered means (0 or 1)">phone_use_means</data>
     <data name="Relative reflectance">phone_ratio</data>
   </set>
   <set name="SensorTag reduction">
-    <data name="Dark/background mean">st_dark</data>
-    <data name="Reference mean">st_reference</data>
-    <data name="Sample mean">st_sample</data>
+    <data name="Dark/background mean (lx)">st_dark</data>
+    <data name="Reference mean (lx)">st_reference</data>
+    <data name="Sample mean (lx)">st_sample</data>
     <data name="Use entered means (0 or 1)">st_use_means</data>
     <data name="Relative reflectance">st_ratio</data>
   </set>

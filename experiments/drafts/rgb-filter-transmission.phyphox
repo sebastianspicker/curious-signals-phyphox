@@ -153,14 +153,14 @@
     <set name="Current settings (applied to whole derived record)">
       <data name="References checked (0 or 1)">enabled</data>
       <data name="Count ceiling (screening only)">ceiling</data>
-      <data name="Dark clear">dark_clear</data>
-      <data name="Reference clear">reference_clear</data>
-      <data name="Dark red">dark_red</data>
-      <data name="Reference red">reference_red</data>
-      <data name="Dark green">dark_green</data>
-      <data name="Reference green">reference_green</data>
-      <data name="Dark blue">dark_blue</data>
-      <data name="Reference blue">reference_blue</data>
+      <data name="Dark clear (counts)">dark_clear</data>
+      <data name="Reference clear (counts)">reference_clear</data>
+      <data name="Dark red (counts)">dark_red</data>
+      <data name="Reference red (counts)">reference_red</data>
+      <data name="Dark green (counts)">dark_green</data>
+      <data name="Reference green (counts)">reference_green</data>
+      <data name="Dark blue (counts)">dark_blue</data>
+      <data name="Reference blue (counts)">reference_blue</data>
     </set>
   </export>
 </phyphox>

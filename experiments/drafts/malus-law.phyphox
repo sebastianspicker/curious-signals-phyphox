@@ -196,11 +196,11 @@
       <data name="Measured minus cos-squared (1)">residual</data>
     </set>
     <set name="Current settings (applied to whole derived record)">
-      <data name="Observed analyzer angle">entered_angle</data>
+      <data name="Observed analyzer angle (deg)">entered_angle</data>
       <data name="Calibration checked (0 or 1)">enabled</data>
-      <data name="Parallel-axis protractor reading">angle_zero</data>
-      <data name="Background / extinction floor">background</data>
-      <data name="Parallel signal">parallel</data>
+      <data name="Parallel-axis protractor reading (deg)">angle_zero</data>
+      <data name="Background / extinction floor (counts)">background</data>
+      <data name="Parallel signal (counts)">parallel</data>
       <data name="Count ceiling (screening only)">ceiling</data>
     </set>
   </export>

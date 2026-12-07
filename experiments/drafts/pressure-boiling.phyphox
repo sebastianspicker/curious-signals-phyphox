@@ -53,10 +53,10 @@
       <edit label="Pair checked (1=yes)" unit="" default="0" decimal="true" signed="true">
         <output>valid_in</output>
       </edit>
-      <edit label="Pressure uncertainty" unit="kPa" default="0" decimal="true" signed="true">
+      <edit label="Pressure standard uncertainty" unit="kPa" default="0" decimal="true" signed="true">
         <output>up_in</output>
       </edit>
-      <edit label="Temperature uncertainty" unit="K" default="0" decimal="true" signed="true">
+      <edit label="Temperature standard uncertainty" unit="K" default="0" decimal="true" signed="true">
         <output>ut_in</output>
       </edit>
       <button label="Record row">

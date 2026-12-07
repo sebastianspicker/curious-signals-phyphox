@@ -1,7 +1,7 @@
 {
   "inputs": {
     "drafts/audio-magnetic_audio.example.csv": {
-      "sha256": "474946110c3400810dc2cf53ebc82294ab9b91db3350594a8917b69d223d8f92",
+      "sha256": "c1bec08dd862cf4cffde08dbbf1daf14890a9a5f19cff82a44bf09ae4276dd2f",
       "rows": 601,
       "columns": [
         "audio_t",
@@ -12,7 +12,7 @@
         "noise_corrected_rms",
         "level"
       ],
-      "missing_cells": 0
+      "missing_cells": 40
     },
     "drafts/audio-magnetic_magnetic.example.csv": {
       "sha256": "82436f2f5d67e63773fa5ec2e6d1e0e84aec6ea800bff94f969372de55b15f1f",
@@ -102,7 +102,7 @@
       "missing_cells": 0
     },
     "drafts/cc2541-pressure.example.csv": {
-      "sha256": "fd6c76842620cbefa0f5c0c89827f51a2596c540cb45fcfb8d38cd35eb807efc",
+      "sha256": "ac3be93c22e759f42d23658fe8e523e5249dd3470aa57767e8e4566cbd95372b",
       "rows": 61,
       "columns": [
         "Data read receive time (s)",
@@ -223,7 +223,7 @@
       "missing_cells": 0
     },
     "drafts/greenhouse-single.example.csv": {
-      "sha256": "7ca658a88b15b949ffa1895176f6167c1735a8652fee96134acc2bf4040e3dc3",
+      "sha256": "f981b1512ad5a17fd0496dda159829a540a1b0b8b0e873b7fcaf483fad519982",
       "rows": 301,
       "columns": [
         "Receive time (s)",
@@ -567,7 +567,7 @@
     "greenhouse-single": {
       "inputs": {
         "drafts/greenhouse-single.example.csv": {
-          "sha256": "7ca658a88b15b949ffa1895176f6167c1735a8652fee96134acc2bf4040e3dc3",
+          "sha256": "f981b1512ad5a17fd0496dda159829a540a1b0b8b0e873b7fcaf483fad519982",
           "rows": 301,
           "columns": [
             "Receive time (s)",
@@ -697,7 +697,7 @@
     "cc2541-pressure": {
       "inputs": {
         "drafts/cc2541-pressure.example.csv": {
-          "sha256": "fd6c76842620cbefa0f5c0c89827f51a2596c540cb45fcfb8d38cd35eb807efc",
+          "sha256": "ac3be93c22e759f42d23658fe8e523e5249dd3470aa57767e8e4566cbd95372b",
           "rows": 61,
           "columns": [
             "Data read receive time (s)",
@@ -820,13 +820,13 @@
       },
       "analysis": {
         "file": "analysis/draft_mechanics.py",
-        "sha256": "6a51676fffbb2f72493a21d830d506950e78354a71dec457ec78f581f58f95a0"
+        "sha256": "2a3903773c24e6cb464f51bde9d52b674a36f64aa2bd23e3e17f42b87559d80d"
       }
     },
     "audio-magnetic": {
       "inputs": {
         "drafts/audio-magnetic_audio.example.csv": {
-          "sha256": "474946110c3400810dc2cf53ebc82294ab9b91db3350594a8917b69d223d8f92",
+          "sha256": "c1bec08dd862cf4cffde08dbbf1daf14890a9a5f19cff82a44bf09ae4276dd2f",
           "rows": 601,
           "columns": [
             "audio_t",
@@ -837,7 +837,7 @@
             "noise_corrected_rms",
             "level"
           ],
-          "missing_cells": 0
+          "missing_cells": 40
         },
         "drafts/audio-magnetic_magnetic.example.csv": {
           "sha256": "82436f2f5d67e63773fa5ec2e6d1e0e84aec6ea800bff94f969372de55b15f1f",
@@ -855,7 +855,7 @@
       },
       "analysis": {
         "file": "analysis/draft_mechanics.py",
-        "sha256": "6a51676fffbb2f72493a21d830d506950e78354a71dec457ec78f581f58f95a0"
+        "sha256": "2a3903773c24e6cb464f51bde9d52b674a36f64aa2bd23e3e17f42b87559d80d"
       }
     },
     "magnetic-current": {
@@ -876,7 +876,7 @@
       },
       "analysis": {
         "file": "analysis/draft_mechanics.py",
-        "sha256": "6a51676fffbb2f72493a21d830d506950e78354a71dec457ec78f581f58f95a0"
+        "sha256": "2a3903773c24e6cb464f51bde9d52b674a36f64aa2bd23e3e17f42b87559d80d"
       }
     },
     "pressure-boiling": {
@@ -1029,7 +1029,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "illuminance-distance": {
@@ -1067,7 +1067,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "illuminance-distance-manual": {
@@ -1105,7 +1105,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "malus-law": {
@@ -1141,7 +1141,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "colour-temperature": {
@@ -1175,7 +1175,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "detector-characterization": {
@@ -1215,7 +1215,7 @@
       },
       "analysis": {
         "file": "analysis/draft_optics.py",
-        "sha256": "7528fabb95f2e47ac3096104afce5dc1eb6d6441e14ce41bc8d820a41dd94ab7"
+        "sha256": "c9d5fb93e44c334f530dbd0a599d06b95114380a2a1f3dea2bf6754681ffd262"
       }
     },
     "nano-transit": {
@@ -1403,10 +1403,10 @@
         ],
         "closed": "left",
         "n": 20,
-        "mean": 28.953500000000002,
-        "sd": 0.20053284282788048,
-        "min": 28.64,
-        "max": 29.27
+        "mean": 26.980999999999998,
+        "sd": 0.1342777953192172,
+        "min": 26.77,
+        "max": 27.19
       },
       "heating_fit": {
         "window_s": [
@@ -1424,10 +1424,10 @@
       "rise_late_K": 5.291607142857142,
       "largest_upward_step": {
         "times_s": [
-          239.003618,
-          240.003464
+          64.989797,
+          65.990359
         ],
-        "delta_K": 2.6099999999999994
+        "delta_K": 0.10000000000000142
       }
     },
     "puck-light": {
@@ -2271,10 +2271,10 @@
         ],
         "closed": "left",
         "n": 18,
-        "mean": 1007.9998211111111,
-        "sd": 0.03243325179847154,
-        "min": 1007.91837,
-        "max": 1008.06485
+        "mean": 1008.003465,
+        "sd": 0.028482707498933117,
+        "min": 1007.93753,
+        "max": 1008.04703
       },
       "peak": {
         "window_s": [
@@ -2283,10 +2283,10 @@
         ],
         "closed": "left",
         "n": 4,
-        "mean": 1028.0048649999999,
-        "sd": 0.07012486268558159,
-        "min": 1027.91331,
-        "max": 1028.08421
+        "mean": 1028.00204,
+        "sd": 0.06362393522355188,
+        "min": 1027.92387,
+        "max": 1028.07969
       },
       "released": {
         "window_s": [
@@ -2295,16 +2295,16 @@
         ],
         "closed": "left",
         "n": 8,
-        "mean": 1007.99794375,
-        "sd": 0.0407198870113149,
-        "min": 1007.91871,
-        "max": 1008.04077
+        "mean": 1007.99453125,
+        "sd": 0.04090859093761621,
+        "min": 1007.91814,
+        "max": 1008.04055
       },
-      "excursion_hPa": 20.005043888888736,
+      "excursion_hPa": 19.998575000000073,
       "decay_fit": {
-        "slope": -0.09091232601856875,
-        "intercept": 1030.574157805839,
-        "rms_residual": 0.03430971607621556,
+        "slope": -0.0914341834302874,
+        "intercept": 1030.5922123514545,
+        "rms_residual": 0.03477209611126634,
         "window_s": [
           28,
           44
@@ -2317,14 +2317,14 @@
         ],
         "closed": "left",
         "n": 61,
-        "mean": 23.142197062295082,
-        "sd": 0.0977618712146087,
-        "min": 22.9692459,
-        "max": 23.3268738
+        "mean": 23.14650524590164,
+        "sd": 0.08013146310691896,
+        "min": 22.944768,
+        "max": 23.3113365
       },
-      "word_slope_hPa": 0.024413703290045805,
-      "word_temperature_C": 0.17881394606946996,
-      "isothermal_fractional_rate_s_inv": -8.849243780890017e-05
+      "word_slope_hPa": 0.024420502259384417,
+      "word_temperature_C": 0.0017881393638625109,
+      "isothermal_fractional_rate_s_inv": -8.900044587887752e-05
     },
     "cc2541-ir-temperature": {
       "datasets": [
@@ -3105,7 +3105,7 @@
         "sd": 0.03881298748013463
       },
       "full_record_sub_noise_blocks": 40,
-      "stored_sub_noise_zeros": 40,
+      "stored_sub_noise_gaps": 40,
       "max_level_recalculation_error_db": 4.6657122609872204e-08,
       "max_duration_recalculation_error_s": 0.0,
       "audio_count": 601,
@@ -6051,7 +6051,7 @@
     "figures/rgb-filter-transmission.tex": "35f964d5e806c7078508e238da9c1a77e7e483d99f29ae05a0d4089a85cfde8e",
     "figures/illuminance-distance.tex": "405b899dabcbc8a49ebda38bbf5dca0fd4c67e8754c9de5c334f53494555a02f",
     "figures/illuminance-distance-manual.tex": "ac024ac0a05fc356045273b45ce979af2229a2b0eb020fe057489ae9378ce15a",
-    "figures/malus-law.tex": "a6666596cb12f8b2f82cb31e1961b9d2aae7d1dee899b0ce517a7a5f6369223c",
+    "figures/malus-law.tex": "8f3d6a0194f471edb7b010fe23c6fccdce936557142399f14fef777b88cee628",
     "figures/colour-temperature.tex": "a3b301da669fad88dcce6a418bcc6fd72511fe7ee1a5940e26436b2c36a7db3c",
     "figures/detector-characterization.tex": "ca8088ec11188b940c55a76a971b5e27dfd1cd4ce410d7e08cdefd819acf6a35",
     "figures/nano-transit.tex": "d3d9ace91cabbc04de32ef4382d778031f9102db4f6977066e215ced4ffded65",
@@ -6061,7 +6061,7 @@
     "figures/seasons-obliquity.tex": "9fb43e720723320987aeeaa0d881c95abc32b07ef991b7a5870c39403b3b76bb"
   },
   "derived_tables_sha256": {
-    "data/drafts/greenhouse-single_fit.csv": "83f9cc6888885909f4a5ae566a6e707783b41c12695d5109f6eabe371cdd15d8",
+    "data/drafts/greenhouse-single_fit.csv": "d5b3a5c4c8592b88c4e80359e618298901e274eb3a356fd4728d6a74d675bb0b",
     "data/drafts/pressure-boiling-saturation.csv": "7f60831f6bfc42e4a91f6f9a9358f314094d435fc642f45e81e7ac8f029be74e",
     "data/drafts/coronagraph-contrast-summary.csv": "0a08bb0b13e262d120145e234f7c6a15ea305ea086696a01be74832909b26ffe",
     "data/drafts/optics-rgb-local.csv": "b295f5019ba96c1d6924b83a41c5f4b2b6add44a474ca2f3dd794f725253c1b4",

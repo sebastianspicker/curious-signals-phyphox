@@ -7,7 +7,7 @@
         <translation locale="de">
             <title>Treibhauseffekt</title>
             <category>*Astrolabor Universität zu Köln</category>
-            <description>Vergleiche zwei SensorTags in angepassten Gehäusen unter derselben Beleuchtung. Die BMP280-Kanäle messen Chiptemperaturen, die von Montage und Strahlung beeinflusst werden. Diese Unterrichtsanalogie erlaubt vergleichende Erwärmungsmessungen; sie isoliert keinen planetaren Treibhausmechanismus.</description>
+            <description>Vergleiche zwei SensorTags in gleichartigen Gefäßen unter derselben Beleuchtung. Die BMP280-Kanäle messen Chiptemperaturen, die von Montage und Strahlung beeinflusst werden. Diese Unterrichtsanalogie erlaubt vergleichende Erwärmungsmessungen; sie isoliert keinen planetaren Treibhausmechanismus.</description>
             <string original="Comparison">Vergleich</string>
             <string original="Gas #1 (G1), orange">Gas Nr. 1 (G1), orange</string>
             <string original="Temperature">Temperatur</string>

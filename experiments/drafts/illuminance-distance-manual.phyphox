@@ -193,8 +193,8 @@
       <data name="ln(corrected signal / count)">log_light</data>
     </set>
     <set name="Current settings (applied to whole derived record)">
-      <data name="Ruler source-to-aperture distance">entered_distance</data>
-      <data name="Lamp-off background">background</data>
+      <data name="Ruler source-to-aperture distance (m)">entered_distance</data>
+      <data name="Lamp-off background (counts)">background</data>
       <data name="Count ceiling (screening only)">ceiling</data>
     </set>
   </export>

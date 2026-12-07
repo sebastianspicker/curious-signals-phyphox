@@ -20,7 +20,7 @@
       "missing_cells": 0
     },
     "astronomy/greenhouse.example.csv": {
-      "sha256": "41bb88fff5836f474fc57152ddc0cdb88b102b9f3b03e126efe56d9b5e6f4b1a",
+      "sha256": "e0dae818012d9f2986b23ce4bd4099a366630cc39d4b1d872229929cfe38c07e",
       "rows": 601,
       "columns": [
         "Time (min)",
@@ -89,7 +89,7 @@
       "missing_cells": 0
     },
     "astronomy/tidal-locking_bmp280.example.csv": {
-      "sha256": "76d830aab94355b13867a93a3eefa83aeb10449e82bab9851d6886000898848e",
+      "sha256": "b71163efeff6ff97cd1d6167de8d64639d4052dcc3ad99b7a8a4ae125de67578",
       "rows": 301,
       "columns": [
         "Time (s)",
@@ -113,7 +113,7 @@
       "missing_cells": 0
     },
     "astronomy/tidal-locking_tmp007.example.csv": {
-      "sha256": "1611b9a47ad8d4e9e944dcf486e656d3b16ad2ff426d5a2affbf0d9ea6a065ba",
+      "sha256": "83ee4580967260dae3b523979654e83a4cba893b95a154441a4b8d6b131ac03d",
       "rows": 1001,
       "columns": [
         "Time (s)",
@@ -1731,8 +1731,8 @@
       "late_heating_difference_2_minus_1_K": 2.8253333333333366,
       "baseline_subtracted_late_heating_difference_K": 3.2206666666666734,
       "late_cooling_mean_C": [
-        25.04,
-        26.741666666666667
+        24.600166666666667,
+        26.1015
       ],
       "fit_model": "T(t)=baseline+A*(1-exp(-(t-60)/tau)); baseline fixed to mean on [0,60), linear amplitude profiled out and tau minimized on [20,1000] s",
       "fit": [
@@ -1750,8 +1750,8 @@
         }
       ],
       "switch_off_jump_K": [
-        1.0599999999999987,
-        1.3399999999999999
+        0.010000000000001563,
+        0.060000000000002274
       ]
     },
     "pt-star": {

@@ -178,7 +178,7 @@
         <input axis="x">separation_row</input>
         <input axis="y">masked_contrast</input>
       </graph>
-      <graph label="Noise-normalized detection by separation" labelX="Image separation" labelY="Signal / uncertainty" unitX="pixel" unitY="" style="dots" partialUpdate="false">
+      <graph label="Noise-normalized signal by separation" labelX="Image separation" labelY="Signal / uncertainty" unitX="pixel" unitY="" style="dots" partialUpdate="false">
         <input axis="x">separation_row</input>
         <input axis="y">snr</input>
       </graph>

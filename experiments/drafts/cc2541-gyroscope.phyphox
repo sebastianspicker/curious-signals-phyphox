@@ -96,7 +96,7 @@
         <view label="Setup">
             <info label="Use TI SensorTag CC2541 with its documented stock sensor service. A CC2650/CC1350 SensorTag has a different movement packet and is incompatible." />
             <info label="Receive times describe notification arrival and include BLE scheduling jitter. Histories are recomputed, never appended on each analysis cycle. Use the app export before trash/reset; interrupted runs retain their raw samples." />
-            <info label="AA51 carries signed little-endian 16-bit channels at 0,2,4. Stock nominal span is 500/65536 degrees/s per count, converted to rad/s. Check each positive rotation to establish board axis signs; packet component labels are not an attitude solution." />
+            <info label="AA51 carries signed little-endian 16-bit channels at 0,2,4. Stock nominal span is 500/65536 degrees/s per count, converted to rad/s. Check each positive rotation to establish board axis signs; packet component labels are not an attitude solution. This file writes no notification period: stock CC2541 firmware notifies the gyroscope about once per second, so a faster cadence needs firmware that provides a gyroscope period setting." />
             <info label="Bench work still required: compare stationary bias, controlled positive/negative orientations or rotations, saturation and packet losses. A software fixture validates formulas and signed byte fields, not physical accuracy." />
         </view>
     </views>

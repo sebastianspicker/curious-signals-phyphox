@@ -129,7 +129,7 @@
         <input axis="x">gravity_t</input>
         <input axis="y">angle</input>
       </graph>
-      <graph label="Linear acceleration" labelX="Session time" unitX="s" labelY="Linear acceleration" unitY="m/s²" partialUpdate="false">
+      <graph label="Linear-acceleration magnitude" labelX="Session time" unitX="s" labelY="Linear-acceleration magnitude" unitY="m/s²" partialUpdate="false">
         <input axis="x">lin_t</input>
         <input axis="y">lin_a</input>
       </graph>

@@ -1,5 +1,5 @@
 \begin{abstract}
-Sound and stray magnetic field provide different views of a motor's operating state. Their slow changes can be compared without assuming a common spectral response or precise sample synchronization. In the data, three on-minus-off comparisons give an energy-based relative audio-level change of 11.56~dB and a mean magnetic-magnitude change of $4.03\unit{\mu T}$. The calculation retains separate time axes, weights audio blocks by their actual sample counts, and distinguishes a vector-field change from a change in its norm. Signal amplitude, relative channel timing and the block-averaging intervals determine the timescale of these comparisons.
+Sound and stray magnetic field provide different views of a motor's operating state. Their slow changes can be compared without assuming a common spectral response or precise sample synchronization. In the data, three on-minus-off comparisons give an energy-based relative audio-level change of 11.56~dB and a mean magnetic-magnitude change of $4.03\unit{\mu T}$. The calculation retains separate time axes, weights audio blocks by their actual sample counts, and distinguishes a vector-field change from a change in its norm. These are contrasts between settled states; phase or delay comparisons would need waveform-resolved channels on a common clock.
 \end{abstract}
 \begin{IEEEkeywords}
 Audio RMS, stray magnetic field, motor state, relative level, asynchronous sampling.
@@ -90,9 +90,9 @@ For the first cycle, the component difference is approximately $(2.009,-1.183,3.
 The two estimators generally differ. A norm contrast can be small even for a detectable component change if that change is largely perpendicular to the background.
 
 \section{Noise floor and identifiable information}
-Using a background RMS reference $r_n=0.010$, the independent-noise model gives $r_s=\sqrt{r^2-r_n^2}$ only when $r>r_n$. Forty of the 601 blocks are at or below this reference. Their zero-valued corrected amplitudes are therefore interpreted as unresolved positive amplitudes, not exact silence. The guarded inverse leaves them censored. For the first off plateau, subtracting noise after energy aggregation gives 0.00645, far smaller than the uncorrected 0.01190 and correspondingly sensitive to the chosen noise reference.
+Using a background RMS reference $r_n=0.010$, the independent-noise model gives $r_s=\sqrt{r^2-r_n^2}$ only when $r>r_n$. Forty of the 601 blocks are at or below this reference. The guarded expression leaves them as gaps, which represent unresolved positive amplitudes, not exact silence. For the first off plateau, subtracting noise after energy aggregation gives 0.00645, far smaller than the uncorrected 0.01190 and correspondingly sensitive to the chosen noise reference.
 
 That subtraction presumes stable, uncorrelated background and unchanged gain. Automatic gain changes or structure-borne vibration can violate those assumptions. Near the floor, uncertainty in the background dominates the recovered amplitude; the result cannot establish acoustic power. The block envelopes also omit the waveform information needed for a new acoustic spectrum.
 
-\newpage
+
 The common switching pattern associates both observables with operating state. Comparisons of phase, propagation delay and transfer response depend on relative channel timing and waveform-resolved signals.

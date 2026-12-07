@@ -207,7 +207,7 @@ def check(root: Path) -> None:
     exp.set("calibration_verified", 1)
     exp.run()
     assert math.isnan(exp.last("pressure_hPa"))
-    coefficients = [30000, 400, 40000, 1000, -200, 100, -300, 50]
+    coefficients = [30000, 23717, 40000, 1000, -200, 100, -300, 50]
     packet(exp, "F000AA43", struct.pack("<HHHHhhhh", *coefficients), 0.8)
     packet(exp, "F000AA41", struct.pack("<hH", 2000, 41000), 2.2)
     expected_p, expected_t, expected_s, expected_o = [], [], [], []
@@ -219,7 +219,7 @@ def check(root: Path) -> None:
         expected_s.append(ss)
         expected_o.append(oo)
         expected_p.append((ss * praw + oo) / 2**14 / 100)
-        expected_t.append(100 * (c0 * traw / 2**8 + c1 * 2**6) / 2**16)
+        expected_t.append((c0 * traw / 2**8 + c1 * 2**6) / 2**16)
     for _ in range(3):
         exp.run()
         close(exp.buffers["sensitivity"], expected_s)

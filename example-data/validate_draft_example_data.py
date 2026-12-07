@@ -236,14 +236,14 @@ def check_drafts() -> list[str]:
 
     path = ROOT / "cc2541-pressure.example.csv"
     _, rows = read_csv(path)
-    c0, c1, c2, c3, c4, c5, c6, c7 = 30000, 400, 40000, 1000, -200, 100, -300, 50
+    c0, c1, c2, c3, c4, c5, c6, c7 = 30000, 23717, 40000, 1000, -200, 100, -300, 50
     for index, row in enumerate(rows):
         ut = int(row["Signed temperature word"])
         up = int(row["Unsigned pressure word"])
         sensitivity = c2 + c3 * ut / 2**17 + c4 * ut**2 / 2**34
         offset = c5 * 2**14 + c6 * ut / 8 + c7 * ut**2 / 2**19
         pressure = (sensitivity * up + offset) / 2**14 / 100.0
-        temperature = 100.0 * (c0 * ut / 256.0 + c1 * 64.0) / 65536.0
+        temperature = (c0 * ut / 256.0 + c1 * 64.0) / 65536.0
         if not close(number(row["Pressure (hPa)"]), pressure, tolerance=1e-4):
             errors.append(f"{path.name}: row {index} pressure mismatch")
         if not close(number(row["T5400 temperature (°C)"]), temperature):

@@ -196,7 +196,7 @@ def audio(data_root):
         "contrast_audio_db": stats(r["audio_difference_db"] for r in contrasts),
         "contrast_magnetic_norm_uT": stats(r["magnetic_norm_difference_uT"] for r in contrasts),
         "full_record_sub_noise_blocks": sum(r[1] <= 0.01 for r in a),
-        "stored_sub_noise_zeros": sum(r[1] <= 0.01 and r[5] == 0 for r in a),
+        "stored_sub_noise_gaps": sum(r[1] <= 0.01 and math.isnan(r[5]) for r in a),
         "max_level_recalculation_error_db": max(
             abs(r[6] - 20 * math.log10(r[1] / 0.02)) for r in a
         ),

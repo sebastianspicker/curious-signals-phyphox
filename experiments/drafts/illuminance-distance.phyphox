@@ -173,9 +173,9 @@
     </set>
     <set name="Current settings (applied to whole derived record)">
       <data name="Rail calibration checked (0 or 1)">enabled</data>
-      <data name="Distance scale">scale</data>
-      <data name="Source distance at reset">origin</data>
-      <data name="Lamp-off background">background</data>
+      <data name="Distance scale (m/count)">scale</data>
+      <data name="Source distance at reset (m)">origin</data>
+      <data name="Lamp-off background (lx)">background</data>
     </set>
   </export>
 </phyphox>

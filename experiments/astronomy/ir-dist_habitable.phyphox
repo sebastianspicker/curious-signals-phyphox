@@ -2,22 +2,21 @@
 <phyphox version="1.7" locale="en">
     <title>Habitable Zone: IR Temperature Signal and Distance</title>
     <category>*Astrolab University of Cologne</category>
-    <description>Measure infrared object-temperature indication and detector die temperature against mouse displacement. Calibrate the rail origin and scale for distance, and wait for stable readings at each position. This classroom heating model requires controlled target viewing geometry and independent reference thermometry.</description>
+    <description>Measure infrared object-temperature indication and detector die temperature against mouse displacement. Calibrate the rail origin and scale for distance, and wait for stable readings at each position. This classroom heating model requires controlled target viewing geometry and independent reference thermometry. Requires the CC2650 SensorTag (TMP007); the older CC2541 SensorTag (TMP006) sends thermopile voltage on the same characteristic and is not supported by this file.</description>
 
     <translations>
   <translation locale="de">
     <title>Habitable Zone: IR-Temperatursignal und Abstand</title>
     <category>*Astrolabor Universität zu Köln</category>
-    <description>IR-Objekttemperaturanzeige und Sensortemperatur über der Mausverschiebung messen. Für Abstände den Schienenursprung und die Skala kalibrieren und an jeder Position stabile Werte abwarten. Dieses Unterrichtsmodell zur Erwärmung erfordert eine kontrollierte Sichtgeometrie und unabhängige Referenzthermometrie.</description>
+    <description>IR-Objekttemperaturanzeige und Sensortemperatur über der Mausverschiebung messen. Für Abstände den Schienenursprung und die Skala kalibrieren und an jeder Position stabile Werte abwarten. Dieses Unterrichtsmodell zur Erwärmung erfordert eine kontrollierte Sichtgeometrie und unabhängige Referenzthermometrie. Erfordert das CC2650 SensorTag (TMP007); das ältere CC2541 SensorTag (TMP006) sendet auf derselben Charakteristik die Thermospannung und wird von dieser Datei nicht unterstützt.</description>
     <string original="IR Temperature Signal">IR-Temperatursignal</string>
     <string original="IR temperature signal">IR-Temperatursignal</string>
-    <string original="Use this graph as an IR temperature signal versus uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Nutze dieses Diagramm als IR-Temperatursignal in Abhängigkeit von einem unkalibrierten Abstand. Drehe die Maus nicht, weil sich die Gesamtstrecke nach einem Achsenwechsel nicht mehr rekonstruieren lässt.</string>
+    <string original="Use this graph as an IR temperature signal versus mouse displacement d (counts). Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Nutze dieses Diagramm als IR-Temperatursignal in Abhängigkeit von der Mausverschiebung d (Zählwerte). Drehe die Maus nicht, weil sich die Gesamtstrecke nach einem Achsenwechsel nicht mehr rekonstruieren lässt.</string>
     <string original="Temperature trend">Temperaturtrend</string>
     <string original="Qualitative IR temperature trend">Qualitativer IR-Temperaturtrend</string>
-    <string original="Use this view only for a qualitative trend comparison. The distance axis is uncalibrated and the graph is not a quantitative radiation law or habitable-zone calculator.">Nutze diese Ansicht nur für einen qualitativen Trendvergleich. Die Distanzachse ist unkalibriert und das Diagramm ist weder ein quantitatives Strahlungsgesetz noch ein Rechner für habitable Zonen.</string>
-    <string original="IR and Ambient Temperature">IR- und Umgebungstemperatur</string>
-    <string original="Ambient temperature">Umgebungstemperatur</string>
-    <string original="Compare the IR temperature signal with the ambient temperature at the same uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Vergleiche das IR-Temperatursignal mit der Umgebungstemperatur bei demselben unkalibrierten Abstand. Drehe die Maus nicht, weil sich die Gesamtstrecke nach einem Achsenwechsel nicht mehr rekonstruieren lässt.</string>
+    <string original="Use this view only for a qualitative trend comparison. The axis shows mouse displacement in counts, not a calibrated distance, and the graph is not a quantitative radiation law or habitable-zone calculator.">Nutze diese Ansicht nur für einen qualitativen Trendvergleich. Die Achse zeigt die Mausverschiebung in Zählwerten, keinen kalibrierten Abstand, und das Diagramm ist weder ein quantitatives Strahlungsgesetz noch ein Rechner für habitable Zonen.</string>
+    <string original="IR and Die Temperature">IR- und Sensortemperatur</string>
+    <string original="Compare the IR temperature signal with the detector die temperature at the same mouse displacement. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Vergleiche das IR-Temperatursignal mit der Sensortemperatur bei derselben Mausverschiebung. Drehe die Maus nicht, weil sich die Gesamtstrecke nach einem Achsenwechsel nicht mehr rekonstruieren lässt.</string>
     <string original="Temperature-Distance">Temperatur-Abstand</string>
     <string original="Setup">Aufbau</string>
     <string original="Calibration">Kalibrierung</string>
@@ -49,16 +48,15 @@
   <translation locale="fr">
     <title>Zone habitable : signal de température IR et distance</title>
     <category>*Astrolab University of Cologne</category>
-    <description>Mesurer l’indication IR de température de l’objet et la température de la puce en fonction du déplacement de souris. Étalonner l’origine et l’échelle du rail, puis attendre la stabilité à chaque position. Ce modèle pédagogique de chauffage exige une géométrie de visée contrôlée et une thermométrie de référence indépendante.</description>
+    <description>Mesurer l’indication IR de température de l’objet et la température de la puce en fonction du déplacement de souris. Étalonner l’origine et l’échelle du rail, puis attendre la stabilité à chaque position. Ce modèle pédagogique de chauffage exige une géométrie de visée contrôlée et une thermométrie de référence indépendante. Nécessite le SensorTag CC2650 (TMP007) ; l’ancien SensorTag CC2541 (TMP006) envoie la tension de thermopile sur la même caractéristique et n’est pas pris en charge par ce fichier.</description>
     <string original="IR Temperature Signal">Signal de température IR</string>
     <string original="IR temperature signal">Signal de température IR</string>
-    <string original="Use this graph as an IR temperature signal versus uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Utilise ce graphique comme signal de température IR en fonction d'une distance non calibrée. Évite de faire pivoter la souris, car la distance totale ne peut plus être reconstruite lorsque les axes changent.</string>
+    <string original="Use this graph as an IR temperature signal versus mouse displacement d (counts). Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Utilise ce graphique comme signal de température IR en fonction du déplacement de souris d (comptes). Évite de faire pivoter la souris, car la distance totale ne peut plus être reconstruite lorsque les axes changent.</string>
     <string original="Temperature trend">Tendance de température</string>
     <string original="Qualitative IR temperature trend">Tendance qualitative de température IR</string>
-    <string original="Use this view only for a qualitative trend comparison. The distance axis is uncalibrated and the graph is not a quantitative radiation law or habitable-zone calculator.">Utilise cette vue uniquement pour une comparaison qualitative des tendances. L'axe de distance n'est pas calibré et le graphique n'est ni une loi de rayonnement quantitative ni un calculateur de zone habitable.</string>
-    <string original="IR and Ambient Temperature">Température IR et ambiante</string>
-    <string original="Ambient temperature">Température ambiante</string>
-    <string original="Compare the IR temperature signal with the ambient temperature at the same uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Compare le signal de température IR avec la température ambiante à la même distance non calibrée. Évite de faire pivoter la souris, car la distance totale ne peut plus être reconstruite lorsque les axes changent.</string>
+    <string original="Use this view only for a qualitative trend comparison. The axis shows mouse displacement in counts, not a calibrated distance, and the graph is not a quantitative radiation law or habitable-zone calculator.">Utilise cette vue uniquement pour une comparaison qualitative des tendances. L'axe indique le déplacement de souris en comptes, non une distance étalonnée, et le graphique n'est ni une loi de rayonnement quantitative ni un calculateur de zone habitable.</string>
+    <string original="IR and Die Temperature">Température IR et de la puce</string>
+    <string original="Compare the IR temperature signal with the detector die temperature at the same mouse displacement. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change.">Compare le signal de température IR avec la température de la puce du détecteur pour le même déplacement de souris. Évite de faire pivoter la souris, car la distance totale ne peut plus être reconstruite lorsque les axes changent.</string>
     <string original="Temperature-Distance">Température-distance</string>
     <string original="Setup">Montage</string>
     <string original="Calibration">Étalonnage</string>
@@ -126,29 +124,29 @@
 
     <views>
   <view label="IR Temperature Signal">
-    <graph label="IR temperature signal" labelX="r" unitX="a.u." labelY="T" unitY="°C" partialUpdate="false">
+    <graph label="IR temperature signal" labelX="d" unitX="counts" labelY="T" unitY="°C" partialUpdate="false">
       <input axis="y">T_IRHist</input>
       <input axis="x">dHist</input>
     </graph>
-    <info label="Use this graph as an IR temperature signal versus uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change." />
+    <info label="Use this graph as an IR temperature signal versus mouse displacement d (counts). Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change." />
   </view>
   <view label="Temperature trend">
-    <graph label="Qualitative IR temperature trend" labelX="r" unitX="a.u." labelY="T" unitY="°C" partialUpdate="false">
+    <graph label="Qualitative IR temperature trend" labelX="d" unitX="counts" labelY="T" unitY="°C" partialUpdate="false">
       <input axis="y">T_IRHist</input>
       <input axis="x">dHist</input>
     </graph>
-    <info label="Use this view only for a qualitative trend comparison. The distance axis is uncalibrated and the graph is not a quantitative radiation law or habitable-zone calculator." />
+    <info label="Use this view only for a qualitative trend comparison. The axis shows mouse displacement in counts, not a calibrated distance, and the graph is not a quantitative radiation law or habitable-zone calculator." />
   </view>
-  <view label="IR and Ambient Temperature">
-    <graph label="IR temperature signal" labelX="r" unitX="a.u." labelY="T" unitY="°C" partialUpdate="false">
+  <view label="IR and Die Temperature">
+    <graph label="IR temperature signal" labelX="d" unitX="counts" labelY="T" unitY="°C" partialUpdate="false">
       <input axis="y">T_IRHist</input>
       <input axis="x">dHist</input>
     </graph>
-    <graph label="Detector die temperature" labelX="r" unitX="a.u." labelY="T" unitY="°C" partialUpdate="false">
+    <graph label="Detector die temperature" labelX="d" unitX="counts" labelY="T" unitY="°C" partialUpdate="false">
       <input axis="y">T_ambHist</input>
       <input axis="x">dHist</input>
     </graph>
-    <info label="Compare the IR temperature signal with the ambient temperature at the same uncalibrated distance. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change." />
+    <info label="Compare the IR temperature signal with the detector die temperature at the same mouse displacement. Avoid rotating the mouse, because the total distance can no longer be reconstructed once the axes change." />
   </view>
   <view label="Calibration">
     <edit label="Distance origin" default="0" decimal="true" signed="true" unit="m" min="0">
@@ -224,7 +222,7 @@
     <export>
   <set name="Temperature-Distance">
     <data name="t (s)">ir_t</data>
-    <data name="d (a.u.)">dHist</data>
+    <data name="d (counts)">dHist</data>
     <data name="r (m)">distance_m</data>
     <data name="T_IR (°C)">T_IRHist</data>
     <data name="T_die (°C)">T_ambHist</data>

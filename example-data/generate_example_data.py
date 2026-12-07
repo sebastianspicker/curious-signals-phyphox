@@ -1000,8 +1000,11 @@ def make_greenhouse() -> None:
             ambient = 22.0 + 4.5 * (1.0 - math.exp(-(t - 60.0) / 180.0))
             covered = 22.0 + 8.0 * (1.0 - math.exp(-(t - 60.0) / 150.0))
         else:
-            ambient = 22.2 + 4.5 * math.exp(-(t - 360.0) / 240.0)
-            covered = 22.2 + 8.0 * math.exp(-(t - 360.0) / 300.0)
+            # Cooling starts from the temperature reached at switch-off.
+            ambient_off = 22.0 + 4.5 * (1.0 - math.exp(-300.0 / 180.0))
+            covered_off = 22.0 + 8.0 * (1.0 - math.exp(-300.0 / 150.0))
+            ambient = 22.2 + (ambient_off - 22.2) * math.exp(-(t - 360.0) / 240.0)
+            covered = 22.2 + (covered_off - 22.2) * math.exp(-(t - 360.0) / 300.0)
         # BMP280 die temperature is typically above air because of self-heating.
         temp1 = ambient + 0.70 + 0.25 + rng.gauss(0.0, 0.02)
         temp2 = covered + 0.70 - 0.15 + rng.gauss(0.0, 0.02)
@@ -1305,8 +1308,10 @@ def make_tidal_locking() -> None:
             day += 15.0 * (1.0 - math.exp(-(t - 30.0) / 90.0))
             night += 1.7 * (1.0 - math.exp(-(t - 30.0) / 160.0))
         elif t >= 210.0:
-            day = 23.5 + 14.5 * math.exp(-(t - 210.0) / 120.0)
-            night = 22.9 + 1.6 * math.exp(-(t - 210.0) / 150.0)
+            day_off = 23.0 + 15.0 * (1.0 - math.exp(-180.0 / 90.0))
+            night_off = 22.8 + 1.7 * (1.0 - math.exp(-180.0 / 160.0))
+            day = 23.5 + (day_off - 23.5) * math.exp(-(t - 210.0) / 120.0)
+            night = 22.9 + (night_off - 22.9) * math.exp(-(t - 210.0) / 150.0)
         temp1 = quantize(day + 0.70 + 0.20 + rng.gauss(0.0, 0.02), 0.01)
         temp2 = quantize(night + 0.70 - 0.10 + rng.gauss(0.0, 0.02), 0.01)
         bmp_rows.append((t, temp1, temp2, bmp280_temp_encode(temp1), bmp280_temp_encode(temp2)))
@@ -1350,8 +1355,10 @@ def make_tidal_locking() -> None:
             day += 22.0 * (1.0 - math.exp(-(t - 30.0) / 65.0))
             night += 1.2 * (1.0 - math.exp(-(t - 30.0) / 140.0))
         elif t >= 210.0:
-            day = 24.0 + 21.0 * math.exp(-(t - 210.0) / 80.0)
-            night = 23.0 + 1.1 * math.exp(-(t - 210.0) / 130.0)
+            day_off = 23.0 + 22.0 * (1.0 - math.exp(-180.0 / 65.0))
+            night_off = 22.9 + 1.2 * (1.0 - math.exp(-180.0 / 140.0))
+            day = 24.0 + (day_off - 24.0) * math.exp(-(t - 210.0) / 80.0)
+            night = 23.0 + (night_off - 23.0) * math.exp(-(t - 210.0) / 130.0)
         amb1 = quantize(
             23.0 + 2.0 * smooth_pulse(t, 30.0, 20.0, 160.0, 40.0) + rng.gauss(0.0, 0.04), 0.03125
         )

@@ -2,7 +2,7 @@
 <phyphox version="1.17" locale="en">
   <title>Draft: Nano transit photometry</title>
   <category>Curious Signals drafts</category>
-  <description>Record raw RGBC counts and device/receive timestamps from Nano mode 6. Reduce locally entered baseline and plateau means, projected radius, and up to six complete two-threshold transit events. This is an unvalidated Nano-only adaptation of the corrected transit tool.</description>
+  <description>Record raw RGBC counts and device/receive timestamps from Nano mode 6. Reduce locally entered baseline and plateau means, planet radius from the entered geometry, and up to six complete two-threshold transit events. This is an unvalidated Nano-only adaptation of the corrected transit tool.</description>
   <data-containers>
     <container size="0">device_time</container>
     <container size="0">receive_time</container>
@@ -731,13 +731,13 @@
       <edit label="Upper normalized threshold" default="0.99" signed="true" decimal="true">
         <output>threshold_high</output>
       </edit>
-      <info>Measure background and bracketed local baseline/plateau means in raw clear counts. Enter measured geometry, then enable. Lower &lt; upper thresholds must lie between normalized plateau and 1. Events beginning before recording are ignored. Durations and periods use receive time, not device time. Up to six complete events are recomputed from retained history; no fixed-cycle divisor.</info>
+      <info>Measure background and bracketed local baseline/plateau means in raw clear counts. Enter measured geometry, then enable. Lower &lt; upper thresholds must lie between normalized plateau and 1. Events beginning before recording are ignored. Durations and periods use receive time, not device time. Up to six complete events are recomputed from retained history; no fixed-cycle divisor. Thresholds must clear the noise: keep the lower threshold at least three baseline standard deviations (plus any drift) below 1, and the upper threshold as far above the plateau; otherwise noise crossings count as events. If the depth is below about six such standard deviations, do not use event timing.</info>
     </view>
     <view label="Transit results">
       <value label="Local transit depth" unit="%" precision="4">
         <input>transit_depth</input>
       </value>
-      <value label="Projected planet radius" unit="cm" precision="4">
+      <value label="Planet radius" unit="cm" precision="4">
         <input>R_planet</input>
       </value>
       <value label="Planet/source radius" unit="%" precision="4">

@@ -54,54 +54,55 @@ papers on sensing, measurement and astronomical inference\par}
 \fancyhead[L]{\footnotesize\textsc{Retrospective}}
 \fronttitle{From signals to physical quantities}
 
-Curious Signals connects classroom sensor experiments with the physical models
-used to interpret them. Its twenty-one papers examine how calibration, timing and
-geometry relate recorded signals to physical quantities. Each paper makes that
-relationship explicit through a measurement model, a reference comparison and a
-worked reduction.
+Curious Signals collects twenty-one papers on classroom sensor experiments
+from 2018 to 2024. Each asks one question of a different apparatus: what must
+be known, beyond the recorded signal, before a sensor reading becomes a
+physical quantity? Each answers through a measurement model, a reference
+comparison and a worked reduction.
 
 The papers cover forty-three experiment definitions and analyse fifty-eight
-records. The reported results connect sensor readings to physical quantities
-through explicit conversion, calibration and timing conventions. Apparatus
-schematics identify the reference geometry, and each record retains its own time
-coordinates. The analyses distinguish observed variation from systematic effects
-and state the assumptions used to infer quantities beyond the recorded signals.
+records. Three results recur. A quiet trace is not an accurate one: scatter
+within a record does not bound a shared offset, scale or geometry error. A
+reference measured in the same state answers the intended question, whereas
+extremes picked from a whole record answer a different one. And time belongs to
+the measurement: every record keeps its own clock, and means are taken over
+stated windows.
 
 \overviewheading{Motion, fields and electrical measurements}
-The inertial studies use vector information to resolve orientation and motion.
 \paperlink{accelerometer}{Specific-force direction} gives static inclination
-when translational acceleration is negligible, while magnitude and laboratory
-alignment require separate references. \paperlink{gyroscope}{Gyroscope rate
-reversals} identify scale and offset only against independent reference rates;
-signed integrals distinguish net rotation about a fixed axis from accumulated
-motion, and a residual bias grows into an angle error over time. Magnetic
-calibration, heading and \paperlink{magnetometer}{indirect current measurement}
-each require their own reference information and stable geometry.
+when translational acceleration is negligible. In an eight-bit record, 81
+identical readings have zero scatter although one code step is $0.9^\circ$
+near level. A \paperlink{gyroscope}{rate reversal} against known rates returns
+a sensitivity of 0.872, the ratio between the library conversion and the
+datasheet scale; a residual bias of 0.14 degrees per second grows to
+$1.3^\circ$ within ten seconds of integration. Magnetic calibration, heading
+and \paperlink{magnetometer}{indirect current measurement} each need their own
+reference: at 0.020~A/$\mu$T, a background change of 1~$\mu$T reads as 20~mA.
 
-The electrical studies separate numerical conversion from calibration.
-\paperlink{analog-inputs}{ADC codes, voltage plateaux and RC curves} expose
-different roles for granularity, load and the timebase. A friction estimate
-depends on the \paperlink{static-friction}{inclination before first slip}, while
-contact history and mounting enter the inferred coefficient.
-\paperlink{audio-magnetic}{Sound envelopes and magnetic fields} track changes
-in a motor's operating state through complementary responses.
+In the \paperlink{analog-inputs}{voltage study}, a multimeter staircase gives
+a gain of 1.002 and an offset of 0.5~mV, while capacitor time constants of
+0.9997 and 0.9995~s survive any affine voltage error but not a timebase error.
+The \paperlink{static-friction}{inclination before first slip}, $25.1^\circ$,
+gives a friction coefficient of 0.47; a one-degree mounting error would
+outweigh the angular scatter nearly tenfold.
+\paperlink{audio-magnetic}{Sound level and stray magnetic field} follow a
+motor's switching by 11.6~dB and 4.0~$\mu$T through different physical paths.
 
 \overviewheading{Pressure, humidity and thermal response}
-Pressure connects to height, force and gas state through different boundary
-conditions. \paperlink{pressure}{Bracketed ambient references} resolve small
-height-related changes, while \paperlink{mission-to-mars}{enclosure and
-compression examples} require temperature, volume or area information to close
-the model; a slow pressure relaxation, for example, may reflect gas exchange or
-cooling.
+\paperlink{pressure}{Bracketed ambient references} resolve pressure changes of
+$-0.13$ and $-0.35$~hPa, or 1.1 and 3.0~m of height; a sealed-bag excursion of
+$+8$~hPa shows why a pressure change is not a height until its cause is known.
+In the \paperlink{mission-to-mars}{enclosure and compression examples}, a
+75-hPa compression warms the barometer die by 1.4~K where an adiabatic gas
+would warm by 6.2~K, and a slow pressure decline may be gas loss or cooling.
 
 \paperlink{temperature-humidity}{Paired temperature and humidity channels}
-distinguish warming from a change in water-vapour content. Enclosure-heating
-curves quantify contrasts and apparent response times, but a fitted response time
-does not identify a \paperlink{greenhouse}{heat-loss coefficient}; separating
-optical from convective effects requires controlled source power and independent
-air thermometry. The \paperlink{pressure-boiling}{boiling study} similarly
-separates a visible observational threshold from equilibrium saturation, while
-accounting for instrument range and the applicable thermodynamic domain.
+separate warming from moisture: relative humidity falls from 46.8 to 40.4\%
+while vapour pressure changes by less than one per cent. A covered vessel
+warms 3.2~K more than an open one, but its fitted response time does not
+identify a \paperlink{greenhouse}{heat-loss coefficient}. In the
+\paperlink{pressure-boiling}{boiling study}, sustained boiling lies 0.25~K
+(RMS) from the saturation curve and liquid-labelled states about 5~K below it.
 
 \newpage
 \fronttitle{Light, geometry and inference}
@@ -109,51 +110,48 @@ accounting for instrument range and the applicable thermodynamic domain.
 \overviewheading{Optics and radiometry}
 Optical ratios become interpretable once the reference, detector weighting and
 viewing geometry are specified. The \paperlink{light-rgb}{RGB, LED and UV
-examples} separate detector-weighted transmission from an absolute radiometric
-scale. \paperlink{illuminance-distance}{Distance studies} recover exponents close
-to two and quantify the roles of averaging and the source-origin convention.
-\paperlink{albedo}{Reflected-light ratios} depend on the illumination and viewing
-geometry, whereas Bond albedo integrates reflected power over angle and stellar
-spectrum.
+examples} distinguish selective response from clipping at 4100 counts and
+resolve transmissions of 0.500, 0.400 and 0.283 without an absolute scale.
+\paperlink{illuminance-distance}{Distance studies} recover exponents of 2.001
+and 1.988; a one-millimetre shift of the distance origin moves either by
+0.005 to 0.006. \paperlink{albedo}{Reflected-light ratios} of 0.364 and 0.368 for a
+grey target agree between two detectors, whereas a whole-record contrast near
+100\% only reports that the sensor was covered.
 
 \paperlink{malus-law}{Settled-angle polarimetry} separates scale, floor and
-angular zero in a cosine-squared response, with the angular reference entering
-the interpretation of the fitted phase. The
-\paperlink{colour-temperature}{colour-temperature study} obtains a consistent
-colour ordering through a transferred sensor matrix, but its temperature scale
-inherits that matrix's calibration. \paperlink{ir-distance}{Infrared radiometry}
-relates temperature to emissivity, scene coverage and detector thermal state;
-outward and return branches reveal the role of acquisition history. In
-\paperlink{spectral-fingerprints}{paired spectra}, removal of a shared feature
-separates total attenuation from additional attenuation. Wavelength calibration,
-spectral resolution and detection significance enter as distinct quantities.
+angular zero; averaging lowers the fit residual from 7.1 to 0.5 counts. The
+\paperlink{colour-temperature}{colour-temperature study} orders three sources
+at 2548, 3935 and 6114~K, a scale that inherits a matrix calibrated for
+another sensor. In \paperlink{ir-distance}{infrared radiometry}, a ten per
+cent change of sensitivity moves a 44.9~$^\circ$C result by about 2~K, and
+outward and return readings at one position differ by 1.04~K. In
+\paperlink{spectral-fingerprints}{paired spectra}, most of a 55\% depression
+is shared by the comparison spectrum; the additional depth is 0.132.
 
 \overviewheading{Planetary and astronomical models}
-The astronomical studies retain the same order of inference: constrain the
-forcing and detector response, then interpret the physical model.
-\paperlink{tidal-locking}{Illumination and thermal-contrast examples} separate
-incidence geometry from absorbed power, heat redistribution and sensor
-response.
+The astronomical studies keep the same order of inference: constrain the
+forcing and the detector response, then interpret the physical model.
+\paperlink{tidal-locking}{Illumination and thermal-contrast examples} give a
+day-to-night illuminance ratio of 450 and thermal contrasts of 19.4 and
+11.5~K, and show a symmetry test that fails at zero tilt.
 
-\paperlink{transit-method}{Laboratory transit photometry} brings together
-detectors, actual timestamps and visible-area models. Local reference windows
-recover shallow deficits near four percent in the worked examples, while
-whole-record extrema answer a different question. Coarse sampling can miss a
-short feature altogether. Planet--moon overlaps, dark source patches and pairs
-of luminous bodies alter the brightness integral in different ways, so no single
-conversion turns a light-curve minimum into an object radius.
-The \paperlink{coronagraph-contrast}{occulting-mask study} completes the theme:
-background suppression, target throughput and noise together determine
-detectability.
+\paperlink{transit-method}{Laboratory transit photometry} recovers local
+deficits of 3.95 to 4.00\% along three acquisition paths; for a fourth,
+noisier sequence a whole-record extrema estimate reaches 19.3\%. Six of sixteen coarse sampling phases miss
+a half-second feature altogether. Planet--moon overlap, a dark source patch
+and a luminous companion alter the brightness integral in different ways, so
+no single conversion turns a light-curve minimum into a radius. In the
+\paperlink{coronagraph-contrast}{occulting-mask study}, the mask retains 36\%
+of the background and 36\% of the target signal: the image darkens, but the
+noise-normalized signal falls to 79\%.
 
 \overviewheading{A common experimental discipline}
-The collection treats calibration, geometry, time response and uncertainty as
-parts of the physical argument. Sample variability, shared offsets and correlated
-errors enter the uncertainty of a derived quantity through its measurement model;
-scatter within a record does not bound its systematic error. Across the studies,
-the reported comparisons connect the observed signals to the inferred quantities
-and their uncertainties. Independent references and explicit model assumptions
-establish the scope of each physical interpretation.
+Calibration, geometry, time response and uncertainty are parts of the physical
+argument in every paper. Shared offsets and correlated errors enter the
+uncertainty of a derived quantity through its measurement model. Independent
+references and explicit model assumptions set the scope of each
+interpretation, and each paper states which further measurement would extend
+it.
 
 \vfill
 {\footnotesize
@@ -175,7 +173,7 @@ article pages\par}
 \begingroup
 \small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.68\textwidth}@{\hspace{0.03\textwidth}}p{0.18\textwidth}@{\hspace{0.03\textwidth}}>{\raggedleft\arraybackslash}p{0.08\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000 }p{0.68\textwidth}@{\hspace{0.03\textwidth}}p{0.18\textwidth}@{\hspace{0.03\textwidth}}>{\raggedleft\arraybackslash}p{0.08\textwidth}@{}}
 \toprule
 Paper & Date & Pages\\[0.35em]
 \midrule
@@ -193,7 +191,7 @@ Paper & Date & Pages\\[0.35em]
 \begingroup
 \small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}p{0.68\textwidth}@{\hspace{0.03\textwidth}}p{0.18\textwidth}@{\hspace{0.03\textwidth}}>{\raggedleft\arraybackslash}p{0.08\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash\hyphenpenalty=10000 }p{0.68\textwidth}@{\hspace{0.03\textwidth}}p{0.18\textwidth}@{\hspace{0.03\textwidth}}>{\raggedleft\arraybackslash}p{0.08\textwidth}@{}}
 \toprule
 Paper & Date & Pages\\[0.35em]
 \midrule

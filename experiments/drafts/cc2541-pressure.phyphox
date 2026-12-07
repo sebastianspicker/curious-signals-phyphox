@@ -73,7 +73,7 @@
             <input clear="false">offset</input>
             <output clear="true">pressure_candidate</output>
         </formula>
-        <formula formula="100*([1]*[2_]/256+[3]*64)/65536">
+        <formula formula="([1]*[2_]/256+[3]*64)/65536">
             <input clear="false">c0</input>
             <input clear="false">temperature_raw</input>
             <input clear="false">c1</input>

@@ -189,7 +189,7 @@
       <edit label="Secondary (shallower) minimum mean" default="0" signed="true" decimal="true">
         <output>secondary_mean</output>
       </edit>
-      <info>Enter the combined unobscured baseline and dark means under Calibration. Enter measured minima means from reproducible windows. Primary is the deeper eclipse: primary_mean &lt;= secondary_mean. Each depth=(baseline-minimum)/(baseline-dark), contrast=(secondary-primary)/(baseline-dark). Label which luminous body is hidden from geometry/video. Equal depths do not identify which star is hotter.</info>
+      <info>Enter the combined unobscured baseline and dark means under Calibration. Enter measured minima means from reproducible windows. Primary is the deeper eclipse: primary_mean &lt;= secondary_mean. Each depth=(baseline-minimum)/(baseline-dark), contrast=(secondary-primary)/(baseline-dark). Label which luminous body is hidden from geometry/video. The depth ratio equals the detector-band surface-brightness ratio of the hidden bodies only if equal areas are eclipsed; it does not by itself give temperatures.</info>
       <value label="Primary eclipse depth" unit="1" precision="4">
         <input>primary_depth</input>
       </value>

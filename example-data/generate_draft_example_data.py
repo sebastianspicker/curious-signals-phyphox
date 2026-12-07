@@ -211,7 +211,7 @@ def make_audio_magnetic() -> None:
         on = any(start <= t < end for start, end in ((10, 20), (30, 40), (50, 60)))
         rms = 0.012 if not on else 0.045 * (1.0 + 0.05 * math.sin(2.0 * math.pi * 2.0 * t))
         rms = max(0.0, rms + rng.gauss(0.0, 0.0015))
-        noise_corrected = math.sqrt(max(0.0, rms * rms - 0.010**2))
+        noise_corrected = math.sqrt(rms * rms - 0.010**2) if rms > 0.010 else math.nan
         level = 20.0 * math.log10(rms / 0.020) if rms > 0 else math.nan
         audio_rows.append((t, rms, 4800, 48000.0, 0.1, noise_corrected, level))
     add_dataset(
@@ -555,21 +555,21 @@ def make_cc2541_magnetometer() -> None:
 def make_cc2541_pressure() -> None:
     rng = random.Random(SEED + 107)
     times = sensor_clock(61, 1.0, rng)
-    c0, c1, c2, c3, c4, c5, c6, c7 = 30000, 400, 40000, 1000, -200, 100, -300, 50
+    c0, c1, c2, c3, c4, c5, c6, c7 = 30000, 23717, 40000, 1000, -200, 100, -300, 50
     rows: list[tuple[object, ...]] = []
     for t in times:
         target_t = 23.0 + 0.4 * (1.0 - math.exp(-t / 60.0)) + rng.gauss(0.0, 0.04)
         leak = 1.5 * clamp((t - 28.0) / 17.0, 0.0, 1.0)
         target_p = 1008.0 + (20.0 - leak) * smooth_pulse(t, 20.0, 5.0, 20.0, 5.0)
         target_p += rng.gauss(0.0, 0.03)
-        ut = int(round(((target_t * 65536.0 / 100.0) - c1 * 64.0) * 256.0 / c0))
+        ut = int(round((target_t * 65536.0 - c1 * 64.0) * 256.0 / c0))
         ut = int(clamp(ut, -32768, 32767))
         sensitivity = c2 + c3 * ut / 2**17 + c4 * ut**2 / 2**34
         offset = c5 * 2**14 + c6 * ut / 8 + c7 * ut**2 / 2**19
         up = int(round((target_p * 100.0 * 2**14 - offset) / sensitivity))
         up = int(clamp(up, 0, 65535))
         pressure = (sensitivity * up + offset) / 2**14 / 100.0
-        temperature = 100.0 * (c0 * ut / 256.0 + c1 * 64.0) / 65536.0
+        temperature = (c0 * ut / 256.0 + c1 * 64.0) / 65536.0
         rows.append((t, up, ut, pressure, temperature))
     add_dataset(
         "cc2541-pressure.example.csv",
@@ -1031,7 +1031,9 @@ def make_greenhouse_single() -> None:
                 22.0 + 8.0 * (1.0 - math.exp(-(t - 60.0) / 150.0)) + 0.7 + rng.gauss(0.0, 0.02)
             )
         else:
-            temperature = 22.2 + 8.0 * math.exp(-(t - 240.0) / 180.0) + 0.7 + rng.gauss(0.0, 0.02)
+            reached = 22.0 + 8.0 * (1.0 - math.exp(-180.0 / 150.0))
+            temperature = 22.2 + (reached - 22.2) * math.exp(-(t - 240.0) / 180.0)
+            temperature += 0.7 + rng.gauss(0.0, 0.02)
         temperature = quantize(temperature, 0.01)
         raw = bmp280_temp_encode(temperature)
         rise = temperature - 22.0

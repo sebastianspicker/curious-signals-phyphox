@@ -172,6 +172,10 @@ void readLightRgb(float& ch2, float& ch3, float& ch4, float& ch5) {
   }
   int r = 0, g = 0, b = 0, c = 0;
   APDS.readColor(r, g, b, c);
+  // readColor() switches the colour engine off. Re-arm it now so a fresh
+  // integration (about 14 ms) is complete before the next 50 ms frame;
+  // otherwise every second frame carries NaN.
+  APDS.colorAvailable();
   ch2 = (float)c;
   ch3 = (float)r;
   ch4 = (float)g;

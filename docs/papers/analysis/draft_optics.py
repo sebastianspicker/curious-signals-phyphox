@@ -428,7 +428,7 @@ def figures() -> dict[str, dict]:
         physical_limits = {
             "Source distance (m)": ["ymin=0,ymax=3300", "ymin=-15,ymax=36"],
             "Ruler distance (m)": ["ymin=0,ymax=3300", "ymin=99,ymax=108"],
-            "Analyzer angle (degree)": ["ymin=-0.05,ymax=1.3", "ymin=-0.003,ymax=0.055"],
+            "Analyser angle (degree)": ["ymin=-0.05,ymax=1.3", "ymin=-0.003,ymax=0.055"],
         }
         if xlabel in physical_limits:
             for item, limits in zip(panels, physical_limits[xlabel]):
@@ -555,7 +555,7 @@ def figures() -> dict[str, dict]:
                     options=r"width=0.96\columnwidth",
                 ),
             ],
-            xlabel="Analyzer angle (degree)",
+            xlabel="Analyser angle (degree)",
         ),
         SLUGS[4]: figure(
             [

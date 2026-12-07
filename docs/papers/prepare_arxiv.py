@@ -36,7 +36,7 @@ CITE = re.compile(r"\\cite(?:\[[^\]]*\])?\{([^{}]+)\}")
 BIBITEM = re.compile(r"\\bibitem(?:\[[^\]]*\])?\{([^{}]+)\}")
 NAME = re.compile(r"[a-zA-Z0-9_+.,=/-]+")
 NOTE = (
-    r"Part of the 2026 \emph{Curious Signals} retrospective of work carried out in "
+    r"Part of the 2026 \emph{Curious Signals} retrospective of work dated to about "
     "{year}; references, apparatus descriptions and supporting materials updated "
     "in October 2026."
 )

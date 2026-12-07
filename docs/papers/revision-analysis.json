@@ -216,7 +216,7 @@
     "greenhouse": {
       "inputs": {
         "astronomy/greenhouse.example.csv": {
-          "sha256": "41bb88fff5836f474fc57152ddc0cdb88b102b9f3b03e126efe56d9b5e6f4b1a",
+          "sha256": "e0dae818012d9f2986b23ce4bd4099a366630cc39d4b1d872229929cfe38c07e",
           "rows": 601,
           "columns": [
             "Time (min)",
@@ -228,7 +228,7 @@
           "missing_cells": 0
         },
         "drafts/greenhouse-single.example.csv": {
-          "sha256": "7ca658a88b15b949ffa1895176f6167c1735a8652fee96134acc2bf4040e3dc3",
+          "sha256": "f981b1512ad5a17fd0496dda159829a540a1b0b8b0e873b7fcaf483fad519982",
           "rows": 301,
           "columns": [
             "Receive time (s)",
@@ -313,7 +313,7 @@
     "tidal-locking": {
       "inputs": {
         "astronomy/tidal-locking_bmp280.example.csv": {
-          "sha256": "76d830aab94355b13867a93a3eefa83aeb10449e82bab9851d6886000898848e",
+          "sha256": "b71163efeff6ff97cd1d6167de8d64639d4052dcc3ad99b7a8a4ae125de67578",
           "rows": 301,
           "columns": [
             "Time (s)",
@@ -337,7 +337,7 @@
           "missing_cells": 0
         },
         "astronomy/tidal-locking_tmp007.example.csv": {
-          "sha256": "1611b9a47ad8d4e9e944dcf486e656d3b16ad2ff426d5a2affbf0d9ea6a065ba",
+          "sha256": "83ee4580967260dae3b523979654e83a4cba893b95a154441a4b8d6b131ac03d",
           "rows": 1001,
           "columns": [
             "Time (s)",
@@ -1047,7 +1047,7 @@
       "mean_displayed_rise_K": 5.9925,
       "display_reference_C": 22.0,
       "display_reference_minus_measured_baseline_K": -0.7008928571428577,
-      "switch_off_step_K": 2.6099999999999994,
+      "switch_off_step_K": 0.0,
       "switch_off_times_s": [
         239.003618,
         240.003464

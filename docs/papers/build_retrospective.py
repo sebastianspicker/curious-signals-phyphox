@@ -183,6 +183,8 @@ def front_source(papers: list[dict], front_pages: int) -> str:
         slug, group = paper["slug"], paper["group"]
         half = halves[0 if group in groups[:2] else 1]
         if group != previous:
+            if half:
+                half.append(r"\addlinespace[0.7em]")
             half.append(r"\multicolumn{3}{@{}l}{\contentsgroup{" + tex(group) + r"}}\\[0.65em]")
         half.append(
             r"\paperlink{"
