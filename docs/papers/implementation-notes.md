@@ -23,7 +23,7 @@ examples. Auxiliary calculations remain reproducible, including alternative
 windows that are no longer repeated as competing headline results in the papers.
 
 The topic research notes under `research/` record the literature search and
-reference selection. Figures use the caption label **Example data**. The
+reference selection. Data origin is stated once per paper, not in captions. The
 articles discuss physical results and inference; these notes retain the
 acquisition and reproduction details.
 
@@ -50,7 +50,7 @@ conversion; the paper evaluates repeatability without using that column as an
 independent reference. The colour-temperature conversion uses a matrix devised
 for the TCS3414CS, so it does not establish an APDS-9960 calibration. The seasons
 example fails the expected hemispheric reversal and is analyzed as a geometry
-test. Heating fits stop before discontinuities at lamp-off. Per-paper methods,
+test. Heating fits stop before lamp-off. Per-paper methods,
 numerical windows and supporting sources are recorded in the analysis reports
 and topic research notes.
 
@@ -159,10 +159,10 @@ transformations are:
 - Transit figures: divide each full record by its first event's local baseline.
   Numerical depth estimates instead use a local baseline for each event.
 
-The greenhouse and tidal-locking examples contain discontinuities at lamp-off.
-The analysis preserves them and restricts heating fits or comparison windows to
-the preceding heating branch. It does not fit one continuous exponential across
-the change.
+The greenhouse and tidal-locking examples cool continuously from the
+temperature reached at lamp-off (the generators were corrected on 2026-11-10;
+earlier editions stepped upward there). The analysis restricts heating fits and
+comparison windows to the preceding heating branch.
 
 The analysis modules preserve the stated interval-boundary conventions. Minute
 timestamps in the thermal examples are converted to seconds and rounded to six

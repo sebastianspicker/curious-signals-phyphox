@@ -4,7 +4,7 @@
 
 **Data provenance.** The datasets analysed here are deterministic example data, generated for the October 2026 edition from fixed seeds by the scripts in `example-data/`. They are modelled on the named sensors' units, sampling, resolution, noise and limits, so the methods can be followed and rerun; they are not recordings from the original work. The date above is the author's approximate dating of that work, not of these data.
 
-**Abstract.** Metre-scale elevation changes produce small pressure differences that can be obscured by ambient drift. An LPS22HB example record is reduced using reference intervals before and after each event. Interpolation at the event's mean time gives pressure changes of $-0.132$ and $-0.351$ hPa, corresponding to height differences of 1.12 and 2.99 m for an isothermal air column at 293.15 K. A separate $+7.96$-hPa sealed-bag excursion demonstrates why a pressure change cannot be assigned a height without identifying its physical cause. The analysis makes the bracketed-reference estimator explicit and separates within-window scatter, calibration covariance and atmospheric-model uncertainty.
+**Abstract.** Metre-scale elevation changes produce small pressure differences that can be obscured by ambient drift. An LPS22HB example record is reduced using reference intervals before and after each event. Interpolation at the event's mean time gives pressure changes of $-0.132$ and $-0.351$ hPa, corresponding to height differences of 1.12 and 2.99 m for an isothermal air column at 293.15 K. A separate $+7.96$-hPa sealed-bag excursion demonstrates why a pressure change cannot be assigned a height without identifying its physical cause. The analysis makes the bracketed-reference estimator explicit and identifies the separate contributions to its uncertainty: within-window scatter, calibration covariance and the atmospheric model.
 
 **Keywords:** Barometry, relative height, bracketed references, ambient drift, differential pressure.
 
@@ -55,7 +55,7 @@ All windows are half-open. The first elevation uses before, event and after wind
 | Second elevation | 120 | -0.351 | 2.99 |
 | Bag compression | 79 | 7.96 | — |
 
-For the first elevation, the interpolated reference is 1009.8119 hPa and the event mean is 1009.6803 hPa. The second gives 1009.7764 and 1009.4250 hPa. These changes have the sign expected for increased height. Their within-event standard deviations are 0.019 and 0.021 hPa, respectively. Those dispersions describe pressure variability within each selected interval, including any drift. The height-uncertainty model combines interval statistics with reference, calibration and atmospheric-model contributions.
+For the first elevation, the interpolated reference is 1009.8119 hPa and the event mean is 1009.6803 hPa. The second gives 1009.7764 and 1009.4250 hPa. These changes have the sign expected for increased height. Their within-event standard deviations are 0.019 and 0.021 hPa, respectively. Those dispersions describe pressure variability within each selected interval, including any drift. A height uncertainty would combine them with the reference, calibration and atmospheric-model contributions of the next section; none is assigned here.
 
 The positive bag excursion answers a different causal question. Its reference and event means are 1009.7100 and 1017.6744 hPa. Applying a hydrostatic height conversion to this sealed volume would describe a fictitious descent.
 

@@ -82,7 +82,7 @@ The [topic literature reviews](research/README.md) document the expanded researc
 
 ## Build and verify
 
-Required: Python 3.11+, PyMuPDF, `latexmk`, `pdflatex`, BibTeX and Poppler (`pdfinfo`, plus `pdftoppm` for visual review). TeX Live needs IEEEtran, Latin Modern, AMS math, booktabs, siunitx, TikZ, PGFPlots, microtype, hyperref, geometry, adjustbox, fancyhdr, longtable, flafter and xurl. The analysis uses only the Python standard library; PyMuPDF assembles and numbers the collection while preserving vector content and links. Install the paper extra in the project's virtual environment with `python -m pip install -e '.[papers]'`. Once dependencies are installed, builds need no network access or shell escape.
+Required: Python 3.12+, PyMuPDF, `latexmk`, `pdflatex`, BibTeX and Poppler (`pdfinfo`, plus `pdftoppm` for visual review). TeX Live needs IEEEtran, Latin Modern, AMS math, booktabs, siunitx, TikZ, PGFPlots, microtype, hyperref, geometry, adjustbox, fancyhdr, longtable, flafter and xurl. The analysis uses only the Python standard library; PyMuPDF assembles and numbers the collection while preserving vector content and links. Install the paper extra in the project's virtual environment with `python -m pip install -e '.[papers]'`. Once dependencies are installed, builds need no network access or shell escape.
 
 ```sh
 # Recreate analysis tables and plot definitions after changing data or analysis:

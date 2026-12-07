@@ -13,6 +13,12 @@ and how to tell us about anything new.
   in phyphox on every phone and with every device before you receive them. If
   an experiment won't open, shows an empty screen or shows numbers that make no
   sense, please report it.
+- **The light experiment's firmware fix hasn't run on a board.** Earlier
+  firmware delivered light and colour readings only in every second 50 ms
+  frame, with empty values in between. The firmware source now restarts the
+  light sensor after each reading, but this change hasn't been compiled or
+  tried on hardware. If every second light reading is still empty, please
+  report it.
 - **The draft experiments are drafts.** They appear in phyphox under the
   category "Curious Signals drafts", and their titles start with "Draft". Their
   set-up, calibration and interpretation haven't been checked with the real

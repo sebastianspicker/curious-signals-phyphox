@@ -38,7 +38,7 @@ their required device generation explicitly.
 | Eclipsing binary light curves | [Read](../papers/companions/transit-method.md) | [Open](../../experiments/drafts/eclipsing-binary.phyphox) | Clear light, primary/secondary depths and phase from an entered period |
 | Seasons and obliquity | [Read](../papers/companions/tidal-locking.md) | [Open](../../experiments/drafts/seasons-obliquity.phyphox) | Nano light snapshots with entered geometry and captured calibration |
 | Malus' law | [Read](../papers/companions/malus-law.md) | [Open](../../experiments/drafts/malus-law.phyphox) | Nano light and entered protractor angles, cos² comparison and residuals |
-| Illuminance versus distance | [Read](../papers/companions/illuminance-distance.md) | [Open](../../experiments/drafts/illuminance-distance.phyphox) | CC2650 light plus calibrated HID mouse position, explicit clock alignment |
+| Illuminance versus distance | [Read](../papers/companions/illuminance-distance.md) | [Open](../../experiments/drafts/illuminance-distance.phyphox) | CC2650 light plus calibrated HID mouse position, most-recent-report pairing on receive time |
 | Relative light versus ruler distance | [Read](../papers/companions/illuminance-distance.md) | [Open](../../experiments/drafts/illuminance-distance-manual.phyphox) | Nano light snapshots and entered ruler distance, inverse-square comparison |
 | Indicative colour temperature | [Read](../papers/companions/colour-temperature.md) | [Open](../../experiments/drafts/colour-temperature.phyphox) | Nano RGBC, editable colour matrix, guarded chromaticity and McCamy estimate |
 

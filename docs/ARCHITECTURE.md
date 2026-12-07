@@ -74,13 +74,15 @@ never enters the core generator.
 Additional drafts may use the existing Nano protocol, external sensor protocols
 or explicitly entered observations. `scripts/check_drafts.py` validates their
 manifest coverage, structural references and acquisition contracts, then calls
-five focused XML fixture groups. The twenty-one topic papers cover all
-forty-three experiments. The paper manifest separates the forty-three
-`analysis_sources` from the canonical `papers`, whose `analysis_ids` partition
-those sources. The original fifteen reductions, twenty-eight additional
-reductions and fifteen supplementary analyses retain their own source IDs.
-The draft manifest links each device to its canonical paper and retains the
-experimental validation status.
+five focused XML fixture groups.
+
+The twenty-one topic papers cover all forty-three experiments. The paper
+manifest separates the forty-three `analysis_sources` from the canonical
+`papers`, whose `analysis_ids` partition those sources. The original fifteen
+reductions, twenty-eight additional reductions and fifteen supplementary
+analyses retain their own source IDs. The draft manifest links each device to
+its canonical paper and retains the experimental validation status.
+
 `make bundle-drafts` packages the reviewed XML and editable companions locally
 under `output/drafts/`; it does not add them to the core release bundle.
 
@@ -343,7 +345,7 @@ a disposable `Checkout` copy instead of patching module internals.
 
 - Change shared wire or mode facts in `protocol/contract.json`, update every
   affected concrete implementation (firmware, XML sources and includes, preview
-  preview data, docs tables), and describe the compatibility impact. `make validate`
+  data, docs tables), and describe the compatibility impact. `make validate`
   checks the XML and the firmware literals against the contract; the preview is
   kept in step by hand here and by the maintainer's separate behaviour tests.
 - Edit core experiments under `src/phyphox/` and rebuild their matching root

@@ -4,28 +4,28 @@
 
 **Data provenance.** The datasets analysed here are deterministic example data, generated for the October 2026 edition from fixed seeds by the scripts in `example-data/`. They are modelled on the named sensors' units, sampling, resolution, noise and limits, so the methods can be followed and rerun; they are not recordings from the original work. The date above is the author's approximate dating of that work, not of these data.
 
-A settled-angle polarization experiment separates the angular response of an analyzer from the arbitrary scale of a light sensor. Ten paired example observations are compared with continuous light plateaux at the same protractor settings. A harmonic fit to the plateau means gives an amplitude of 1020.44 counts, a floor of 13.04 counts and an angular-zero estimate of 0.012 degrees. The root-mean-square residual decreases from 7.13 counts for individual snapshots to 0.51 counts for interior means. These estimates explain the positive residuals obtained when an independently specified parallel reference is used; angular accuracy is set by the angle reference, while the crossed-analyzer floor combines several optical and detector contributions.
+A settled-angle polarization experiment separates the angular response of an analyser from the arbitrary scale of a light sensor. Ten paired example observations are compared with continuous light plateaux at the same protractor settings. A harmonic fit to the plateau means gives an amplitude of 1020.44 counts, a floor of 13.04 counts and an angular-zero estimate of 0.012 degrees. The root-mean-square residual decreases from 7.13 counts for individual snapshots to 0.51 counts for interior means. These estimates explain the positive residuals obtained when an independently specified parallel reference is used; angular accuracy is set by the angle reference, while the crossed-analyser floor combines several optical and detector contributions.
 
 **Keywords:** Malus' law, polarization, relative photometry, harmonic regression, angular calibration.
 
 ## An angular projection with a measurable floor
 
-The intensity transmitted by an ideal analyzer follows from the projection of a linearly polarized electric field onto its transmission axis. Squaring the field amplitude gives
+The intensity transmitted by an ideal analyser follows from the projection of a linearly polarized electric field onto its transmission axis. Squaring the field amplitude gives
 $$
 S(\theta)=B+A\cos^2(\theta-\theta_0),
 \tag{1}
 $$
 where $A$ is the parallel-minus-crossed signal, $B$ the angularly independent floor and $\theta_0$ the protractor reading corresponding to parallel axes. The square applies to the cosine, rather than to the angle itself. A detector need not provide an absolute radiometric unit to test this relative dependence; it must respond linearly while the spectrum and geometry remain fixed.
 
-Monteiro and colleagues used a smartphone's ambient-light and orientation sensors with an LCD source [1](https://doi.org/10.1119/1.4981030). An Arduino implementation by Freitas and colleagues measured analyzer angle using a mechanically coupled potentiometer [2](https://doi.org/10.1088/1361-6552/aab43d). These arrangements emphasize complementary requirements: light and angle must refer to the same optical state, and the measured orientation must correspond to the angle between the polarization axes. A baffled Arduino arrangement also illustrates how stray-light suppression helps separate the angular signal from its floor [3](https://doi.org/10.21923/jesd.874073).
+Monteiro and colleagues used a smartphone's ambient-light and orientation sensors with an LCD source [1](https://doi.org/10.1119/1.4981030). An Arduino implementation by Freitas and colleagues measured analyser angle using a mechanically coupled potentiometer [2](https://doi.org/10.1088/1361-6552/aab43d). These arrangements emphasize complementary requirements: light and angle must refer to the same optical state, and the measured orientation must correspond to the angle between the polarization axes. A baffled Arduino arrangement also illustrates how stray-light suppression helps separate the angular signal from its floor [3](https://doi.org/10.21923/jesd.874073).
 
-The present arrangement observes the angle on a protractor after rotation has stopped. An original Nano 33 BLE Sense supplies APDS-9960 clear counts while the analyzer alone rotates. The detector therefore remains in the same orientation. This avoids treating the detector board's movement as an independent measurement of analyzer angle, but requires an explicit manual association at each settled position.
+The present arrangement observes the angle on a protractor after rotation has stopped. An original Nano 33 BLE Sense supplies APDS-9960 clear counts while the analyser alone rotates. The detector therefore remains in the same orientation. This avoids treating the detector board's movement as an independent measurement of analyser angle, but requires an explicit manual association at each settled position.
 
 ## Geometry and paired observations
 
-Figure 1 shows a fixed polarizer followed by a rotatable analyzer and detector. A verified linearly polarized LCD can replace the lamp–polarizer pair. Its displayed area and brightness must then remain fixed: translating the viewed region or changing screen settings can alter the detected signal independently of analyzer angle. The APDS-9960 has broad spectral channels and a programmable integration stage [4](https://docs.broadcom.com/doc/AV02-4191EN); the clear signal is used here as a relative optical observable.
+Figure 1 shows a fixed polarizer followed by a rotatable analyser and detector. A verified linearly polarized LCD can replace the lamp–polarizer pair. Its displayed area and brightness must then remain fixed: translating the viewed region or changing screen settings can alter the detected signal independently of analyser angle. The APDS-9960 has broad spectral channels and a programmable integration stage [4](https://docs.broadcom.com/doc/AV02-4191EN); the clear signal is used here as a relative optical observable.
 
-*Fixed illumination and detector geometry with a rotating analyzer. The protractor angle is observed only after the light has settled.* View apparatus schematic (built locally at `output/pdf/malus-law.pdf`)
+*Fixed illumination and detector geometry with a rotating analyser. The protractor angle is observed only after the light has settled.* View apparatus schematic (built locally at `output/pdf/malus-law.pdf`)
 
 The data contain ten states from $0$ to $90$ degrees in $10$-degree increments, each lasting approximately six seconds. A paired observation includes the manual angle, one light count and its device and receive times. The captured count and both times match the continuous light record, so the snapshot association can be checked without assuming that the two clocks are equal.
 
@@ -55,15 +55,15 @@ An unweighted linear least-squares solution gives $A=2\sqrt{b^2+c^2}$, $B=a-\sqr
 
 The plateau fit implies a parallel response near 1033.5 counts, explaining the predominantly positive residuals against the specified 1010-count reference. The snapshot residual RMS relative to the fixed unit-amplitude, zero-offset cosine-squared curve is 0.0186 in normalized signal. Allowing amplitude, floor and zero to vary separates the fitted optical response from scatter around the model.
 
-Averaging substantially reduces residual scatter. The fitted angular zero is a point estimate whose uncertainty depends on the protractor resolution and angular calibration. Reporting the numerical phase to hundredths of a degree distinguishes the fit's numerical precision from the uncertainty of the angle reference.
+Averaging substantially reduces residual scatter. The fitted angular zero is a point estimate: the thousandths of a degree in the table above are numerical output of the fit, whereas its uncertainty is set by the protractor resolution and angular calibration.
 
 ## Identifiability near extinction
 
-The fitted floor combines every contribution that is approximately independent of angle: detector offset, ambient light, incomplete polarization and analyzer leakage can all enter $B$. A single sweep cannot identify these separately. A covered-detector reading, a source-off reading and a crossed-analyzer reading are physically different observations and should be compared before attributing the floor to polarizer extinction.
+The fitted floor combines every contribution that is approximately independent of angle: detector offset, ambient light, incomplete polarization and analyser leakage can all enter $B$. A single sweep cannot identify these separately. A covered-detector reading, a source-off reading and a crossed-analyser reading are physically different observations and should be compared before attributing the floor to polarizer extinction.
 
 The angular sensitivity of normalized ideal transmission is $dT/d\theta=-\sin2(\theta-\theta_0)$ when angle is expressed in radians. Near 45 degrees, a one-degree zero error changes transmission by approximately 0.0175. Near parallel and crossed settings, the first derivative vanishes, so the same error enters at higher order. A small residual at the extrema is therefore a weak test of angular calibration; intermediate angles carry much of that information.
 
-The example sequence supports a cosine-squared angular dependence after explicit allowance for its scale and floor. Repeating the sweep in both directions would distinguish backlash or angle-reading hysteresis from a stationary optical response. Rotating only the analyzer, retaining a stable spectrum and independently characterizing the floor are more informative than increasing the displayed fit precision.
+The example sequence supports a cosine-squared angular dependence after explicit allowance for its scale and floor. Repeating the sweep in both directions would distinguish backlash or angle-reading hysteresis from a stationary optical response. Rotating only the analyser, retaining a stable spectrum and independently characterizing the floor are more informative than increasing the displayed fit precision.
 
 ## References
 

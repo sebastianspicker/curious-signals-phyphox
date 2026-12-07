@@ -12,7 +12,7 @@ Surface brightness becomes a reflectance measurement only after illumination, vi
 
 The astro-lab activity compares lamp-illuminated reflecting surfaces using a phone or SensorTag [1](https://physikdidaktik.uni-koeln.de/sites/physikdidaktik/Publikationen/CAPjournal_No-31_October-2022_astrolab-at-home_Bringing-Science-to-the-Sofa.pdf). At fixed illumination and viewing directions, reference substitution compares surfaces while preserving optical throughput. The signal nevertheless retains the detector's wavelength weighting and restricted collection angle.
 
-Nicodemus and colleagues distinguish directional measurements, hemispherically integrated reflectance and whole-planet albedo [2](https://doi.org/10.6028/NBS.MONO.160). The experiment directly establishes a detector-weighted sample-to-reference ratio. Absolute reflectance requires a characterized reference and matching geometry. Planetary albedo additionally requires the illuminated body's angular scattering and, for an energy budget, spectral integration.
+Nicodemus and colleagues distinguish directional from hemispherically integrated reflectance quantities [2](https://doi.org/10.6028/NBS.MONO.160); a whole-planet albedo is a further integral over the illuminated body. The experiment directly establishes a detector-weighted sample-to-reference ratio. Absolute reflectance requires a characterized reference and matching geometry. Planetary albedo additionally requires the illuminated body's angular scattering and, for an energy budget, spectral integration.
 
 ## Instrument and geometry
 
@@ -33,11 +33,11 @@ q_s=\frac{X_s-D}{X_r-D}.
 $$
 For a characterized reference factor $\rho_r$, a corresponding sample factor is $\rho_s=\rho_r q_s$ only when the geometry and spectral transfer are appropriate. We report $q_s$ as the sample-to-reference ratio, with the characterized reference factor defining the corresponding reflectance scale.
 
-Both sequences progress from a covered sensor to a white reference, grey and black targets, then another covered interval. Estimate $D$ by pooling samples in $[0,7)$ and $[57,60.5)$ s. The reference, grey and black means use $[9,23)$, $[25,39)$ and $[41,55)$ s, respectively. These interior windows exclude transitions. Figure 2 expresses each trace relative to its own dark-subtracted reference.
+Both sequences progress from a covered sensor to a white reference, grey and black targets, then another covered interval. Estimate $D$ by pooling samples in $[0,7)$ and $[57,60.5)$ s. The reference, grey and black means use $[9,23)$, $[25,39)$ and $[41,55)$ s, respectively. These interior windows exclude transitions. The sequence contains a single reference interval, so drift between reference and sample cannot be tested here. Figure 2 expresses each trace relative to its own dark-subtracted reference.
 
 *Dark-subtracted phone and SensorTag signals normalized to their respective white references. Grey and black plateaux retain approximately 0.36 and 0.04 of the reference signal.* View data figure (built locally at `output/pdf/albedo.pdf`)
 
-*Phone and SensorTag mean signals (arbitrary units) and dark-subtracted sample-to-reference ratios $q$.*
+*Phone and SensorTag mean illuminance indications (lx, uncalibrated for this geometry) and dark-subtracted sample-to-reference ratios $q$.*
 
 | Quantity | Phone | SensorTag |
 |---|---|---|
@@ -48,7 +48,7 @@ Both sequences progress from a covered sensor to a white reference, grey and bla
 | Grey ratio $q_g$ | 0.3641 | 0.3677 |
 | Black ratio $q_b$ | 0.04190 | 0.04106 |
 
-The grey ratios differ by approximately 0.0036, or 1% of their magnitude. This agreement compares the two reductions; its interpretation across instruments depends on matched spectra, geometry and instrument responses. The black ratios are more sensitive to the covered-sensor correction because their net signals are small.
+The grey ratios differ by approximately 0.0036, or 1% of their magnitude. This agreement compares the two reductions; its interpretation across instruments depends on matched spectra, geometry and instrument responses. The black ratios are more sensitive to the covered-sensor correction because their net signals are small: by Eq. (3), a dark error of one signal unit changes the black ratios by 4–5% of their value but the grey ratios by only 0.3–0.4%.
 
 The built-in display instead calculates the full-record contrast
 $$
@@ -66,7 +66,7 @@ $$
  \frac{\partial q_s}{\partial D}=\frac{A-H}{H^2}.
 \tag{3}
 $$
-The same dark estimate enters both numerator and denominator, so two independent dark-error terms would be inappropriate. Propagate the joint input covariance. Reference interpolation and lamp drift can introduce further correlations. The scatter of individual readings should be distinguished from variability between complete target replacements.
+The same dark estimate enters both numerator and denominator, so two independent dark-error terms would be inappropriate. Propagate the joint input covariance. The scatter of individual readings should be distinguished from variability between complete target replacements.
 
 A laboratory sequence should alternate reference, sample and reference rather than acquire all references first. Compare dark readings before and after the sequence, test linearity over the working signal range, and repeat each physical replacement. Then use a second characterized surface, withheld from calibration, to check the inferred factor. This follows the reference-transfer logic of spectral reflectance metrology, where calibrated standards and defined collection geometry establish the scale [4](https://doi.org/10.6028/NIST.SP.250-48). These checks distinguish repeatability within a plateau from transfer across physical target replacements. Changing the viewing angle and lamp spectrum tests the range over which the comparison remains transferable.
 

@@ -24,7 +24,7 @@ receive time. Receive time is a delivery timestamp, not a second sensor clock.
 | Magnetometer | Per-axis `k(raw − b)` and corrected magnitude. This diagonal model cannot correct cross-axis coupling; a complete soft-iron calibration needs a matrix. |
 | Pressure | `10 × raw_kPa − bias_hPa`; pressure change is shown only after entering a positive reference pressure. Reference means and event readings must use the same bias correction. |
 | Temperature/humidity | Separate indicated-minus-reference biases; values are not silently restricted to a physical range. Use nearby reference probes, radiation shielding and controlled airflow. |
-| Light/RGB | Separate covered-sensor dark subtraction. A raw-channel ceiling indicator screens for the approximately 4100-count limit at the pinned gain/integration settings; it does not certify linearity. |
+| Light/RGB | Separate covered-sensor dark subtraction. A raw-channel ceiling indicator screens for the approximately 4100-count limit set by the pinned four-cycle integration; it does not certify linearity. |
 | Analogue inputs | Independent `U = kq + c` calibrations. The default `k = 3300/1023 mV/count` is a nominal endpoint scale. Keep pin voltages within 0–3.3 V and account for source impedance and loading. |
 
 The existing example CSVs and papers describe the acquisition revision that

@@ -4,7 +4,7 @@
 
 **Data provenance.** The datasets analysed here are deterministic example data, generated for the October 2026 edition from fixed seeds by the scripts in `example-data/`. They are modelled on the named sensors' units, sampling, resolution, noise and limits, so the methods can be followed and rerun; they are not recordings from the original work. The date above is the author's approximate dating of that work, not of these data.
 
-**Abstract.** Gyroscope calibration and angle integration depend on the sign of each rate component, information that a positive magnitude trace discards. We separate these issues using records for three instruments: the LSM9DS1 in the Arduino Nano 33 BLE Sense, the IMU-3000 in the CC2541 SensorTag and a PocketLab Voyager. In the Nano record, reversal evaluated against $\pm45\,\mathrm{degree\,s^{-1}}$ reference values gives sensitivity 0.87189, close to the ratio 0.87193 between the library conversion and the datasheet sensitivity. A settled CC2541 interval averages $-200.10\,\mathrm{degree\,s^{-1}}$ and integrates to approximately $-1961^\circ$ after a local residual-offset correction; the estimated uncertainty contribution from that correction is $1.3^\circ$. In the Voyager record, the corrected $x$ integral nearly cancels to $-0.10^\circ$, although the absolute-component integral exceeds $8100^\circ$. A common rate model explains why stationary offsets, independent reference rates and actual timestamps are needed for all three instruments. The reductions support signed fixed-axis angle and accumulated-motion comparisons; final three-dimensional attitude requires an additional orientation model.
+**Abstract.** Gyroscope calibration and angle integration depend on the sign of each rate component, information that a positive magnitude trace discards. We separate these issues using records for three instruments: the LSM9DS1 in the Arduino Nano 33 BLE Sense, the IMU-3000 in the CC2541 SensorTag and a PocketLab Voyager. In the Nano record, reversal evaluated against $\pm45\,\mathrm{degree\,s^{-1}}$ reference values gives sensitivity 0.87189, close to the ratio 0.87193 between the library conversion and the datasheet sensitivity. A CC2541 interval containing a settled plateau of $-200.10\,\mathrm{degree\,s^{-1}}$ integrates to approximately $-1961^\circ$ after a local residual-offset correction; the estimated uncertainty contribution from that correction is $1.3^\circ$. In the Voyager record, the corrected $x$ integral nearly cancels to $-0.10^\circ$, although the absolute-component integral exceeds $8100^\circ$. A common rate model explains why stationary offsets, independent reference rates and actual timestamps are needed for all three instruments. The reductions support signed fixed-axis angle and accumulated-motion comparisons; final three-dimensional attitude requires an additional orientation model.
 
 **Keywords:** Gyroscope, rate reversal, bias, angular integration, orientation, uncertainty.
 
@@ -19,7 +19,7 @@ $$
 
 where $y$ is the indicated rate, $b$ the zero-rate offset, $s$ the sensitivity, $\Omega$ the reference angular rate and $\epsilon$ the noise. Stationary observations constrain $b$ but contain no information about $s$. Opposed nonzero rates identify both when their magnitudes are independently known and the offset remains stable. The sign is essential: taking a norm before calibration replaces opposite rates with similar positive outputs.
 
-A three-axis model extends Eq. 1 to
+A three-axis model extends Eq. (1) to
 
 $$
 \boldsymbol y=\boldsymbol b(T)+G\boldsymbol \omega_{\rm ref}+\boldsymbol \epsilon,
@@ -45,7 +45,7 @@ $$
 
 For a device with the typical sensitivity, the library therefore indicates about 13% less than the applied rate, and a nominal correction multiplies the indication by 1.14688. Because the datasheet value is typical rather than guaranteed, only a reference-rate calibration establishes the sensitivity of an individual device.
 
-**Table 1.** Count-to-rate conversion factors and delivered sampling cadence. Each factor specifies the numerical scaling of one transmitted count.
+**Table 1.** Count-to-rate conversion factors and the sampling cadence of each record. Each factor specifies the numerical scaling of one transmitted count.
 
 | Instrument | Step (deg/s) | Cadence (Hz) |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ For a device with the typical sensitivity, the library therefore indicates about
 | CC2541 IMU-3000 | $500/65536$ | $\simeq10$ |
 | PocketLab Voyager | $2000/32768$ | $\simeq50$ |
 
-The CC2541 SensorTag carries an InvenSense IMU-3000 [4]. Its legacy conversion uses a 500-degree-per-second total span [5]; that span must not be replaced by the range of another sensor merely because both transmit signed words. PocketLab specifies a $\pm2000\,\mathrm{degree\,s^{-1}}$ range and 50 samples per second for the Voyager gyroscope [6]. The phyphox definition decodes the Voyager words with that range and in $y,x,z$ packet order [7]; neither convention automatically applies to PocketLab One. The corresponding CC2541 and Voyager increments are $1.33158\times10^{-4}$ and $1.06526\times10^{-3}\,\mathrm{rad\,s^{-1}/count}$. Correct units, sign and body-axis convention are needed before integration; fine code spacing does not establish a small noise floor.
+The CC2541 SensorTag carries an InvenSense IMU-3000 [4]. Its legacy conversion uses a 500-degree-per-second total span [5]; that span must not be replaced by the range of another sensor merely because both transmit signed words. The 10-Hz cadence is that of the record: stock CC2541 firmware notifies its gyroscope only about once per second unless a shorter period is configured. PocketLab specifies a $\pm2000\,\mathrm{degree\,s^{-1}}$ range and 50 samples per second for the Voyager gyroscope [6]. The phyphox definition decodes the Voyager words with that range and in $y,x,z$ packet order [7]; neither convention automatically applies to PocketLab One. The corresponding CC2541 and Voyager increments are $1.33158\times10^{-4}$ and $1.06526\times10^{-3}\,\mathrm{rad\,s^{-1}/count}$. Correct units, sign and body-axis convention are needed before integration; fine code spacing does not establish a small noise floor.
 
 ## Reversal identifies scale only with a reference
 
@@ -71,7 +71,7 @@ $$
 \tag{4}
 $$
 
-The sensitivity agrees with Equation 3 to within $5\times10^{-5}$. This numerical agreement relates the reversal result to the nominal conversion; a device calibration also includes the uncertainty of the independent reference rates. Initial and final $z$ means, the latter over $[52,59)$ s, are 0.1011 and $0.1502\,\mathrm{degree\,s^{-1}}$. Their difference shows why an initial offset need not describe the whole trajectory. Positive roll over $[31,37)$ s and negative pitch over $[41,47)$ s average $52.375$ and $-30.557\,\mathrm{degree\,s^{-1}}$ on their selected axes. Interpreting these additional amplitudes as sensitivity estimates likewise requires their own reference rates.
+The sensitivity agrees with Equation (3) to within $5\times10^{-5}$; a gain field that multiplies the indication takes its reciprocal, 1.1469. This numerical agreement relates the reversal result to the nominal conversion; a device calibration also includes the uncertainty of the independent reference rates. Initial and final $z$ means, the latter over $[52,59)$ s, are 0.1011 and $0.1502\,\mathrm{degree\,s^{-1}}$. Their difference shows why an initial offset need not describe the whole trajectory. Positive roll over $[31,37)$ s and negative pitch over $[41,47)$ s average $52.375$ and $-30.557\,\mathrm{degree\,s^{-1}}$ on their selected axes. Interpreting these additional amplitudes as sensitivity estimates likewise requires their own reference rates.
 
 The other two records require a different interval interpretation. CC2541 $z$ means over $[9,11)$ and $[19,21)$ s are $123.20$ and $-123.46\,\mathrm{degree\,s^{-1}}$. Voyager $x$ means over $[19,21)$ and $[29,31)$ s are $492.16$ and $-493.40\,\mathrm{degree\,s^{-1}}$; its $y$ mean over $[49,51)$ s is $-242.03\,\mathrm{degree\,s^{-1}}$. These windows surround smooth extrema rather than constant-rate plateaux. Their means depend on the changing waveform and the window choice, so comparing them directly with peak reference values would confound temporal averaging with sensitivity.
 
@@ -104,7 +104,7 @@ In general three-dimensional motion, the body axes themselves rotate. Successive
 
 ## Which errors survive integration?
 
-A constant residual bias contributes linearly with duration. Its contribution to angle uncertainty is $T\,u(b)$; a residual $0.05\,\mathrm{degree\,s^{-1}}$ over 60 s contributes $3^\circ$. For the CC2541 correction, the $0.14\,\mathrm{degree\,s^{-1}}$ standard error contributes $1.3^\circ$ over the 9.8-s integration span. Finer sampling within the integration span does not reduce the effect of a common offset on the integral. Likewise, scale and reference-time errors affect the full integral coherently. Gain/offset covariance, reference-rate uncertainty and the uncertainty of correlated plateau means belong in the calibration budget [8].
+A constant residual bias contributes linearly with duration. Its contribution to angle uncertainty is $T\,u(b)$; a residual $0.05\,\mathrm{degree\,s^{-1}}$ over 60 s contributes $3^\circ$. For the CC2541 correction, the $0.14\,\mathrm{degree\,s^{-1}}$ standard error contributes $1.3^\circ$ over the 9.8-s integration span, a lower bound if the stationary noise is correlated. Finer sampling within the integration span does not reduce the effect of a common offset on the integral. Likewise, scale and reference-time errors affect the full integral coherently. Gain/offset covariance, reference-rate uncertainty and the uncertainty of correlated plateau means belong in the calibration budget [8].
 
 El-Sheimy *et al.* describe Allan-variance analysis for separating stochastic inertial error contributions across averaging time [9]. Stationary runs, combinations of rate and temperature excluded from fitting, and repeated mountings provide complementary checks of long-term bias, thermal response and dynamic linearity.
 

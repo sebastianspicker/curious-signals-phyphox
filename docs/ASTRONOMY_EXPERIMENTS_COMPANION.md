@@ -10,13 +10,15 @@ translations; phyphox falls back to the English text on any other device
 language.
 
 For detailed sensor physics, apparatus schematics, calibration procedures,
-measurement models, and worked example-data analyses, see the eight astronomy
+measurement models, and worked example-data analyses, see the corresponding
 papers in the [research companion collection](papers/README.md). Acquisition
 and reproduction details are collected in the accompanying documentation.
 
 A few things the files themselves do not settle:
 
-- They do not say which TI SensorTag generation they expect.
+- The SensorTag paths assume the CC2650 SensorTag (BMP280, TMP007 and OPT3001
+  services). The older CC2541 SensorTag uses different sensors and packets and
+  is not supported by these files.
 - The Owon decoder branches are labeled for B35T and W18B models, but those
   labels are not a statement that the current hardware still matches.
 - Pairing, wiring, and live device behavior still need to be checked against the
@@ -29,13 +31,13 @@ and their spread in the lab record, and export settings along with measurements.
 Changing settings recomputes the recorded analysis. Clear data between different
 physical configurations and re-enter any settings restored to their defaults.
 
-SensorTag records now use a separate Bluetooth receive timestamp for each
-device and characteristic. Delayed or lost notifications no longer shorten an
-invented sample-count clock. Receive time still includes radio and processing
-latency; it is not the time of the underlying sensor conversion. Phone sensor
-timestamps remain separate. To compare two sensors, use the same settled time
-interval or an explicitly justified time alignment, never matching row numbers.
-Exports have changed to keep independently timed records in separate sheets.
+SensorTag records carry a separate Bluetooth receive timestamp for each device
+and characteristic. The clock is not an invented sample count, so delayed or
+lost notifications do not shorten it. Receive time still includes radio and
+processing latency; it is not the time of the underlying sensor conversion.
+Phone sensor timestamps remain separate. To compare two sensors, use the same
+settled time interval or an explicitly justified time alignment, never matching
+row numbers. Exports keep independently timed records in separate sheets.
 
 ## The activities
 
@@ -69,7 +71,7 @@ absorption or reproduce a complete planetary greenhouse effect.
 ### `ir-dist_habitable.phyphox`
 
 Plots SensorTag infrared object-temperature estimates and detector die
-temperature against mouse displacement. Signed decoding now includes negative
+temperature against mouse displacement. Signed decoding covers negative
 temperatures. Mouse positions are held at their latest preceding timestamp for
 each infrared sample; repeated analysis cycles do not duplicate temperatures.
 The raw counts remain available, with an optional measured distance origin and
@@ -85,8 +87,8 @@ inverse-square law or habitable-zone boundary.
 ### `missiontomars.phyphox`
 
 Uses a phone or SensorTag pressure sensor to record ambient pressure in `hPa`
-and report whole-record minimum, maximum, mean and range. An unavailable phone
-barometer no longer prevents using the external path. Compare settled windows
+and report whole-record minimum, maximum, mean and range. The external path
+still works when the phone barometer is unavailable. Compare settled windows
 against an independent absolute-pressure reference in the same volume, retain
 vent access, and allow thermal equilibration. Leakage requires a pressure,
 temperature and volume model; the experiment does not measure Mars's atmosphere.

@@ -24,10 +24,11 @@ numbers were computed that way. Add the `papers` extra for PDF assembly:
 Scientific XML regression fixtures run as part of `make validate` and can also
 be run with `make check-experiment-math`. They exercise actual analysis blocks
 with known physical inputs, invalid values and repeated processing cycles.
+
 The broader behavioural suite is maintained separately. The `make` targets
 below are the public gate; `make ci` runs them plus the firmware provision and
-compile steps. Run the narrower checks
-while you work and the full gate before you open a pull request:
+compile steps. Run the narrower checks while you work and the full gate before
+you open a pull request:
 
 ```sh
 make lint

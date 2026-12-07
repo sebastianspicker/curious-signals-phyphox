@@ -4,9 +4,7 @@
 
 **Data provenance.** The datasets analysed here are deterministic example data, generated for the October 2026 edition from fixed seeds by the scripts in `example-data/`. They are modelled on the named sensors' units, sampling, resolution, noise and limits, so the methods can be followed and rerun; they are not recordings from the original work. The date above is the author's approximate dating of that work, not of these data.
 
-## Abstract
-
-Pressure loading, compression and relaxation are different consequences of the same gas-state constraint. Independent enclosure examples give pressure excesses near 34.8 hPa for phone and BMP280 indications and 20.005 hPa for a T5400 indication. Their gradual declines quantify local relaxation, whose gas-flow interpretation depends on temperature and volume. A separate compression example rises by 75.03 hPa while the barometer die warms by 1.40 K. The observed pressure ratio is compatible with conditional isothermal and reversible adiabatic volume ratios of 0.93057 and 0.94990; their interpretation using chip thermometry depends on thermal coupling to the gas. A common measurement model connects these cases to force, gas amount and compression work, while separating per-device pressure compensation from reference calibration. Spacecraft enclosures and star formation supply physical contexts whose additional boundary conditions must remain explicit.
+Pressure loading, compression and relaxation are different consequences of the same gas-state constraint. Independent enclosure examples give pressure excesses near 34.8 hPa for phone and BMP280 indications and 19.999 hPa for a T5400 indication. Their gradual declines quantify local relaxation, whose gas-flow interpretation depends on temperature and volume. A separate compression example rises by 75.03 hPa while the barometer die warms by 1.40 K. The observed pressure ratio is compatible with conditional isothermal and reversible adiabatic volume ratios of 0.93057 and 0.94990; their interpretation using chip thermometry depends on thermal coupling to the gas. A common measurement model connects these cases to force, gas amount and compression work, while separating per-device pressure compensation from reference calibration. Spacecraft enclosures and star formation supply physical contexts whose additional boundary conditions must remain explicit.
 
 **Keywords:** 
 Gas pressure, compression, thermal relaxation, barometer, identifiability, physical analogies.
@@ -42,7 +40,7 @@ The BMP280 is specified over 300–1100 hPa. Its temperature indication is affec
 
 The legacy CC2541 SensorTag's T5400 requires its own stored pressure-compensation coefficients [3]. In compact form, its pressure is $p=f(U_P,U_T;\boldsymbol c)$, where pressure and temperature codes $U_P,U_T$ are combined with the correct coefficient set $\boldsymbol c$. This conversion precedes calibration of the completed instrument against a reference. Dickow and Feiertag's pressure–temperature calibration study illustrates the value of independently varied reference states and observations withheld from fitting [4]. Mounting stress, thermal dependence and hysteresis enter the assembled instrument's calibration.
 
-In the T5400 example, local regression gives about $0.0244\,\mathrm{hPa}$ per pressure count, while temperature levels are separated by about 0.179 K. The pressure relation is local because its coefficients depend on temperature. These different increments show why a flat compensation-temperature interval cannot rule out smaller gas-temperature changes. A low-mass gas probe with an independently characterized response is needed for rapid compression. Air-step comparisons involving BMP280 and other mounted sensors show that thermal channels can disagree during transients [5]; neither their package location nor their nominal sampling interval establishes their response to the chamber gas.
+In the T5400 example, local regression gives about $0.0244\,\mathrm{hPa}$ per pressure count, while one temperature count corresponds to about 0.002 K. The pressure relation is local because its coefficients depend on temperature. A flat compensation-temperature record therefore reflects the die's weak thermal coupling to the gas, not quantization, and cannot rule out gas-temperature changes that the die does not follow. A low-mass gas probe with an independently characterized response is needed for rapid compression. Air-step comparisons involving BMP280 and other mounted sensors show that thermal channels can disagree during transients [5]; neither their package location nor their nominal sampling interval establishes their response to the chamber gas.
 
 ## Pressure excess and local relaxation
 
@@ -52,22 +50,22 @@ $$
 \Delta p(t)=p(t)-\bar p_0. \tag{3}
 $$
 
-Every interval below includes its lower boundary and excludes its upper. The independent phone and BMP280 examples use 0–15 s baselines, 30–35 s early plateaus and 50–55 s late plateaus. Linear least-squares fits over 30–55 s describe the intervening decline. Table 1 reports these values beside the T5400 case.
+Every interval below includes its lower boundary and excludes its upper. The independent phone and BMP280 examples use 0–15 s baselines, 30–35 s early plateaux and 50–55 s late plateaux. Linear least-squares fits over 30–55 s describe the intervening decline. Table 1 reports these values beside the T5400 case.
 
 **Table 1.** Baseline pressures, early excesses and local linear decline rates for three independent enclosure records. The T5400 analysis uses its own early-state and slope windows.
 
 | Quantity | BMP280 | Phone | T5400 |
 | --- | --- | --- | --- |
-| Baseline (hPa) | 1009.016 | 1007.818 | 1008.000 |
-| Early excess (hPa) | 34.829 | 34.807 | 20.005 |
-| Decline (hPa/s) | $-0.05149$ | $-0.05135$ | $-0.09091$ |
+| Baseline (hPa) | 1009.016 | 1007.818 | 1008.003 |
+| Early excess (hPa) | 34.829 | 34.807 | 19.999 |
+| Decline (hPa/s) | $-0.05149$ | $-0.05135$ | $-0.09143$ |
 | Slope window (s) | 30–55 | 30–55 | 28–44 |
 
 For the phone and BMP280 records, early-to-late falls are 1.027 and 1.031 hPa. Their full pressure spans, 35.13 and 35.11 hPa, also include transient maxima and noise and should not replace settled-state comparisons. The 90–120 s recovery means lie about 0.05 hPa below their respective initial means.
 
-The T5400 reduction uses 0–18 s as baseline, 26–30 s as the early state and 52–60 s after release. The first two means are 1007.9998 and 1028.0049 hPa. The released mean is 1007.9979 hPa, demonstrating return close to the initial indication at the example resolution. Its decay-fit RMS residual is 0.0343 hPa; that residual characterizes the local line, rather than the uncertainty of a gas-flow inference.
+The T5400 reduction uses 0–18 s as baseline, 26–30 s as the early state and 52–60 s after release. The first two means are 1008.0035 and 1028.0020 hPa. The released mean is 1007.9945 hPa, demonstrating return close to the initial indication at the example resolution. Its decay-fit RMS residual is 0.0348 hPa; that residual characterizes the local line, rather than the uncertainty of a gas-flow inference.
 
-At fixed volume and gas temperature, Eq. (2) reduces to $\dot n/n=\dot p/p$. Under those additional assumptions, the T5400's local fractional decline is approximately $-8.85\times10^{-5}\,\mathrm{s^{-1}}$. Converting it to molar flow still requires $V$ and $T_g$. The same decline could instead reflect cooling with constant gas amount. If conductance is approximately proportional to a small pressure excess, a longer isothermal fixed-volume record may support exponential relaxation of $\Delta p$. Extrapolation of a relaxation time constant depends on the conductance model and the duration over which it applies.
+At fixed volume and gas temperature, Eq. (2) reduces to $\dot n/n=\dot p/p$. Under those additional assumptions, the T5400's local fractional decline is approximately $-8.90\times10^{-5}\,\mathrm{s^{-1}}$. Converting it to molar flow still requires $V$ and $T_g$. The same decline could instead reflect cooling with constant gas amount. If conductance is approximately proportional to a small pressure excess, a longer isothermal fixed-volume record may support exponential relaxation of $\Delta p$. Extrapolation of a relaxation time constant depends on the conductance model and the duration over which it applies.
 
 Figure 2 (built locally at `output/pdf/mission-to-mars.pdf`). Baseline-relative pressure for (a) independent phone/BMP280 enclosure records, (b) T5400 relaxation and (c) compression. Panel (d) shows the compression run's die-temperature rise. Each record retains its own clock.
 

@@ -16,9 +16,9 @@ $$
 U_d=a+bq.
 \tag{1}
 $$
-A multimeter notification instead represents a signed displayed number together with function, decimal scaling and a unit prefix. Recovering that number correctly verifies the representation. It does not determine the electrical gain or offset at the terminals. Conversely, a calibrated meter does not guarantee that an unrecognised range or packet format will be interpreted correctly.
+A multimeter notification instead represents a signed displayed number together with function, decimal scaling and a unit prefix. Recovering that number correctly verifies the representation. It does not determine the electrical gain or offset at the terminals. Conversely, a calibrated meter does not guarantee that an unrecognized range or packet format will be interpreted correctly.
 
-The examples are used for different tests. The Nano's A0 potentiometer sweep checks a broad code interval, A1 follows a light-dependent circuit, and A2 provides charging and discharging branches. The Owon staircase supplies repeated positive, zero and negative plateaux for a signed affine reduction. The Nano record uses device timestamps and the multimeter uses Bluetooth receive times. The runs compare numerical granularity across the two acquisition paths.
+The examples are used for different tests. The Nano's A0 potentiometer sweep checks a broad code interval, A1 follows a light-dependent circuit, and A2 provides charging and discharging branches. The Owon staircase supplies repeated positive, zero and negative plateaux for a signed affine reduction. The Nano record uses device timestamps and the multimeter uses Bluetooth receive times. The two analyses are independent: the staircase tests a signed affine transfer, and the capacitor branches a timescale that such a transfer leaves unchanged.
 
 ## Calibration at the terminals and loading in the circuit
 
@@ -40,7 +40,7 @@ $$
 The burden voltage must remain within the intended current-source operating region. Open-circuit cell voltage and loaded photocurrent do not have the same relation to illumination. Correct decoding cannot remove this electrical change in operating point.
 
 ## The signed reference staircase
-Figure 2 contrasts the circuit transient and the independent multimeter staircase. The meter sequence has nominal levels 0, 1.0, 1.5, 2.0, $-1.0$ and 0.5 V. Exclude the first and last second of each ten-second level, leaving 16 readings per plateau. Every interval below includes its lower endpoint and excludes its upper endpoint.
+Figure 2 contrasts the circuit transient and the independent multimeter staircase. The meter sequence has nominal levels 0, 1.0, 1.5, 2.0, $-1.0$ and 0.5 V. Exclude the first and last second of each ten-second level, leaving 16 readings per plateau at the meter's delivery rate of two per second. Every interval below includes its lower endpoint and excludes its upper endpoint.
 
 **Figure 2.** Indicated voltages on each record's own clock: (a) ADC channels A0 (potentiometer), A1 (light-dependent circuit) and A2 (capacitor); (b) the independent multimeter's signed DC-voltage staircase. See the article figure (built locally at `output/pdf/analog-inputs.pdf`).
 
@@ -57,7 +57,7 @@ Figure 2 contrasts the circuit transient and the independent multimeter staircas
 
 The raw numeric field on the selected range has a millivolt scale. Recalculation reproduces the indicated voltages, including the negative step, to floating-point rounding precision. This checks sign and numerical scaling independently of the nominal settings. Overload, an unknown prefix and the wrong meter interpretation are invalid states to reject, rather than small numerical errors to include in a calibration fit.
 
-Fit the plateau means to $U_d=a+gU_{\rm nominal}$ by ordinary least squares. The result is $g=1.0019946$ and $a=0.5036\,\mathrm{mV}$, with maximum absolute plateau residual $0.1866\,\mathrm{mV}$. Within-plateau sample SDs range from 0.479 to $0.516\,\mathrm{mV}$. These quantities quantify the scale and offset relative to the stated levels. Repeated codes also do not independently sample every quantisation phase.
+Fit the plateau means to $U_d=a+gU_{\rm nominal}$ by ordinary least squares. The result is $g=1.0019946$ and $a=0.5036\,\mathrm{mV}$, with maximum absolute plateau residual $0.1866\,\mathrm{mV}$. Within-plateau sample SDs range from 0.479 to $0.516\,\mathrm{mV}$. These quantities quantify the scale and offset relative to the stated levels. Repeated codes also do not independently sample every quantization phase.
 
 The Nano record illustrates the same distinction in a different form. All displayed voltages reproduce the stated count multiplication to numerical rounding precision. A0 spans codes 187--870, displayed as approximately 603--2807 mV, while A1 follows a slower light-dependent response. That response includes the external sensor circuit; conversion to an illumination scale depends on the circuit's calibration. The ADC display increment is 3.226 times the multimeter's 1-mV digit on the chosen range. This is a comparison of numerical granularity, not a measurement of either instrument's absolute accuracy.
 
@@ -67,7 +67,7 @@ $$
 U(t)=U_\infty+A\exp[-(t-t_0)/\tau].
 \tag{3}
 $$
-The time origins are 5 s for charging and 35 s for discharge. For each trial positive $\tau$, estimate $A$ and $U_\infty$ by linear least squares, then minimise the residual sum of squares over $\tau$. With free amplitude, $t_0$ fixes the amplitude convention rather than introducing another independent shape parameter.
+The time origins are 5 s for charging and 35 s for discharge. For each trial positive $\tau$, estimate $A$ and $U_\infty$ by linear least squares, then minimize the residual sum of squares over $\tau$. With free amplitude, $t_0$ fixes the amplitude convention rather than introducing another independent shape parameter.
 
 **Table 2.** Exponential fits to capacitor charging and discharging. Residual RMS is $\sqrt{\mathrm{SSE}/N}$; $\tau$ is the fitted time constant.
 
@@ -90,7 +90,7 @@ $$
 Disconnecting the source instead of switching it low creates a different discharge circuit. An inferred capacitance therefore requires the actual switching topology, resistances and reference timing. Agreement of the example charging and discharging fits tests consistency within the exponential model, without identifying $R$, $C$ and loading separately.
 
 ## Uncertainty attached to the inferred quantity
-For a voltage correction, propagate reference uncertainty and the joint covariance of fitted offset and gain, together with drift, resolution and loading [6]. A display step is a resolution statement. Under a uniform within-code model, the ADC's $3.226/\sqrt{12}=0.931\,\mathrm{mV}$ single-reading contribution does not decrease merely because identical codes are repeated. Avoid counting quantisation twice when repeatability already includes code fluctuations.
+For a voltage correction, propagate reference uncertainty and the joint covariance of fitted offset and gain, together with drift, resolution and loading [6]. A display step is a resolution statement. Under a uniform within-code model, the ADC's $3.226/\sqrt{12}=0.931\,\mathrm{mV}$ single-reading contribution does not decrease merely because identical codes are repeated. Avoid counting quantization twice when repeatability already includes code fluctuations.
 
 For a time constant, voltage-scale covariance is largely absorbed by the free amplitude and asymptote, but timebase uncertainty and circuit-model error remain. Residual structure near the step can indicate incomplete settling, leakage or an additional time constant. Repeat with another known resistance and check the predicted loaded scaling, rather than interpreting small residuals alone as validation.
 

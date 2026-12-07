@@ -4,7 +4,9 @@
 
 **Data provenance.** The datasets analysed here are deterministic example data, generated for the October 2026 edition from fixed seeds by the scripts in `example-data/`. They are modelled on the named sensors' units, sampling, resolution, noise and limits, so the methods can be followed and rerun; they are not recordings from the original work. The date above is the author's approximate dating of that work, not of these data.
 
-A laboratory transit is an inverse problem involving visible area, surface brightness and detector response. A common measurement model connects phone, SensorTag, photocell–multimeter and Nano examples to tests of temporal resolution and to more complex occultations. Local deficits in three independent acquisition examples are 3.95, 3.99 and 4.00%; a shallow Nano sequence gives 4.26%, whereas a whole-record extrema estimator gives 19.30%. A separate sampling example shows why a nominally adequate cadence can still miss a short feature: six of sixteen coarse sampling phases contain no reading in a half-second decrement. Planet–moon overlap and the occultation of a dark source patch both produce upward anomalies, but through different changes in the brightness integral. Their example contrasts are 1.48 and 2.92 percentage points, respectively. A sequence with two luminous bodies adds unequal eclipse depths of 31.05 and 10.49% and a 29.995-s recurrence estimate. These quantities support different physical inferences; none permits a universal conversion from a light-curve minimum to an object radius.
+A laboratory transit is an inverse problem involving visible area, surface brightness and detector response. A common measurement model connects phone, SensorTag, photocell–multimeter and Nano examples to tests of temporal resolution and to more complex occultations. Local deficits in three independent acquisition examples are 3.95, 3.99 and 4.00%; a shallow Nano sequence gives 4.26%, whereas a whole-record extrema estimator gives 19.30%. A separate sampling example shows why a cadence adequate for the 30-s recurrence can still miss a short feature: six of sixteen coarse sampling phases contain no reading in a half-second decrement. Planet–moon overlap and the occultation of a dark source patch both produce upward anomalies, but through different changes in the brightness integral. Their example contrasts are 1.48 and 2.92 percentage points, respectively. A sequence with two luminous bodies adds unequal eclipse depths of 31.05 and 10.49% and a 29.995-s recurrence estimate. These quantities support different physical inferences; none permits a universal conversion from a light-curve minimum to an object radius.
+
+**Keywords:** Transit photometry, optical calibration, temporal resolution, correlated noise, mutual occultation, starspots, eclipsing binaries.
 
 ## The inverse problem shared by the experiments
 
@@ -83,15 +85,15 @@ Three acquisition examples contain events near their own record times $c=22$, 52
 
 ### A shallow Nano sequence tests reference choice
 
-The Nano events occur around device times $c=20$, 50 and $80\,\mathrm{s}$. Their primary reduction uses baseline windows $[c-6,c-3)$ and $[c+3,c+6)$, with plateau windows $[c-1,c+1)\,\mathrm{s}$. Device time selects samples associated with the signal; the separate receive time is retained for plotting. The adopted background is 10 counts. This reduction treats the dark offset as an adopted parameter.
+The Nano events occur around device times $c=20$, 50 and $80\,\mathrm{s}$. Their primary reduction uses baseline windows $[c-6,c-3)$ and $[c+3,c+6)$, with plateau windows $[c-1,c+1)\,\mathrm{s}$. Device time selects samples associated with the signal; the separate receive time is retained for plotting. The background is an adopted 10 counts, not a measured dark level.
 
 The three local baseline means are 115.14, 115.28 and 115.25 counts, whereas the plateau means are 111.33, 110.23 and 110.68 counts. Their deficits are 3.63, 4.80 and 4.35%, giving a mean of 4.26% and an event-to-event standard deviation of 0.59 percentage points. That standard deviation describes the repeatability of three window reductions. It is not a confidence interval obtained from the total number of recorded readings.
 
-The mean local baseline, 115.22 counts, also exposes the difference between a measured state and an entered normalization. The adopted reference of 110 counts gives an unobscured normalized level of 1.0522 under the same 10-count subtraction. This normalization places the measured unobscured level above unity. Re-estimating the local baseline addresses that particular discrepancy while leaving the adopted background and detector linearity as separate assumptions.
+The mean local baseline, 115.22 counts, also exposes the difference between a measured state and an entered normalization. The adopted reference of 110 counts gives an unobscured normalized level of 1.0522 under the same 10-count subtraction, above unity. Re-estimating the local baseline addresses that particular discrepancy while leaving the adopted background and detector linearity as separate assumptions.
 
 A whole-record extrema estimator, $(X_{\max}-X_{\min})/(X_{\max}-D)$, gives 19.30% for the Nano sequence. Its baseline sample scatter is 2.72–2.81 counts, compared with local mean deficits of only 3.82–5.05 counts. Selecting the highest and lowest samples from a long record accentuates those fluctuations and does not compare equivalent optical states. The smaller extrema excesses in the three other examples have the same statistical vulnerability. Their different magnitudes cannot be used to rank detector accuracy because the examples have independent signal levels, noise and timing.
 
-Within the uniform-source model, the Nano mean deficit corresponds to $\sqrt{\delta}=0.2064$. Conversion to a physical planet radius additionally depends on the geometry in Eq. (3). Even the projected ratio inherits the uncertainty and model dependence of the adopted background. The estimator, adopted background and physical geometry jointly determine the radius interpretation.
+Within the uniform-source model, the Nano mean deficit corresponds to $\sqrt{\delta}=0.2064$. Conversion to a physical planet radius additionally depends on the geometry in Eq. (3). Even the projected ratio inherits the uncertainty and model dependence of the adopted background.
 
 ### Uncertainty belongs to the shared reference
 
@@ -102,7 +104,7 @@ $$
 \bm{a}&=\left(\frac{P-D}{(B-D)^2},\ -\frac{1}{B-D},
 \frac{B-P}{(B-D)^2}\right),
 \\
- u^2(\delta)&=\bm{a}\,\bm{\Sigma}\,\bm{a}^{\mathsf T},
+ u^2(\widehat\delta)&=\bm{a}\,\bm{\Sigma}\,\bm{a}^{\mathsf T},
 \end{aligned} \tag{5}
 $$
 
@@ -124,7 +126,7 @@ An integration kernel changes the continuous shape before these spacings are con
 
 ### The amplitude budget is not a detection probability
 
-In the characterization example, the illuminated device-time interval $12\leq t\leq28\,\mathrm{s}$ contains 318 readings with mean $\mu=1022.736$ counts and sample standard deviation $s=10.636$ counts. The dark interval $0\leq t<9\,\mathrm{s}$ has mean 11.156 counts. The accompanying numerical summary reproduces the directly calculated interval and baseline quantities to its rounding precision, including the baseline count.
+In the characterization example, the illuminated device-time interval $12\leq t\leq28\,\mathrm{s}$ contains 318 readings with mean $\mu=1022.736$ counts and sample standard deviation $s=10.636$ counts. The dark interval $0\leq t<9\,\mathrm{s}$ has mean 11.156 counts.
 
 For a proposed fractional decrement $\delta$, a planning amplitude ratio is
 
@@ -147,7 +149,7 @@ The baseline's lag-one correlation is 0.055, and the standard deviation of sixte
 
 ### Sampling phase can remove a feature entirely
 
-The first feature contains ten readings in its half-second window, yet its mean deficit is only 0.61% of the background-subtracted illuminated level. The progressively longer features have mean deficits of 2.29, 3.98 and 7.86% (Table 2). These are measured means over the stated feature windows. The shallow first feature is difficult to distinguish from the baseline scatter even before time coverage is reduced.
+The first feature contains ten readings in its half-second window, yet its mean deficit is only 0.61% of the background-subtracted illuminated level. The progressively longer features have mean deficits of 2.29, 3.98 and 7.86% (Table 2). The shallow first feature is difficult to distinguish from the baseline scatter even before time coverage is reduced.
 
 Retaining every sixteenth sample gives a spacing near $0.805\,\mathrm{s}$. Counting retained readings in each unchanged feature window for all sixteen possible starting phases shows that six phases miss the half-second feature completely; the remaining ten contain one reading each. The one-second feature retains one or two readings, while the four-second feature retains four or five. These counts use the actual time boundaries, not a duration divided by a rounded mean rate.
 
@@ -155,7 +157,7 @@ Decimation does not reproduce a slower instrument. Its integration, anti-alias f
 
 ## Threshold spans and recurrence are different observables
 
-The original three-path examples illustrate this distinction without fitting an orbital model. For each event, consider readings with $|t-c|<3\,\mathrm{s}$ and a threshold of $0.98B_k$, using that event's local baseline. The onset is the first below-threshold sample in this window. The end is the first recovered sample after the last below-threshold sample in the window. This windowed span includes any intervening recrossings and uses no interpolation. It should not be identified with geometric first-to-fourth contact or with a differently configured live hysteresis rule.
+The original three-path examples illustrate this distinction without fitting an orbital model. For each event, consider readings with $|t-c|<3\,\mathrm{s}$ and a threshold of $0.98B_k$, using that event's local baseline. The onset is the first below-threshold sample in this window. The end is the first recovered sample after the last below-threshold sample in the window. This windowed span includes any intervening recrossings and uses no interpolation. It should not be identified with geometric first-to-fourth contact or with a differently configured live hysteresis rule. A live two-threshold rule additionally needs both thresholds to clear the baseline drift and several per-sample standard deviations; thresholds within one per cent of the baseline can count noise crossings as events.
 
 The resulting mean spans are 2.933, 3.198 and $3.500\,\mathrm{s}$ for SensorTag, phone and photocell–multimeter, respectively. Their mean onset intervals are nevertheless 30.000, 30.009 and $30.000\,\mathrm{s}$. The SensorTag's individual intervals are 30.4 and $29.6\,\mathrm{s}$ on its 0.8-s example grid, while the phone gives 30.073 and $29.945\,\mathrm{s}$. Similar mean recurrence therefore coexists with visibly different threshold spans and interval quantization. These differences do not establish which detector is more accurate in a common experiment.
 
@@ -200,7 +202,7 @@ The primary moon reduction uses device-time windows $[3,17)$ and $[93,107)\,\mat
 
 A patch on the emitting surface changes the integrand of Eq. (1). If the same planet area $A$ covers brightness $J_b$ outside the patch and $J_s<J_b$ over it, the recovered contribution is proportional to $A(J_b-J_s)$. The anomaly consequently constrains a covered-area–brightness-contrast product. A small dark patch and a larger weakly dim patch can produce the same integrated change. This is distinct from the union-area mechanism in Eq. (8) even though both can make a positive excursion during a deficit.
 
-The spotted-source comparison uses baseline windows $[5,15)$, $[65,75)$ and $[95,105)\,\mathrm{s}$. Adjacent plateaus use $[45.5,48.5)$ and $[55.5,58.5)$; the crossing uses $[50.5,53.5)$. Their baseline, adjacent and crossing means are 115.11, 100.05 and 103.12 counts. The local contrast,
+The spotted-source comparison uses baseline windows $[5,15)$, $[65,75)$ and $[95,105)\,\mathrm{s}$. Adjacent plateaux use $[45.5,48.5)$ and $[55.5,58.5)$; the crossing uses $[50.5,53.5)$. Their baseline, adjacent and crossing means are 115.11, 100.05 and 103.12 counts. The local contrast,
 
 $$
 C_s=\frac{X_{\rm cross}-X_{\rm adjacent}}{B-D}, \tag{10}
@@ -253,11 +255,13 @@ The four primary reductions have mean depth 31.05% and event standard deviation 
 | Mean depth (%) | 31.05 | 10.49 |
 | Event SD (percentage points) | 0.20 | 0.12 |
 
-Primary onset intervals (s): 29.989, 29.991, 30.005 Mean interval: 29.995 s; descriptive SD: 0.008 s
+Primary onset intervals (s): 29.989, 29.991, 30.005
+
+Mean interval: 29.995 s; descriptive SD: 0.008 s
 
 A separate timing reduction locates each primary onset as the first sample below the midpoint between its local baseline and minimum mean, searching only within $[c-3,c)$ on the device clock. The associated receive time supplies the onset coordinate. Its intervals are 29.989, 29.991 and $30.005\,\mathrm{s}$, with mean $29.995\,\mathrm{s}$ and sample standard deviation $0.008\,\mathrm{s}$. The strong primary deficit makes the localized crossing unambiguous in this example. Decimal resolution does not establish equivalent physical timing accuracy, and the shared endpoints again prevent treating the intervals as independent period repetitions.
 
-The entered phase definition is $\phi=\operatorname{frac}[(t_{\rm rec}-20\,\mathrm{s})/(30\,\mathrm{s})]$. The reported phase follows this stated phase convention to numerical rounding. Folding at the separation between adjacent unequal minima would mix primary and secondary states. Conversely, a secondary near half-phase here does not justify imposing half-phase on an eccentric binary. Absolute masses and dimensions depend on dynamical and geometrical constraints alongside the integrated light measurement.
+The entered phase definition is $\phi=\operatorname{frac}[(t_{\rm rec}-20\,\mathrm{s})/(30\,\mathrm{s})]$. Folding at the separation between adjacent unequal minima would mix primary and secondary states. Conversely, a secondary near half-phase here does not justify imposing half-phase on an eccentric binary. Absolute masses and dimensions depend on dynamical and geometrical constraints alongside the integrated light measurement.
 
 A physical two-source mount must therefore establish actual mutual occultation of extended luminous surfaces. A point LED, direction-dependent emission, changing distance or a turntable support can produce a double modulation for another reason. One-source-at-a-time and support-only controls, together with the detector view, distinguish those effects. A centre-fixed laboratory lamp is useful for projected illumination but does not reproduce two stars orbiting their common centre of mass.
 

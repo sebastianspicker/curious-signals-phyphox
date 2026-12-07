@@ -29,7 +29,7 @@ Q=A(r/1\,\mathrm{m})^{-n}.
 \tag{2}
 $$
 
-The target exponent is $n=2$. The amplitude $A$ retains the detector's units: lux for the SensorTag example and counts for the Nano example. Thus the two investigations test the same geometrical dependence while carrying different information about the signal scale. Their independent runs compare the geometrical dependence on each detector's own signal scale.
+The target exponent is $n=2$. The amplitude $A$ retains the detector's units: lux for the SensorTag example and counts for the Nano example. Thus the two independent investigations test the same geometrical dependence, each on its own detector's signal scale.
 
 ## Assigning light to a stationary position
 
@@ -80,7 +80,7 @@ An origin error changes every station coherently. Shifting all electronic distan
 
 Deleting one electronic stationary window at a time gives exponents from 1.9966 to 2.0032. That diagnostic concerns which stations constrain the fit; it cannot determine a shared origin error. Similarly, more light samples at one station constrain that optical state without creating new independent positions. For the ruler example, each position assignment remains common to the snapshot and approximately forty readings in its mean.
 
-Background error has another recognizable dependence. A residual additive offset $\Delta B$ contributes $\Delta B r^2$ to the inverse-square product, becoming relatively more important at distant stations. A source-centre error instead changes the distance argument and can introduce curvature. Finite source extent is most consequential nearby. The remaining trend should therefore be assessed against these physically distinct alternatives before adding detector-response parameters.
+Background error has another recognizable dependence. A residual additive offset $\Delta B$ contributes $\Delta B r^2$ to the inverse-square product, becoming relatively more important at distant stations. A source-centre error instead changes the distance argument and can introduce curvature. Finite source extent is most consequential nearby. The ruler means make the comparison concrete: their product rises by about $1.4\,\mathrm{count\,m^2}$ between 0.20 and $0.70\,\mathrm{m}$, which a residual background of about 3 counts or an origin error of about $2\,\mathrm{mm}$ would each produce. A lamp-off reading at the farthest station distinguishes the two, and should precede any added detector-response parameter.
 
 For an ideal product, small independent errors contribute relative terms $u(Q)/Q$ and $2u(r)/r$. Here background, origin and count scale are shared across stations, so their joint covariance belongs in any uncertainty assigned to source intensity or exponent. Lamp ripple and repeated integration can also correlate adjacent readings. The applicability of a $1/\sqrt N$ uncertainty law depends on those correlations and the independence of repeated replacements.
 

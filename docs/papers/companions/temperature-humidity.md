@@ -6,6 +6,8 @@
 
 Relative humidity and temperature describe a coupled local air state. Interpreting either channel alone can confuse heating with a change in water-vapour content. Three independent capacitive-sensor examples illustrate the distinction. During HTS221 warming, mean relative humidity falls from 46.84 to 40.40%, while paired-channel vapour pressure changes by only $-0.75\%$. SHT21 and HDC1000 moisture pulses instead raise vapour pressure from 12.24 to $17.24\,\mathrm{hPa}$ and from 12.38 to $20.56\,\mathrm{hPa}$. A second board-temperature channel in the HDC1000 apparatus records a different thermal trajectory. A common thermodynamic reduction therefore requires sensor-local temperature, explicit pairing and calibration over both environmental variables.
 
+**Keywords:** Relative humidity, vapour pressure, capacitive sensor, thermometry, calibration, response time.
+
 ## One air state, several thermal locations
 Relative humidity is a temperature-dependent ratio. Warming an air volume can lower its relative humidity without removing water, whereas a moisture pulse can increase both relative humidity and temperature. The distinction is especially important near powered electronics: the sensing element observes its local microenvironment, which can differ from the room or enclosure average.
 
@@ -18,7 +20,7 @@ Use a mixed enclosure, a reference thermometer and a reference hygrometer, with 
 The example investigations ask complementary questions. The HTS221 record contains moisture pulses and a broader warming interval. The SHT21 record isolates a short humidity pulse on a slowly warming background. The HDC1000 record adds another temperature location and an independent barometric stream. Each record is reduced in its own time coordinate and environmental conditions.
 
 ## A single paired-channel reduction
-Write relative humidity as $H$ in percent and water-vapour partial pressure as $p_v$:
+Write relative humidity as $H$ in per cent and water-vapour partial pressure as $p_v$:
 $$
 H=100\frac{p_v}{p_{\rm sat}(T)},\qquad
  p_v=\frac{H}{100}p_{\rm sat}(T). \tag{1}
@@ -33,11 +35,11 @@ At fixed $p_v$,
 $$
 \frac{d\ln H}{dT}=-\frac{17.625\times243.04}{(T+243.04)^2}. \tag{3}
 $$
-Near $23\,\mathrm{^\circ C}$ this is about $-0.06\,\mathrm{K^{-1}}$: a 1-K increase lowers RH by about six percent of its current value, not by six percentage points. This explains why local temperature must be part of a moisture measurement.
+Near $23\,\mathrm{^\circ C}$ this is about $-0.06\,\mathrm{K^{-1}}$: a 1-K increase lowers RH by about six per cent of its current value, not by six percentage points. This explains why local temperature must be part of a moisture measurement.
 
 Numerical conversion is a prerequisite for applying this model. The SHT21's low two status bits are removed from both raw words before using $T=175.72S_T/65536-46.85$ and $H=125S_H/65536-6$ [2]. Subtracting 24 in the humidity equation would shift every result downward by eighteen percentage points; repeated averaging cannot correct that systematic error. The HDC1000 uses different coefficients, $T=165S_T/65536-40$ and $H=100S_H/65536$ [3]. A visually similar notification is insufficient reason to interchange conversion formulas between sensor generations.
 
-The HTS221 example uses the Nano's device timestamp; the SHT21, HDC1000 and BMP280 examples use Bluetooth receive times. Within-record temperature--humidity pairing preserves the local association but does not remove differences in conversion time or response. HDC1000 temperature and humidity also share one notification family, whereas BMP280 pressure and temperature keep their own arrival times. In the HDC1000 example the two families have a 0.400-s offset. Nearest-neighbour temperature comparisons are accepted only within 0.5 s; this timing relation is not a measurement of sensor lag or radio latency. The vapour-pressure calculation uses only the HDC1000 temperature--humidity pair.
+The HTS221 example uses the Nano's device timestamp; the SHT21, HDC1000 and BMP280 examples use Bluetooth receive times. Within-record temperature--humidity pairing preserves the local association but does not remove differences in conversion time or response. HDC1000 temperature and humidity share one notification family; BMP280 pressure and die temperature share a second family with its own arrival times. In the HDC1000 example the two families have a 0.400-s offset. Nearest-neighbour temperature comparisons are accepted only within 0.5 s; this timing relation is not a measurement of sensor lag or radio latency. The vapour-pressure calculation uses only the HDC1000 temperature--humidity pair.
 
 ## Heating, moisture and recovery
 Figure 2 displays the three trajectories in local temperature--humidity space. Table 1 uses half-open intervals, including the lower and excluding the upper boundary in each record's own time coordinate. These dedicated windows avoid combining a temperature extremum with a humidity extremum taken at another instant. The readings describe the response to each trial's environmental inputs; inter-sensor comparisons additionally depend on matched reference conditions.
@@ -58,9 +60,9 @@ Paired-channel interval means; $p_v$ is transformed per observation before avera
 |  | 85--115 | 22.987 | 40.99 | 11.485 |
 
 ### Warming at nearly fixed vapour pressure
-The HTS221 baseline over 20--30 s gives $T=22.788\,\mathrm{^\circ C}$ and $H=46.842\%$. During 90--96 s, the corresponding means are $25.123\,\mathrm{^\circ C}$ and $40.403\%$. Paired-channel vapour pressure changes from 1296.6 to $1286.9\,\mathrm{Pa}$, a decrease of only 0.75%. Most of the RH decrease is therefore compatible with warming at nearly fixed local vapour pressure. The remaining difference cannot be assigned uniquely to moisture loss, calibration or unequal channel lag.
+The HTS221 baseline over 20--30 s gives $T=22.788\,\mathrm{^\circ C}$ and $H=46.842\%$. During 90--96 s, the corresponding means are $25.123\,\mathrm{^\circ C}$ and $40.403\%$. Paired-channel vapour pressure changes from 1296.6 to $1286.9\,\mathrm{Pa}$, a decrease of only 0.75%. Most of the RH decrease is therefore compatible with warming at nearly fixed local vapour pressure. By Eq. (3), a temperature error or lag of only about 0.12 K between the channels would produce the entire remaining 0.75%, so that difference cannot be assigned uniquely to moisture loss, calibration or unequal channel lag.
 
-The same record also contains a distinct moisture pulse with maximum $63.69\%$ RH in the 35--60-s interval. Its later temperature maximum and humidity minimum occur at slightly different times. These extrema describe the temperature–humidity trajectory; interpreting their separation in terms of channel response involves the driving air history and the channel response functions.
+The same record also contains a distinct moisture pulse with maximum $63.69\%$ RH in the 35--60-s interval. Its later temperature maximum and humidity minimum occur at slightly different times, a separation that cannot be interpreted without the driving air history and the channel response functions.
 
 ### Moisture pulses at two sensor locations
 For the SHT21, mean RH rises from $45.05\%$ over 0--10 s to $62.99\%$ over 26--35 s. The accompanying temperature increase is only $0.115\,\mathrm{K}$, while $p_v$ rises from 12.241 to $17.237\,\mathrm{hPa}$. Heating alone cannot explain an increase in RH under Eq. (1). During 50--60 s the sensor is slightly warmer than initially, with $p_v=12.084\,\mathrm{hPa}$. The lower recovered RH thus combines a thermal effect with a small remaining vapour-pressure difference. Environmental drift and sensor memory enter the interpretation of the recovered state.

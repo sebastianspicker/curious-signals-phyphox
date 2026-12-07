@@ -270,10 +270,10 @@ filling. It is not a contact thermometer.
 
 **Configuration and resolution.** The TMP007 has 0.03125 °C resolution, a 0.25 s
 conversion time, a 90° field of view, and typical object accuracy of ±1 °C for
-die 20–40 °C and object 20–60 °C. The XML uses an unsigned 16-bit read and
-`floor(word/4) * 0.03125`; this is valid only for nonnegative temperatures. The
-example keeps all temperatures above 20 °C and includes the raw object and die
-words.
+die 20–40 °C and object 20–60 °C. The XML reads both words as signed int16 and applies
+`floor(word/4) * 0.03125`, which also represents negative temperatures. The
+original export used an unsigned read; the example keeps all temperatures above
+20 °C, so both decodes agree here. It includes the raw object and die words.
 
 **Rate.** 0.3 s in the IR-distance and tidal-locking experiments. That is just
 above the 0.25 s conversion time. There is no common hardware trigger with the

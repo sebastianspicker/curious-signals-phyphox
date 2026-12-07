@@ -99,7 +99,7 @@ recalculated results.
 | External observations | Independent instrument/image/spectrum calibration, paired timing, transcription and uncertainty |
 | UV | Electrical input limits, spectral response, reference geometry, linearity and irradiance calibration |
 
-The papers provide quantitative analyses of the example data, with figures
-captioned **Example data**. Native screenshots, BLE sessions and apparatus
+The papers provide quantitative analyses of the example data; provenance is
+stated once in each paper's title footnote. Native screenshots, BLE sessions and apparatus
 calibrations remain outstanding. Promotion from draft requires evidence
 appropriate to the particular experiment, rather than schema acceptance alone.

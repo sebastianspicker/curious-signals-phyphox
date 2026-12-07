@@ -109,7 +109,7 @@ polynomial with the draft fixture coefficients:
 
 `p = (S UP + O)/2^14/100 hPa`
 
-`T = 100(c0 UT/256 + c1 64)/65536 °C`
+`T = (c0 UT/256 + c1 64)/65536 °C`
 
 The 16-bit UT is signed and UP is unsigned. Calibration is assumed loaded and
 verified. The receive time is the data-read arrival time, not the conversion

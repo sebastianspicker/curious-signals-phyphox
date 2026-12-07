@@ -50,7 +50,7 @@ With $r=T-T_\sigma(p)$, the five sustained-boiling observations have mean residu
 | 25.14 | 65.09 | 0.01 | 0.22 |
 | 10.13 | 46.00 | -0.05 | 0.28 |
 
-Unweighted least squares of $\ln(p/1\,\mathrm{kPa})$ against $1/T$ for these five observations gives $\Delta H_{\rm app}=42.5\,\mathrm{kJ\,mol^{-1}}$ through Equation (2). This interval-dependent value summarizes the thermal dependence of vapour pressure; it does not resolve latent-heat variation or vapour nonideality. Regression scatter alone cannot establish its thermodynamic uncertainty.
+Unweighted least squares of $\ln(p/1\,\mathrm{kPa})$ against $1/T$ for these five observations gives $\Delta H_{\rm app}=42.5\,\mathrm{kJ\,mol^{-1}}$ through Equation (2). The same fit applied to IAPWS saturation states at these five pressures gives $42.4\,\mathrm{kJ\,mol^{-1}}$, so the observed value lies within 0.3% of the reference behaviour. This interval-dependent value summarizes the thermal dependence of vapour pressure; it does not resolve latent-heat variation or vapour nonideality. Regression scatter alone cannot establish its thermodynamic uncertainty.
 
 At 39.92 kPa, the liquid temperature is 75.35 $^\circ$C rather than the reference 75.81 $^\circ$C. The discrepancy is small on the graph but material relative to the entered uncertainties. Its interpretation depends on probe response, pressure referencing and the boiling judgement.
 
