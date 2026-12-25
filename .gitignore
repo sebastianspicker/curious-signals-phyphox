@@ -41,6 +41,8 @@ __pycache__/
 # Project-generated output
 /arduino/**/build/
 /phyphox-experiments.zip
+/astronomy-experiments.zip
+/curious-signals-draft-experiments.zip
 /reference/
 /output/
 /arxiv/

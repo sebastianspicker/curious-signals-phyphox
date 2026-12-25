@@ -12,29 +12,27 @@
             <title>Temp&#xE9;rature et Humidit&#xE9;</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace la temp&#xE9;rature locale et l'humidit&#xE9; relative mesur&#xE9;es par le capteur HTS221 du Arduino Nano 33 BLE Sense ; les valeurs refl&#xE8;tent le microenvironnement du capteur et le retard thermique.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Temperature">Temp&#xE9;rature</string>
             <string original="Humidity">Humidit&#xE9;</string>
-            <string original="relative Humidity">Humidit&#xE9;</string>
-            <string original="time">temps</string>
             <string original="Simple">Valeurs</string>
         <string original="Calibration">&#xC9;talonnage</string>
 <string original="Temperature bias">Biais de temp&#xE9;rature</string>
 <string original="Humidity bias">Biais d&#x2019;humidit&#xE9;</string>
 <string original="Setup">Montage</string>
 <string original="Place calibrated temperature and humidity references beside the sensor in controlled airflow. Shield from lamp radiation and board heating; avoid condensation. Allow several sensor response times after each change. Enter indicated-minus-reference biases; do not clamp readings outside 0&#x2013;100% RH, investigate them. A fall in relative humidity during warming does not by itself show water loss. Temperature and humidity are acquired sequentially and describe the local sensor environment.">Placer des r&#xE9;f&#xE9;rences &#xE9;talonn&#xE9;es de temp&#xE9;rature et d&#x2019;humidit&#xE9; pr&#xE8;s du capteur, dans un flux d&#x2019;air contr&#xF4;l&#xE9;. Prot&#xE9;ger du rayonnement de la lampe et de la chaleur de la carte ; &#xE9;viter la condensation. Attendre plusieurs temps de r&#xE9;ponse apr&#xE8;s chaque changement. Saisir les biais indication moins r&#xE9;f&#xE9;rence ; examiner les valeurs hors de 0&#x2013;100 % HR sans les &#xE9;cr&#xEA;ter. Une baisse d&#x2019;humidit&#xE9; relative au r&#xE9;chauffement ne prouve pas une perte d&#x2019;eau. Les deux mesures sont s&#xE9;quentielles et locales.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une r&#xE9;f&#xE9;rence stable avant et apr&#xE8;s chaque essai. L&#x2019;intervalle BLE est d&#x2019;au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides n&#xE9;cessitent une bande passante v&#xE9;rifi&#xE9;e et un filtre anti-repliement.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une r&#xE9;f&#xE9;rence stable avant et apr&#xE8;s chaque essai. L&#x2019;intervalle BLE est d&#x2019;au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides n&#xE9;cessitent une bande passante v&#xE9;rifi&#xE9;e ind&#xE9;pendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesur&#xE9;s sur ce montage. Les valeurs initiales sont nominales, sans &#xE9;talonnage. Un changement recalcule toute la courbe ; mesures originales et r&#xE9;glages sont export&#xE9;s s&#xE9;par&#xE9;ment. Effacer les donn&#xE9;es r&#xE9;tablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
+<string original="rH">HR</string>
         </translation>
         <translation locale="de">
             <title>Temperatur und Luftfeuchtigkeit</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Die lokale Temperatur und relative Luftfeuchtigkeit mit dem HTS221-Sensor des Arduino Nano 33 BLE Sense messen; die Werte spiegeln das Mikroklima am Sensor und die thermische Verz&#xF6;gerung wider.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Temperature">Temperatur</string>
             <string original="Humidity">Luftfeuchtigkeit</string>
-            <string original="relative Humidity">relative Luftfeuchtigkeit</string>
-            <string original="time">Zeit</string>
             <string original="Simple">Einfach</string>
         <string original="Calibration">Kalibrierung</string>
 <string original="Temperature bias">Temperaturoffset</string>
@@ -43,6 +41,7 @@
 <string original="Place calibrated temperature and humidity references beside the sensor in controlled airflow. Shield from lamp radiation and board heating; avoid condensation. Allow several sensor response times after each change. Enter indicated-minus-reference biases; do not clamp readings outside 0&#x2013;100% RH, investigate them. A fall in relative humidity during warming does not by itself show water loss. Temperature and humidity are acquired sequentially and describe the local sensor environment.">Kalibrierte Temperatur- und Feuchtereferenzen neben dem Sensor in kontrollierter Luftstr&#xF6;mung platzieren. Vor Lampenstrahlung und Platinenw&#xE4;rme abschirmen; Kondensation vermeiden. Nach jeder &#xC4;nderung mehrere Sensorzeitkonstanten abwarten. Als Offsets Anzeige minus Referenz eingeben; Werte au&#xDF;erhalb 0&#x2013;100 % rF untersuchen, nicht begrenzen. Sinkende relative Feuchte bei Erw&#xE4;rmung beweist keinen Wasserverlust. Beide Gr&#xF6;&#xDF;en werden nacheinander erfasst und beschreiben die Sensorumgebung.</string>
 <string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Vor und nach jedem Versuch eine stabile Referenz aufzeichnen. Das BLE-Intervall betr&#xE4;gt mindestens 50 ms; nicht verf&#xFC;gbare Sensormesswerte bleiben NaN. Schnelle Signale ben&#xF6;tigen eine unabh&#xE4;ngig gepr&#xFC;fte Bandbreite und einen Anti-Aliasing-Filter.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Am eigenen Aufbau gemessene Koeffizienten eingeben. Vorgaben sind Nennwerte, keine Kalibrierung. &#xC4;nderungen berechnen die gesamte Kurve neu; urspr&#xFC;ngliche Messwerte und Einstellungen werden getrennt exportiert. Daten l&#xF6;schen setzt die Vorgaben zur&#xFC;ck.</string>
+<string original="rH">rF</string>
         </translation>
     </translations>
     <data-containers>
@@ -78,18 +77,18 @@
     </output>
     <views>
         <view label="Graph">
-            <graph label="Temperature" aspectRatio="2.5" style="lines" lineWidth="1" color="orange" partialUpdate="false" labelX="t" labelY="T" labelZ="" unitX="s" unitY="&#xB0;C" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Temperature" aspectRatio="2.5" style="lines" lineWidth="1" color="orange" partialUpdate="false" labelX="t" labelY="T" labelZ="" unitX="s" unitY="&#xB0;C" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_cal</input>
             </graph>
-            <graph label="Humidity" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="rH" labelZ="" unitX="s" unitY="%" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Humidity" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="rH" labelZ="" unitX="s" unitY="%" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_cal</input>
             </graph>
         </view>
         
         <view label="Temperature">
-            <graph label="Temperature" aspectRatio="2.5" style="lines" lineWidth="1" color="orange" partialUpdate="false" labelX="t" labelY="T" labelZ="" unitX="s" unitY="&#xB0;C" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Temperature" aspectRatio="2.5" style="lines" lineWidth="1" color="orange" partialUpdate="false" labelX="t" labelY="T" labelZ="" unitX="s" unitY="&#xB0;C" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_cal</input>
             </graph>
@@ -99,7 +98,7 @@
         </view>
         
         <view label="Humidity">
-            <graph label="Humidity" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="rH" labelZ="" unitX="s" unitY="%" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Humidity" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="rH" labelZ="" unitX="s" unitY="%" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_cal</input>
             </graph>

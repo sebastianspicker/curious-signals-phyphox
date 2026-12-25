@@ -1,4 +1,9 @@
-# Curious Signals
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo/lockup-dark.svg">
+    <img src="docs/images/logo/lockup.svg" alt="Curious Signals" height="48">
+  </picture>
+</h1>
 
 [![ci](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/ci.yml)
 [![pages](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/pages.yml/badge.svg)](https://github.com/sebastianspicker/curious-signals-phyphox/actions/workflows/pages.yml)
@@ -20,8 +25,10 @@ and phyphox. It is no longer maintained and is provided "as is".
 The kit and analysis tools are reference implementations; review and test them before
 reuse. Responsibility for adapting them to a particular apparatus and teaching context
 lies with you. Draft app, BLE and apparatus checks remain outstanding where documented.
-The firmware change that re-arms the colour sensor after each read (RGBC on every frame)
-has not been compiled or bench-tested on hardware.
+The firmware compiles with the pinned toolchain. Three of its changes have not been
+bench-tested on hardware: the colour sensor re-armed after each read (RGBC on every
+frame), the restart after a stalled Bluetooth link, and the fresh first
+temperature reading after a pause.
 
 **Disclaimer.** Review calibration, acquisition and interpretation limits for each experiment,
 and validate the actual hardware and phyphox setup. Example workflows and lesson measurements
@@ -32,17 +39,17 @@ the apparatus, measurement decisions and classroom use.
 
 This repository packages that workflow as a classroom kit: the firmware, seven
 ready-to-import experiments, a separate astronomy collection that uses phone and
-lab sensors on its own, and a static browser preview you can open without any
-hardware.
+lab sensors on its own, and a web page that finds an experiment by topic and by
+the equipment you have.
 
 ```mermaid
 flowchart LR
   Nano[Nano 33 BLE Sense sensors] --> BLE[Bluetooth stream]
   BLE --> Phone[Readings in the phyphox app]
-  Example[Fixed example traces] --> Preview[Browser preview without hardware]
+  Example[Fixed example traces] --> Page[Experiment finder in the browser]
 ```
 
-**Live preview:** <https://sebastianspicker.github.io/curious-signals-phyphox/>
+**Experiment finder:** <https://sebastianspicker.github.io/curious-signals-phyphox/>
 
 ## What is in the box
 
@@ -51,22 +58,22 @@ flowchart LR
 | **Arduino + phyphox kit** | Firmware for the original Nano 33 BLE Sense, plus seven importable experiments (`experiments/*.phyphox`) |
 | **Astronomy collection** | Eight self-contained experiments for phone sensors, TI SensorTags, a Bluetooth HID mouse, or Owon multimeters (`experiments/astronomy/`) |
 | **Additional drafts** | Twenty-eight experiment drafts covering optics, photometry, mechanics, external observations and hardware adapters (`experiments/drafts/`) |
-| **Static preview** | A deterministic, offline demo of the kit's data shapes (`demo/`) |
+| **Experiment finder** | A static page in English, German and French that lists all 43 experiments, opens them in phyphox by button or QR code, and shows example curves for the seven Arduino experiments (`demo/`) |
 
 ## Screenshot tour
 
-The preview renders fixed example traces, so what you see here is reproducible and
-not recorded hardware data.
-Pick a mode on the left, hit **Start example stream**, and the traces and
-readouts fill in.
+Tick a topic and the equipment you have; the list then shows only what you can
+run. Every experiment page says what you need and offers a button and a QR code
+that open the file in phyphox. The links lead to the `main` branch on GitHub.
 
-![The static preview at desktop width, showing the mode rail and a temperature and humidity chart](docs/images/preview-1440.png)
+![The experiment finder at desktop width, with the topic and equipment filters, the experiment list and an acceleration chart](docs/images/preview-1440.png)
 
-It reflows to a phone-sized viewport, so students can compare it with the real
-phyphox layout:
+On a phone, the list and the selected experiment are shown one at a time:
 
-<img src="docs/images/preview-390.png" alt="The static preview at mobile width" width="320">
+<img src="docs/images/preview-390.png" alt="The experiment finder at mobile width" width="320">
 
+The charts render fixed example traces, so what you see here is reproducible and
+not recorded hardware data. **Play example** redraws a trace point by point.
 Each mode has its own chart, units, and readouts:
 
 | Acceleration (mode 1) | Light and RGB (mode 6) | Analog input (mode 9) |
@@ -75,15 +82,21 @@ Each mode has its own chart, units, and readouts:
 
 ## Get the experiments
 
-You do not need to clone the repository. Once the first release is published, each
+The quickest way is the [experiment finder](https://sebastianspicker.github.io/curious-signals-phyphox/).
+
+Until the first release is published, get the files from this repository: choose
+**Code, Download ZIP** (this includes the Arduino sketch), or open a single file
+under `experiments/` and use **Download raw file**. Once a release is published,
+you do not need the repository: each
 [GitHub release](https://github.com/sebastianspicker/curious-signals-phyphox/releases/latest)
 carries:
 
 - `phyphox-experiments.zip`: the seven Arduino experiments;
-- `astronomy-experiments.zip`: the eight astronomy experiments;
+- `astronomy-experiments.zip`: the eight astronomy experiments and their
+  single-sensor variants;
 - `curious-signals-draft-experiments.zip`: the twenty-eight draft experiments
   (not yet tested in the phyphox app or on hardware);
-- every `.phyphox` file on its own.
+- every `.phyphox` file on its own, and the licence texts.
 
 Open a downloaded `.phyphox` file with phyphox on the phone, or turn a file's
 link into a QR code and scan it from phyphox. Links of the form
@@ -102,9 +115,12 @@ always point at the newest release.
    board's port, and upload the sketch.
 4. Put one of the seven experiment files on a phone or tablet (see
    [Get the experiments](#get-the-experiments)).
-5. Open it in phyphox and start the experiment.
+5. Open it in phyphox, allow Bluetooth, select `phyphox-sense` and start the
+   experiment.
 
-Prefer the command line?
+Prefer the command line? Install
+[arduino-cli](https://arduino.github.io/arduino-cli/) first (CI uses 1.4.1) and find
+the port with `arduino-cli board list`; on macOS it looks like `/dev/cu.usbmodem…`.
 
 ```sh
 make provision   # install the pinned board core and libraries (uses the network)
@@ -158,6 +174,11 @@ supported Owon multimeters, and they never touch the Arduino firmware.
 `owon_digital_multimeter-debug.phyphox` is an integration helper rather than a
 standalone lesson, so its name is not a sign that it can be deleted.
 
+phyphox records only when every Bluetooth device named in a file is connected.
+`experiments/astronomy/single-source/` therefore holds generated variants for
+one sensor each: transit with the phone, a SensorTag or an Owon meter, and
+reflected light and air pressure with the phone alone.
+
 Every astronomy file keeps English as the root locale and ships German and
 French translations. The [astronomy companion](docs/ASTRONOMY_EXPERIMENTS_COMPANION.md)
 explains what each activity measures and where its interpretation stops.
@@ -191,7 +212,7 @@ make lint             # Ruff lint and format checks, ShellCheck
 make validate         # protocol, XML, and scientific analysis regression fixtures
 make check-experiment-math  # run the numerical/cycle fixtures separately
 make check-generated  # non-mutating byte parity check
-make build            # rewrite the seven tracked generated files
+make build            # rewrite the generated experiments and demo/catalog.js
 make provision        # install pinned Arduino packages (network)
 make compile          # check installed pins and compile, no installs or upload
 make security         # credential-pattern scan
@@ -225,9 +246,9 @@ PYTHONPATH=src python3 -m curious_signals build --output /tmp/phyphox-output
 
 `protocol/contract.json` is the normative record of the device name, UUIDs,
 frame encoding, mode numbers, channel meanings, and filenames. The firmware, the
-experiment XML, and the preview are concrete implementations. `make validate`
-checks the firmware literals and the experiment XML against that record; the
-preview's modes in `demo/fixtures.js` are kept in step by hand.
+experiment XML, and the page are concrete implementations. `make validate`
+checks the firmware literals and the experiment XML against that record, and
+`make check-generated` does the same for the modes in `demo/fixtures.js`.
 
 Know the limits before you build a lesson around it:
 
@@ -250,10 +271,11 @@ Know the limits before you build a lesson around it:
 | `src/phyphox/` | Editable core experiment sources |
 | `experiments/*.phyphox` | Generated importable core artifacts |
 | `experiments/astronomy/` | Hand-edited astronomy collection |
+| `experiments/astronomy/single-source/` | Generated single-sensor variants |
 | `experiments/drafts/` | Additional experiment and adapter drafts |
-| `demo/` | Deterministic static preview |
+| `demo/` | Static experiment finder with example curves |
 | `src/curious_signals/` | Internal build and validation package |
-| `scripts/` | Scientific XML checks, draft bundling and credential scan |
+| `scripts/` | Scientific XML checks, page catalogue, Markdown link check and credential scan |
 
 Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the dependency rules
 and the reasoning behind them, [CONTRIBUTING.md](CONTRIBUTING.md) for the
@@ -276,16 +298,16 @@ Terms differ by component:
 | Component | License | Text |
 | --- | --- | --- |
 | Core experiments: `src/phyphox/` and the generated `experiments/*.phyphox` | LGPL-3.0-or-later (each source and generated file's header says "LGPL-3.0+"; the include fragments follow the files they expand into) | [COPYING.LESSER](COPYING.LESSER) together with [LICENSE](LICENSE) |
-| Preview fonts in `demo/fonts/` | SIL Open Font License 1.1 | `demo/fonts/OFL-*.txt` |
-| Astronomy collection: `experiments/astronomy/` | GPL-3.0, matching phyphox; stated in each file's header | [LICENSE](LICENSE) |
-| Additional drafts: `experiments/drafts/` | GPL-3.0; colour-temperature adaptation retains LGPL-3.0-or-later attribution | [COPYING.LESSER](COPYING.LESSER) |
-| Everything else: firmware, tooling, scripts, preview code, and documentation | GPL-3.0 | [LICENSE](LICENSE) |
+| Page fonts in `demo/fonts/` | SIL Open Font License 1.1 | `demo/fonts/OFL-*.txt` |
+| Astronomy collection: `experiments/astronomy/` | GPL-3.0-or-later, matching phyphox; stated in each file's header | [LICENSE](LICENSE) |
+| Additional drafts: `experiments/drafts/` | GPL-3.0-or-later; the PocketLab adaptation stays GPL-3.0 like its source; colour-temperature adaptation retains LGPL-3.0-or-later attribution | [LICENSE](LICENSE); the colour-temperature draft also [COPYING.LESSER](COPYING.LESSER) |
+| Everything else: firmware, tooling, scripts, page code, and documentation | GPL-3.0 | [LICENSE](LICENSE) |
 
 The LGPL is a set of additional permissions on top of the GPL, which is why the
 core experiments need both texts. Attribution for the core experiments lives in
 [src/phyphox/README.md](src/phyphox/README.md).
 
 The astronomy experiments were written by Sebastian J. Spicker at the Astrolab,
-University of Cologne. The images embedded in `missiontomars.phyphox` and
-`transitmethode.phyphox` are either the author's own work or CC0 public-domain
-dedications.
+University of Cologne. The icons of the astronomy experiments and drafts were
+drawn for this repository. The icons of the seven core experiments are
+unchanged from the original files.

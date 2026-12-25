@@ -1,17 +1,20 @@
+// Example data for the seven Arduino experiments. scripts/build_catalog.py --check compares
+// modes, files and channel counts with protocol/contract.json, and scales with its own table.
 // pens mirror each experiment's phyphox colours (yellow → ochre, white → ink on paper).
 // wire.scale is what phyphox multiplies the transmitted value by to get the shown unit;
-// wire.integer marks channels the firmware sends as whole counts (analogRead).
+// wire.integer marks channels the firmware sends as whole counts (analogRead, APDS.readColor).
 const modes = [
-  { id: 1, name: "Acceleration", sensor: "LSM9DS1", experiment: "accelerometer_plot_v1-2.phyphox", description: "Three axes plus magnitude. Lying still and flat, the board reads about 9.8 m/s² on z: the accelerometer feels gravity even at rest.", unit: "m/s²", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { unit: "g", scale: 9.80665, note: "phyphox multiplies by 9.80665 to show m/s²." }, base: [0.2, -0.1, 9.72, 9.81], amp: [0.7, 0.45, 0.3, 0.25] },
-  { id: 2, name: "Gyroscope", sensor: "LSM9DS1", experiment: "gyroscope_plot_v1-2.phyphox", description: "Angular velocity around three axes plus magnitude. Close to zero while the board is still; spin it flat on the table and z responds.", unit: "rad/s", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { unit: "°/s", scale: Math.PI / 180, note: "phyphox multiplies by π/180 to show rad/s." }, base: [0.01, -0.02, 0.04, 0.08], amp: [0.12, 0.08, 0.14, 0.09] },
-  { id: 3, name: "Magnetic field", sensor: "LSM9DS1", experiment: "magnetometer_plot_v1-2.phyphox", description: "The local field on three axes plus magnitude. Earth’s field is roughly 25–65 µT; a magnet or a steel table leg easily outweighs it.", unit: "µT", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { scale: 1, note: "phyphox shows these values unchanged." }, base: [21.4, -8.2, 42.6, 48.4], amp: [4.2, 3.3, 5.1, 2.7] },
-  { id: 4, name: "Pressure", sensor: "LPS22HB", experiment: "pressure_plot_v1-2.phyphox", description: "Air pressure, sent in kPa and shown in hPa. Lift the board by one metre and the reading drops by about 0.12 hPa.", unit: "hPa", series: ["pressure"], pens: ["ink"], wire: { unit: "kPa", scale: 10, note: "phyphox multiplies by 10 to show hPa." }, base: [1013.2], amp: [0.8] },
-  { id: 5, name: "Temperature & humidity", sensor: "HTS221", experiment: "temperature_plot_v1-2.phyphox", description: "Temperature and relative humidity, each on its own axis. Breathe on the sensor and humidity climbs within seconds.", units: ["°C", "%"], series: ["temperature", "humidity"], pens: ["orange", "blue"], wire: { scale: 1, note: "phyphox shows these values unchanged." }, base: [22.6, 46.8], amp: [0.55, 2.4] },
-  { id: 6, name: "Light & RGB", sensor: "APDS9960", experiment: "light_plot_v1-2.phyphox", description: "Ambient (clear) light plus red, green, and blue counts. Relative units: compare colours and light sources, not lux.", unit: "a.u.", series: ["ambient", "red", "green", "blue"], pens: ["ink", "red", "green", "blue"], wire: { scale: 1, note: "Raw sensor counts; phyphox shows them unchanged." }, base: [640, 225, 310, 180], amp: [85, 42, 58, 36] },
-  { id: 9, name: "Analog input", sensor: "Pins A0–A2", experiment: "analog_input_plot_v1-2.phyphox", description: "Voltage at pins A0, A1, and A2, sent as raw 10-bit counts (0–1023) and shown in millivolts for a nominal 3.3 V reference. Wire a potentiometer or a light-dependent resistor divider.", unit: "mV", series: ["A0", "A1", "A2"], pens: ["green", "blue", "ochre"], wire: { unit: "ADC", scale: 3300 / 1023, integer: true, note: "phyphox multiplies by 3300/1023 (about 3.226) to show millivolts." }, base: [1245, 1974, 736], amp: [239, 148, 200] },
+  { id: 1, experiment: "accelerometer_plot_v1-2.phyphox", unit: "m/s²", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { unit: "g", scale: 9.80665 }, base: [0.2, -0.1, 9.72], amp: [0.7, 0.45, 0.3] },
+  { id: 2, experiment: "gyroscope_plot_v1-2.phyphox", unit: "rad/s", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { unit: "°/s", scale: 1.14688 * Math.PI / 180 }, base: [0.01, -0.02, 0.04], amp: [0.12, 0.08, 0.14] },
+  { id: 3, experiment: "magnetometer_plot_v1-2.phyphox", unit: "µT", series: ["x", "y", "z", "magnitude"], pens: ["green", "blue", "ochre", "ink"], wire: { scale: 1.14688 }, base: [21.4, -8.2, 42.6], amp: [4.2, 3.3, 5.1] },
+  { id: 4, experiment: "pressure_plot_v1-2.phyphox", unit: "hPa", series: ["pressure"], pens: ["orange"], wire: { unit: "kPa", scale: 10 }, base: [1013.2], amp: [0.8] },
+  { id: 5, experiment: "temperature_plot_v1-2.phyphox", units: ["°C", "%"], series: ["temperature", "humidity"], pens: ["orange", "blue"], wire: { scale: 1 }, base: [22.6, 46.8], amp: [0.55, 2.4] },
+  { id: 6, experiment: "light_plot_v1-2.phyphox", unit: "a.u.", series: ["ambient", "red", "green", "blue"], pens: ["ink", "red", "green", "blue"], wire: { scale: 1, integer: true }, base: [640, 225, 310, 180], amp: [85, 42, 58, 36] },
+  { id: 9, experiment: "analog_input_plot_v1-2.phyphox", unit: "mV", series: ["A0", "A1", "A2"], pens: ["green", "blue", "ochre"], wire: { unit: "ADC", scale: 3300 / 1023, integer: true }, base: [1245, 1974, 736], amp: [239, 148, 200] },
 ];
 
 const pointCount = 121;
+const axisSteps = 4;
 
 function fixtureValue(mode, seriesIndex, pointIndex) {
   const phase = seriesIndex * 0.87 + mode.id * 0.19;
@@ -25,19 +28,34 @@ function modeUnit(mode, index) { return mode.units ? mode.units.at(index) : mode
 function wireUnit(mode, index) { return mode.wire.unit ?? modeUnit(mode, index); }
 function precisionFor(mode) { return mode.id === 6 || mode.id === 9 ? 0 : mode.id === 4 ? 1 : 2; }
 
-function paddedRange(values) {
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const padding = Math.max((max - min) * 0.18, 0.1);
-  return Object.freeze([min - padding, max + padding]);
+// Only values the board can send: whole counts, and the magnitude computed from the components.
+function boardSeries(mode) {
+  const series = mode.base.map((_, seriesIndex) => Array.from({ length: pointCount }, (__, pointIndex) => {
+    const value = fixtureValue(mode, seriesIndex, pointIndex);
+    return mode.wire.integer ? Math.round(value / mode.wire.scale) * mode.wire.scale : value;
+  }));
+  if (mode.series.at(-1) === "magnitude") series.push(series[0].map((x, i) => Math.hypot(x, series[1][i], series[2][i])));
+  return Object.freeze(series.map((values) => Object.freeze(values)));
 }
 
-// Fixtures and their plot ranges are calculated once, independent of playback.
+// The smallest axis of four equal steps of 1, 2, 2.5 or 5 times a power of ten that holds all values.
+function niceAxis(values) {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  for (let power = Math.floor(Math.log10((max - min) / axisSteps)); ; power += 1) {
+    for (const factor of [1, 2, 2.5, 5]) {
+      const step = factor * 10 ** power;
+      const start = Math.floor(min / step) * step;
+      if (start + axisSteps * step >= max) {
+        return Object.freeze({ min: start, max: start + axisSteps * step, step, digits: Math.max(0, (factor === 2.5 ? 1 : 0) - power) });
+      }
+    }
+  }
+}
+
+// Example data and their axes are calculated once, independent of playback.
 const fixtures = new Map(modes.map((mode) => {
-  const series = Object.freeze(mode.series.map((_, seriesIndex) => Object.freeze(
-    Array.from({ length: pointCount }, (_, pointIndex) => fixtureValue(mode, seriesIndex, pointIndex))
-  )));
-  const range = paddedRange(series.flat());
-  const ranges = Object.freeze(series.map((values) => mode.id === 5 ? paddedRange(values) : range));
-  return [mode.id, Object.freeze({ series, ranges })];
+  const series = boardSeries(mode);
+  const shared = niceAxis(series.flat());
+  return [mode.id, Object.freeze({ series, axes: Object.freeze(series.map((values) => (mode.units ? niceAxis(values) : shared))) })];
 }));

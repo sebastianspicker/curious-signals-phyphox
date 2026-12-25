@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
-  <!--Original Curious Signals optics draft; see companion manuscript for source anchors, method and limitations.-->
+  <!--Original Curious Signals optics draft.-->
   <title>Draft: Relative light versus ruler distance</title>
   <category>Curious Signals drafts</category>
   <description>Acquire Nano mode 6 light while entering ruler distance manually. Record appends one settled light-and-distance observation with actual device and receive timestamps; Clear observations preserves the raw acquisition. Counts are not lux.</description>
-  <icon>Opt</icon>
+  <icon format="base64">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</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_t</container>
     <container size="0">clear</container>
@@ -21,7 +23,7 @@
     <container size="0">row_receive_t</container>
     <container size="0">row_clear</container>
     <container size="1" init="0">background</container>
-    <container size="1" init="4100">ceiling</container>
+    <container size="1" init="4097">ceiling</container>
     <container size="0">corrected</container>
     <container size="0">valid_distance</container>
     <container size="0">inverse_square</container>
@@ -43,9 +45,6 @@
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="12">green</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="16">blue</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">receive_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="0">current_device_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">current_receive_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="4">current_clear</output>
     </bluetooth>
   </input>
   <output>
@@ -54,6 +53,19 @@
     </bluetooth>
   </output>
   <analysis sleep="0.1" onUserInput="false">
+    <!-- Android reads each time stamp only once per characteristic, so the latest sample is copied here. -->
+    <append>
+      <input clear="false">device_t</input>
+      <output clear="false">current_device_t</output>
+    </append>
+    <append>
+      <input clear="false">receive_t</input>
+      <output clear="false">current_receive_t</output>
+    </append>
+    <append>
+      <input clear="false">clear</input>
+      <output clear="false">current_clear</output>
+    </append>
     <if equal="true">
       <input as="a" type="buffer" clear="false">record_request</input>
       <input as="b" type="value" clear="false">1</input>
@@ -160,7 +172,7 @@
       <edit label="Lamp-off background" default="0" unit="counts" signed="true" decimal="true">
         <output>background</output>
       </edit>
-      <edit label="Count ceiling (screening only)" default="4100" unit="counts" signed="true" decimal="true" min="1">
+      <edit label="Count ceiling (screening only)" default="4097" unit="counts" signed="true" decimal="true" min="1">
         <output>ceiling</output>
       </edit>
     </view>

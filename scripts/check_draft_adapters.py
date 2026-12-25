@@ -26,6 +26,18 @@ SLUGS = (
     "cc2541-ir-temperature",
     "pocketlab-gyroscope",
 )
+TI_UUID = "f000{}-0451-4000-b000-000000000000"
+# Period and enable writes; a tag that is never enabled sends nothing.
+CONFIGS = {
+    "greenhouse-single": [("aa44", "64"), ("aa42", "01")],
+    "sensortag-environmental": [("aa23", "FF"), ("aa22", "01"), ("aa44", "FF"), ("aa42", "01")],
+    "cc2541-accelerometer": [("aa13", "0A"), ("aa12", "01")],
+    "cc2541-gyroscope": [("aa52", "07")],
+    "cc2541-magnetometer": [("aa33", "0A"), ("aa32", "01")],
+    "cc2541-humidity": [("aa22", "01")],
+    "cc2541-pressure": [("aa42", "02")],
+    "cc2541-ir-temperature": [("aa02", "01")],
+}
 
 
 def close(actual: list[float], expected: list[float]) -> None:
@@ -83,6 +95,14 @@ def check(root: Path) -> None:
         assert exp.root.findtext("title").startswith("Draft: ")
         assert not reference_errors(exp.root, slug)
         assert not exp.root.findall("./analysis/ramp"), slug
+        if slug in CONFIGS:
+            writes = [
+                (n.get("char").lower(), n.text)
+                for n in exp.root.findall("./input/bluetooth/config")
+            ]
+            assert writes == [(TI_UUID.format(c), v) for c, v in CONFIGS[slug]], slug
+            for n in exp.root.findall("./input/bluetooth/output"):
+                assert n.get("char", "").lower().endswith(TI_UUID[6:]), slug
         exp.run()  # Empty acquisition must not fabricate a sample.
         for output in exp.root.findall("./input/bluetooth/output"):
             if exp.sizes[output.text.strip()] == 0:
@@ -119,7 +139,11 @@ def check(root: Path) -> None:
 
     # Native Puck script is scoped, rate limited, and encoded in MTU-sized chunks.
     exp = Experiment(base / "puck-light.phyphox")
-    chunks = [n.text for n in exp.root.findall("./input/bluetooth/config")]
+    configs = exp.root.findall("./input/bluetooth/config")
+    # Both apps trim element text, so the newline that runs the line needs its own byte write.
+    assert configs[-1].get("conversion") == "hexadecimal" and configs[-1].text == "0a"
+    chunks = [n.text for n in configs[:-1]]
+    assert all(chunk == chunk.strip() for chunk in chunks)
     script = "".join(chunks)
     assert all(len(chunk.encode()) <= 50 for chunk in chunks)
     assert "reset(" not in script and "clearInterval()" not in script
@@ -187,6 +211,7 @@ def check(root: Path) -> None:
                 exp.root.find("./input/bluetooth/config").get("char")
                 == "F000AA14-0452-4000-B000-000000000000"
             )
+            assert exp.root.findtext("./input/bluetooth/config") == "0132"
 
     # SHT21 low two status bits, correct -6% intercept, independent T equation.
     exp = Experiment(base / "cc2541-humidity.phyphox")
@@ -231,6 +256,10 @@ def check(root: Path) -> None:
     exp.run()
     assert all(math.isnan(v) for v in exp.buffers["pressure_hPa"])
     exp.set("requested_state", 1)
+    # A tag polled before it is enabled answers with zeros: a gap, not 23 °C.
+    packet(exp, "F000AA41", bytes(4), 3.2)
+    exp.run()
+    assert math.isnan(exp.last("pressure_hPa")) and math.isnan(exp.last("temperature_C"))
     exp.set("c4", [])
     exp.run()
     assert all(math.isnan(v) for v in exp.buffers["pressure_hPa"])

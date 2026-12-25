@@ -13,8 +13,8 @@ help:
 	@echo "  validate - Validate XML and phyphox files"
 	@echo "  check-experiment-math - Replay scientific XML and missing-data regression fixtures"
 	@echo "  check-drafts - Check draft coverage, XML, and numerical/recording fixtures"
-	@echo "  check-generated - Verify tracked experiments match their sources"
-	@echo "  build    - Rebuild experiments/*.phyphox from src/phyphox/*.phyphox.xml"
+	@echo "  check-generated - Verify generated experiments and the page catalogue match their sources"
+	@echo "  build    - Rebuild the core experiments, single-source variants and page catalogue"
 	@echo "  provision - Install pinned Arduino core and libraries (network)"
 	@echo "  compile  - Verify installed pins and compile Arduino sketch (no installs/upload)"
 	@echo "  security - Credential scan of tracked and untracked files"
@@ -41,9 +41,11 @@ check-drafts:
 
 check-generated:
 	$(TOOL) check-generated
+	$(PYTHON) scripts/build_catalog.py --check
 
 build:
 	$(TOOL) build
+	$(PYTHON) scripts/build_catalog.py
 
 compile:
 	$(TOOL) compile

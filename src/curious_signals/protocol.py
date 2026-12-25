@@ -49,7 +49,7 @@ def read_contract(path: Path) -> object:
 
     try:
         content = path.read_text(encoding="utf-8")
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         raise ToolError(f"{path}: cannot read contract: {error}") from error
     try:
         return json.loads(content)

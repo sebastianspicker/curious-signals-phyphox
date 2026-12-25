@@ -12,19 +12,15 @@
             <title>Acc&#xE9;l&#xE9;ration</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace la force sp&#xE9;cifique mesur&#xE9;e par l'IMU LSM9DS1 du Arduino Nano 33 BLE Sense ; la gravit&#xE9; fait partie du signal et le fichier convertit g en m/s&#xB2; pour l'affichage.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Accelerometer x">Acc&#xE9;l&#xE9;ration selon x</string>
             <string original="Accelerometer y">Acc&#xE9;l&#xE9;ration selon y</string>
             <string original="Accelerometer z">Acc&#xE9;l&#xE9;ration selon z</string>
             <string original="Absolute acceleration">Norme du vecteur acc&#xE9;l&#xE9;ration</string>
-            <string original="time">temps</string>
             <string original="Acceleration">Acc&#xE9;l&#xE9;ration</string>
-            <string original="Acceleration x">Acc&#xE9;l&#xE9;ration selon x</string>
-            <string original="Acceleration y">Acc&#xE9;l&#xE9;ration selon y</string>
-            <string original="Acceleration z">Acc&#xE9;l&#xE9;ration selon z</string>
             <string original="Absolute">Norme</string>
             <string original="Simple">Composantes</string>
-            <string original="Raw Data">Raw Data</string>
+            <string original="Raw Data">Donn&#xE9;es brutes</string>
         <string original="Calibration">&#xC9;talonnage</string>
 <string original="Bias x">Biais x</string>
 <string original="Gain x">Facteur x</string>
@@ -34,23 +30,20 @@
 <string original="Gain z">Facteur z</string>
 <string original="Setup">Montage</string>
 <string original="Clamp the board in a rigid, marked mount. Use six stationary orientations (+x, -x, +y, -y, +z, -z) and an independent angle reference. Enter axis bias b and gain k for k(raw-b). The SI conversion uses standard gravity 9.80665 m/s&#xB2; per g, not a measurement of local gravity. A stationary sensor includes gravity; subtracting a static bias does not remove gravity from a moving or tilted sensor. Do not interpret sampled tap maxima as impact peaks.">Fixer la carte rigidement et rep&#xE9;rer les axes. Utiliser six orientations immobiles (+x, -x, +y, -y, +z, -z) et une r&#xE9;f&#xE9;rence angulaire ind&#xE9;pendante. Saisir le biais b et le facteur k par axe pour k(brut-b). La conversion SI utilise la pesanteur normale de 9,80665 m/s&#xB2; par g, sans mesurer la gravit&#xE9; locale. Le signal immobile inclut la gravit&#xE9; ; corriger un biais ne la retire pas en mouvement ou en inclinaison. Les maxima &#xE9;chantillonn&#xE9;s ne sont pas les pics d&#x2019;impact.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une r&#xE9;f&#xE9;rence stable avant et apr&#xE8;s chaque essai. L&#x2019;intervalle BLE est d&#x2019;au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides n&#xE9;cessitent une bande passante v&#xE9;rifi&#xE9;e et un filtre anti-repliement.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une r&#xE9;f&#xE9;rence stable avant et apr&#xE8;s chaque essai. L&#x2019;intervalle BLE est d&#x2019;au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides n&#xE9;cessitent une bande passante v&#xE9;rifi&#xE9;e ind&#xE9;pendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesur&#xE9;s sur ce montage. Les valeurs initiales sont nominales, sans &#xE9;talonnage. Un changement recalcule toute la courbe ; mesures originales et r&#xE9;glages sont export&#xE9;s s&#xE9;par&#xE9;ment. Effacer les donn&#xE9;es r&#xE9;tablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
         </translation>
         <translation locale="de">
             <title>Beschleunigung</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Spezifische Kraft mit dem LSM9DS1-IMU des Arduino Nano 33 BLE Sense messen; die Gravitation ist Teil des Signals und die Datei wandelt g f&#xFC;r die Anzeige in m/s&#xB2; um.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Accelerometer x">Beschleunigung x</string>
             <string original="Accelerometer y">Beschleunigung y</string>
             <string original="Accelerometer z">Beschleunigung z</string>
             <string original="Absolute acceleration">Absolute Beschleunigung</string>
-            <string original="time">Zeit</string>
             <string original="Acceleration">Beschleunigung</string>
-            <string original="Acceleration x">Beschleunigung x</string>
-            <string original="Acceleration y">Beschleunigung y</string>
-            <string original="Acceleration z">Beschleunigung z</string>
             <string original="Absolute">Betrag</string>
             <string original="Simple">Einfach</string>
             <string original="Raw Data">Rohdaten</string>
@@ -107,22 +100,22 @@
     </output>
     <views>
         <view label="Graph">
-            <graph label="Accelerometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_norm</input>
             </graph>
-            <graph label="Accelerometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_norm</input>
             </graph>
-            <graph label="Accelerometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4_norm</input>
             </graph>
         </view>
         
         <view label="Absolute">
-            <graph label="Absolute acceleration" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Absolute acceleration" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH5_norm</input>
             </graph>
@@ -132,7 +125,7 @@
         </view>
         
         <view label="Multi">
-            <graph label="Acceleration" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Acceleration" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="m/s&#xB2;" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x" color="green">CH1</input>
                 <input axis="y">CH2_norm</input>
                 <input axis="x" color="blue">CH1</input>
@@ -173,19 +166,19 @@
         
         <!-- original view of raw sensor data: multiples of g -->
         <view label="Raw Data">
-            <graph label="Accelerometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2</input>
             </graph>
-            <graph label="Accelerometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3</input>
             </graph>
-            <graph label="Accelerometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Accelerometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4</input>
             </graph>
-            <graph label="Absolute acceleration" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Absolute acceleration" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="a" labelZ="" unitX="s" unitY="g" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH5</input>
             </graph>

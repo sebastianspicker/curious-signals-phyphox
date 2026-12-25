@@ -42,19 +42,19 @@
         "id": 1,
         "name": "acceleration",
         "experiment": "accelerometer_plot_v1-2.phyphox",
-        "channels": {"CH1": "device time in seconds", "CH2": "acceleration x", "CH3": "acceleration y", "CH4": "acceleration z", "CH5": "acceleration magnitude"}
+        "channels": {"CH1": "device time in seconds", "CH2": "acceleration x in g", "CH3": "acceleration y in g", "CH4": "acceleration z in g", "CH5": "acceleration magnitude in g"}
       },
       {
         "id": 2,
         "name": "gyroscope",
         "experiment": "gyroscope_plot_v1-2.phyphox",
-        "channels": {"CH1": "device time in seconds", "CH2": "angular velocity x", "CH3": "angular velocity y", "CH4": "angular velocity z", "CH5": "angular velocity magnitude"}
+        "channels": {"CH1": "device time in seconds", "CH2": "angular velocity x in deg/s", "CH3": "angular velocity y in deg/s", "CH4": "angular velocity z in deg/s", "CH5": "angular velocity magnitude in deg/s"}
       },
       {
         "id": 3,
         "name": "magnetometer",
         "experiment": "magnetometer_plot_v1-2.phyphox",
-        "channels": {"CH1": "device time in seconds", "CH2": "magnetic field x", "CH3": "magnetic field y", "CH4": "magnetic field z", "CH5": "magnetic field magnitude"}
+        "channels": {"CH1": "device time in seconds", "CH2": "magnetic field x in µT", "CH3": "magnetic field y in µT", "CH4": "magnetic field z in µT", "CH5": "magnetic field magnitude in µT"}
       },
       {
         "id": 4,
@@ -78,7 +78,7 @@
         "id": 9,
         "name": "analog_inputs",
         "experiment": "analog_input_plot_v1-2.phyphox",
-        "channels": {"CH1": "device time in seconds", "CH2": "analog input A0", "CH3": "analog input A1", "CH4": "analog input A2", "CH5": "not available"}
+        "channels": {"CH1": "device time in seconds", "CH2": "analog input A0 (10-bit counts)", "CH3": "analog input A1 (10-bit counts)", "CH4": "analog input A2 (10-bit counts)", "CH5": "not available"}
       }
     ],
     "reserved": [7, 8]

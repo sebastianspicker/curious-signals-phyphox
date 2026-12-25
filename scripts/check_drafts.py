@@ -8,6 +8,7 @@ import importlib.util
 import json
 import re
 import sys
+import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from check_experiment_math import reference_errors  # noqa: E402
 from defusedxml import ElementTree as ET  # noqa: E402
 
+from curious_signals.checkout import Checkout  # noqa: E402
 from curious_signals.phyphox_xml import _data_errors  # noqa: E402
+from curious_signals.variants import VARIANTS  # noqa: E402
 
 
 def inside(root: Path, name: str, folder: str) -> Path:
@@ -48,15 +51,10 @@ def check_xml(path: Path, entry: dict, contract: dict) -> list[str]:
     if not root.findall("./views/view/info"):
         errors.append(f"{path.name}: missing setup information")
     errors += reference_errors(root, path.name)
-    inputs = root.find("input")
     if entry["acquisition"] == "manual":
-        if inputs is not None and len(inputs):
-            errors.append(f"{path.name}: manual metadata contradicts automatic input")
         if not root.findall("./views/view/button"):
             errors.append(f"{path.name}: manual observations have no capture button")
     else:
-        if inputs is None or not len(inputs):
-            errors.append(f"{path.name}: live metadata has no input")
         analysis = root.find("analysis")
         if analysis is not None and analysis.get("onUserInput", "false") == "true":
             errors.append(f"{path.name}: live analysis cannot run only on user input")
@@ -96,7 +94,7 @@ def check_xml(path: Path, entry: dict, contract: dict) -> list[str]:
         modes = [n for n in configs if n.get("char", "").lower() == config_char]
         if len(modes) != 1 or modes[0].get("conversion") != "float32LittleEndian":
             errors.append(f"{path.name}: missing matching Nano mode configuration")
-        elif float(modes[0].text or "nan") not in {1, 2, 3, 4, 5, 6, 9}:
+        elif float(modes[0].text or "nan") not in {m["id"] for m in contract["modes"]["active"]}:
             errors.append(f"{path.name}: invalid or reserved Nano mode")
     return errors
 
@@ -114,7 +112,10 @@ def check(root: Path, *, fixtures: bool = True) -> dict:
     # Manual observation tools are the drafts without automatic input.
     entries = []
     for path in sorted((root / "experiments/drafts").rglob("*.phyphox")):
-        inputs = ET.parse(path).getroot().find("input")
+        try:
+            inputs = ET.parse(path).getroot().find("input")
+        except ET.ParseError as error:
+            raise ValueError(f"{path.name}: XML parse error: {error}") from error
         manual = inputs is None or not len(inputs)
         entries.append(
             {
@@ -136,16 +137,15 @@ def check(root: Path, *, fixtures: bool = True) -> dict:
         path = inside(root, entry["experiment"], "experiments/drafts")
         covered.add(path.resolve())
         errors.extend(check_xml(path, entry, contract))
-    actual = {p.resolve() for p in (root / "experiments/drafts").rglob("*.phyphox")}
-    if covered != actual:
-        errors.append(f"Draft experiment coverage mismatch: {sorted(map(str, actual ^ covered))}")
     established = {
         p.resolve()
         for folder in (root / "experiments", root / "experiments/astronomy")
         for p in folder.glob("*.phyphox")
     }
+    variants_dir = Checkout(root).variants_dir
+    established |= {(variants_dir / f"{v.name}.phyphox").resolve() for v in VARIANTS}
     all_experiments = {p.resolve() for p in (root / "experiments").rglob("*.phyphox")}
-    if all_experiments != established | covered:
+    if all_experiments - established - covered:
         errors.append("Unregistered experiment outside established and draft collections")
     if errors:
         raise ValueError("\n".join(errors))
@@ -191,8 +191,6 @@ def check_schemas(root: Path, catalog: dict, rng: Path, sch: Path) -> None:
 
 
 def main() -> None:
-    if not __debug__:
-        sys.exit("Fixture checks rely on assert; run without -O or PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--rng", type=Path)
@@ -205,6 +203,9 @@ def main() -> None:
         if args.rng:
             check_schemas(args.root, catalog, args.rng, args.sch)
     except (ValueError, OSError, AssertionError) as error:
+        # A failed fixture assert says little without its file and line.
+        if isinstance(error, AssertionError):
+            traceback.print_exc()
         print(f"Draft validation failed: {error}", file=sys.stderr)
         raise SystemExit(1) from error
 

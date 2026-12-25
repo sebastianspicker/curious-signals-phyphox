@@ -1,6 +1,6 @@
 ---
 name: Feature request
-description: Suggest an improvement or new experiment
+about: Suggest an improvement or new experiment
 labels: [enhancement]
 ---
 

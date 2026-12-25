@@ -1,8 +1,11 @@
-<!-- Original Curious Signals draft. Record uses BLE-filled singleton snapshots and one-shot analysis append. -->
+<!-- Original Curious Signals draft. Record uses latest-sample snapshots and one-shot analysis append. -->
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
   <title>Draft: Seasons and obliquity observations</title>
   <category>Curious Signals drafts</category>
   <description>Nano mode 6 light counts with a manually labeled observation table: latitude, orbital position, tilt, trial ID and fixed source distance. Record snapshots preserve device/receive times, RGBC and calibration for each row. Illumination is not temperature.</description>
+  <icon format="base64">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</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_time</container>
     <container size="0">receive_time</container>
@@ -65,12 +68,6 @@
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="12">green</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="16">blue</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">receive_time</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="0">latest_device_time</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="4">latest_clear</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="8">latest_red</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="12">latest_green</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="16">latest_blue</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">latest_receive_time</output>
     </bluetooth>
   </input>
   <output>
@@ -79,6 +76,31 @@
     </bluetooth>
   </output>
   <analysis sleep="0.1" onUserInput="false">
+    <!-- Android reads each time stamp only once per characteristic, so the latest sample is copied here. -->
+    <append>
+      <input clear="false">device_time</input>
+      <output clear="false">latest_device_time</output>
+    </append>
+    <append>
+      <input clear="false">receive_time</input>
+      <output clear="false">latest_receive_time</output>
+    </append>
+    <append>
+      <input clear="false">clear</input>
+      <output clear="false">latest_clear</output>
+    </append>
+    <append>
+      <input clear="false">red</input>
+      <output clear="false">latest_red</output>
+    </append>
+    <append>
+      <input clear="false">green</input>
+      <output clear="false">latest_green</output>
+    </append>
+    <append>
+      <input clear="false">blue</input>
+      <output clear="false">latest_blue</output>
+    </append>
     <formula formula="[1]-[2]">
       <input type="buffer" clear="false">baseline</input>
       <input type="buffer" clear="false">dark</input>
@@ -206,10 +228,10 @@
       <edit label="Enable reduction (0 or 1)" default="0" signed="true" decimal="true" min="0" max="1">
         <output>enabled</output>
       </edit>
-      <edit label="Dark/background mean" default="0" signed="true" decimal="true">
+      <edit label="Dark/background mean" default="0" signed="true" decimal="true" unit="counts">
         <output>dark</output>
       </edit>
-      <edit label="Unocculted baseline mean" default="0" signed="true" decimal="true">
+      <edit label="Reference baseline mean" default="0" signed="true" decimal="true" unit="counts">
         <output>baseline</output>
       </edit>
     </view>
@@ -303,8 +325,8 @@
       </value>
     </view>
     <view label="Setup">
-      <info>Adaptation of Astropaenz seasons worksheet physical pp.11-14: compare upright and tilted axes at two opposite orbital positions and northern/equatorial/southern detector locations. This draft replaces the worksheet solar-cell voltage by Nano clear counts at a marked latitude. Keep lamp distance fixed, detector aperture/orientation controlled and spin phase matched. A room-fixed tilt direction must remain parallel as the globe moves. A changing count is a relative illumination observation, not temperature, daily mean insolation or a measured planetary climate. Record repeated settled observations and dark/reference controls; detector angular response needs separate characterization. Enter the orbital position as longitude from the northern spring equinox: 0 and 180 deg are equinoxes, 90 and 270 deg solstices. Hemispheric exchange is predicted only between the solstice positions.</info>
-      <info>Draft software only. Import, BLE delivery, Android/iOS button behavior and physical apparatus remain to be validated. Counts are not lux. Keep source geometry and spectral output fixed; test linearity and avoid clipping. Changing current settings recalculates the live curve; export before changing runs. Device seconds and receive seconds are independent clocks. Do not infer timing precision from nominal firmware rate.</info>
+      <info>Adaptation of Astropaenz seasons worksheet physical pp.11-14: compare upright and tilted axes at two opposite orbital positions and northern/equatorial/southern detector locations. This draft replaces the worksheet solar-cell voltage by Nano clear counts at a marked latitude. Keep lamp distance fixed, detector aperture/orientation controlled and spin phase matched. A room-fixed tilt direction must remain parallel as the globe moves. A changing count is a relative illumination observation, not temperature, daily mean insolation or a measured planetary climate. Record repeated settled observations and dark/reference controls (reference: detector facing the lamp directly at the fixed distance); detector angular response needs separate characterization. Enter the orbital position as longitude from the northern spring equinox: 0 and 180 deg are equinoxes, 90 and 270 deg solstices. Hemispheric exchange is predicted between opposite positions, is largest between the solstices and vanishes between the equinoxes.</info>
+      <info>Draft software only. Import, BLE delivery, Android/iOS button behavior and physical apparatus remain to be validated. Counts are not lux. Keep source geometry and spectral output fixed; test linearity and avoid clipping (counts stop at 4097). Changing current settings recalculates the live curve; export before changing runs. Device seconds and receive seconds are independent clocks. Do not infer timing precision from nominal firmware rate.</info>
     </view>
   </views>
   <export>

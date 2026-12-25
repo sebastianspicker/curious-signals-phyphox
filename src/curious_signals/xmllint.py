@@ -25,7 +25,7 @@ def run_xmllint(arguments: list[str]) -> str:
     """Run xmllint and return its stdout, raising ToolError when it fails."""
 
     try:
-        result = subprocess.run(arguments, check=False, capture_output=True, text=True)
+        result = subprocess.run(arguments, check=False, capture_output=True, encoding="utf-8")
     except OSError as error:
         raise ToolError(f"cannot run xmllint: {error}") from error
     if result.returncode:

@@ -16,19 +16,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  release:
+  # Tagged code runs here, without a write token.
+  build:
     if: github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    name: Publish experiment downloads
-    runs-on: ubuntu-22.04
+    name: Package experiment downloads
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
 
       - name: Require an existing tag on the default branch
         env:
@@ -48,7 +48,7 @@ jobs:
       - name: Install XML tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-utils zip
+          sudo apt-get install -y libxml2-utils
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -71,15 +71,39 @@ jobs:
           mkdir -p dist
           make bundle
           mv phyphox-experiments.zip dist/
-          (cd experiments/astronomy && zip -X -q ../../dist/astronomy-experiments.zip ./*.phyphox)
-          (cd experiments/drafts && zip -X -q ../../dist/curious-signals-draft-experiments.zip ./*.phyphox)
+          python -m curious_signals bundle --collection astronomy --output dist/astronomy-experiments.zip
+          python -m curious_signals bundle --collection drafts --output dist/curious-signals-draft-experiments.zip
+          files=(experiments/*.phyphox experiments/astronomy/*.phyphox
+            experiments/astronomy/single-source/*.phyphox experiments/drafts/*.phyphox)
           # Individual files share one namespace in the release.
-          dupes="$(for f in experiments/*.phyphox experiments/astronomy/*.phyphox experiments/drafts/*.phyphox; do basename "$f"; done | sort | uniq -d)"
+          dupes="$(for f in "${files[@]}"; do basename "$f"; done | sort | uniq -d)"
           if [ -n "$dupes" ]; then
             echo "::error::Duplicate experiment file names: $dupes"
             exit 1
           fi
-          cp experiments/*.phyphox experiments/astronomy/*.phyphox experiments/drafts/*.phyphox dist/
+          cp "${files[@]}" LICENSE COPYING.LESSER dist/
+
+      - name: Upload release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: dist
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish experiment downloads
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: dist
 
       # Not marked as a pre-release on purpose: releases/latest/download/<file>
       # URLs (used for phyphox QR codes) only resolve to full releases.
@@ -90,6 +114,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "$TAG" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
             --title "Curious Signals $TAG" \
             --generate-notes

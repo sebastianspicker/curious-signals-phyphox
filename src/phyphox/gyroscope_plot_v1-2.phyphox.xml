@@ -11,19 +11,15 @@
             <title>Gyroscope (Vitesse angulaire)</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace la vitesse angulaire mesurée par l'IMU LSM9DS1 du Arduino Nano 33 BLE Sense ; les valeurs brutes sont affichées en deg/s puis converties en rad/s, avec le biais et la dérive visibles.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Gyroscope x">vitesse angulaire autour de l'axe x</string>
             <string original="Gyroscope y">vitesse angulaire autour de l'axe y</string>
             <string original="Gyroscope z">vitesse angulaire autour de l'axe z</string>
             <string original="Absolute">Norme</string>
-            <string original="time">temps</string>
-            <string original="X angular velocity">vitesse angulaire autour de l'axe x</string>
-            <string original="Y angular velocity">vitesse angulaire autour de l'axe y</string>
-            <string original="Z angular velocity">vitesse angulaire autour de l'axe z</string>
             <string original="Absolute angular velocity">norme de la vitesse angulaire</string>
             <string original="Angular velocity">vitesse angulaire</string>
             <string original="Simple">Composantes</string>
-            <string original="Raw Data">Raw Data</string>
+            <string original="Raw Data">Données brutes</string>
         <string original="Calibration">Étalonnage</string>
 <string original="Bias x">Biais x</string>
 <string original="Gain x">Facteur x</string>
@@ -32,23 +28,20 @@
 <string original="Bias z">Biais z</string>
 <string original="Gain z">Facteur z</string>
 <string original="Setup">Montage</string>
-<string original="Warm up the powered board and measure each zero-rate bias while motionless. Align one axis with a rotary table and determine gains using equal positive and negative reference rates from an encoder and independent clock. Use k(raw-b); zero-rate data alone cannot determine k. The pinned library scale differs from the datasheet nominal sensitivity: 1.14688 is only a nominal gain comparison, not a board calibration. Integrating a residual bias produces angle drift.">Laisser la carte sous tension se stabiliser puis mesurer les biais à l’arrêt. Aligner un axe sur une table tournante ; déterminer les facteurs avec des vitesses de référence opposées, un encodeur et une horloge indépendante. Utiliser k(brut-b) ; les données à l’arrêt ne déterminent pas k. Le facteur nominal 1,14688 compare les échelles de la bibliothèque et de la fiche technique ; il ne constitue pas un étalonnage de la carte. Un biais résiduel crée une dérive de l’angle intégré.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée et un filtre anti-repliement.</string>
+<string original="Warm up the powered board and measure each zero-rate bias while motionless. Align one axis with a rotary table and determine gains using equal positive and negative reference rates from an encoder and independent clock. Use k(raw-b); zero-rate data alone cannot determine k. The pinned library scale differs from the datasheet nominal sensitivity: 1.14688 is only a nominal gain comparison, not a board calibration. Integrating a residual bias produces angle drift.">Laisser la carte sous tension se stabiliser puis mesurer les biais à l’arrêt. Aligner un axe sur une table tournante ; déterminer les facteurs avec des vitesses de référence opposées, un encodeur et une horloge indépendante. Utiliser k(brut-b) ; les données à l’arrêt ne déterminent pas k. Le facteur nominal 1,14688 compare les échelles différentes de la bibliothèque et de la fiche technique ; il ne constitue pas un étalonnage de la carte. Un biais résiduel crée une dérive de l’angle intégré.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée indépendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesurés sur ce montage. Les valeurs initiales sont nominales, sans étalonnage. Un changement recalcule toute la courbe ; mesures originales et réglages sont exportés séparément. Effacer les données rétablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
         </translation>
         <translation locale="de">
             <title>Drehrate (Gyroskop)</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Die Winkelgeschwindigkeit mit dem LSM9DS1-IMU des Arduino Nano 33 BLE Sense messen; die Rohwerte werden in deg/s angezeigt und in rad/s umgerechnet, wobei Bias und Drift sichtbar bleiben.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Gyroscope x">Gyroskop x</string>
             <string original="Gyroscope y">Gyroskop y</string>
             <string original="Gyroscope z">Gyroskop z</string>
             <string original="Absolute">Betrag</string>
-            <string original="time">Zeit</string>
-            <string original="X angular velocity">Drehrate x</string>
-            <string original="Y angular velocity">Drehrate y</string>
-            <string original="Z angular velocity">Drehrate z</string>
             <string original="Absolute angular velocity">Betrag der Drehrate</string>
             <string original="Angular velocity">Drehrate</string>
             <string original="Simple">Einfach</string>
@@ -74,11 +67,11 @@
 	    <container size="0" static="false" init="">CH4_norm</container>
 	    <container size="0" static="false" init="">CH5_norm</container>
     <container size="1" init="0">bias_x</container>
-<container size="1" init="1">gain_x</container>
+<container size="1" init="1.14688">gain_x</container>
 <container size="1" init="0">bias_y</container>
-<container size="1" init="1">gain_y</container>
+<container size="1" init="1.14688">gain_y</container>
 <container size="1" init="0">bias_z</container>
-<container size="1" init="1">gain_z</container>
+<container size="1" init="1.14688">gain_z</container>
     </data-containers>
     <input>
         <bluetooth mode="notification" rate="1" subscribeOnStart="false" id="Sense">
@@ -93,22 +86,22 @@
     <views>
         
         <view label="Graph">
-            <graph label="Gyroscope x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_norm</input>
             </graph>
-            <graph label="Gyroscope y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_norm</input>
             </graph>
-            <graph label="Gyroscope z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4_norm</input>
             </graph>
         </view>
         
         <view label="Absolute">
-            <graph label="Absolute angular velocity" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Absolute angular velocity" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH5_norm</input>
             </graph>
@@ -118,7 +111,7 @@
         </view>
         
         <view label="Multi">
-            <graph label="Angular velocity" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Angular velocity" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="rad/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x" color="green">CH1</input>
                 <input axis="y">CH2_norm</input>
                 <input axis="x" color="blue">CH1</input>
@@ -159,19 +152,19 @@
         
         <!-- original view of raw sensor data: deg/s -->
         <view label="Raw Data">
-            <graph label="Gyroscope x" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope x" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2</input>
             </graph>
-            <graph label="Gyroscope y" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope y" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3</input>
             </graph>
-            <graph label="Gyroscope z" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Gyroscope z" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4</input>
             </graph>
-            <graph label="Absolute" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Absolute" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ω" labelZ="" unitX="s" unitY="deg/s" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH5</input>
             </graph>
@@ -185,19 +178,19 @@
     <edit label="Bias x" unit="deg/s" default="0" decimal="true" signed="true">
         <output>bias_x</output>
     </edit>
-    <edit label="Gain x" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain x" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_x</output>
     </edit>
     <edit label="Bias y" unit="deg/s" default="0" decimal="true" signed="true">
         <output>bias_y</output>
     </edit>
-    <edit label="Gain y" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain y" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_y</output>
     </edit>
     <edit label="Bias z" unit="deg/s" default="0" decimal="true" signed="true">
         <output>bias_z</output>
     </edit>
-    <edit label="Gain z" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain z" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_z</output>
     </edit>
 </view>

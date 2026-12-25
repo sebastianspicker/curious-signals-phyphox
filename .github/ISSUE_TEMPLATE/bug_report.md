@@ -1,6 +1,6 @@
 ---
 name: Bug report
-description: Report reproducible firmware, experiment, or tooling behavior
+about: Report reproducible firmware, experiment, or tooling behavior
 labels: [bug]
 ---
 

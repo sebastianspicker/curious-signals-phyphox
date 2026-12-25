@@ -13,15 +13,28 @@ A few things the files themselves do not settle:
 
 - The SensorTag paths assume the CC2650 SensorTag (BMP280, TMP007 and OPT3001
   services). The older CC2541 SensorTag uses different sensors and packets and
-  is not supported by these files.
+  is not supported by these files. CC2650 SensorTags from hardware revision 1.5
+  have no TMP007; the infrared channels of `ir-dist_habitable.phyphox` and
+  `tidal-locking.phyphox` need an earlier revision.
 - The Owon decoder branches are labeled for B35T and W18B models, but those
   labels are not a statement that the current hardware still matches.
+- phyphox starts a recording only when every Bluetooth device declared in the
+  file is connected. `transitmethode.phyphox` declares a SensorTag and an Owon
+  meter; `albedo.phyphox` and `missiontomars.phyphox` declare a SensorTag. If you
+  use one source, take the matching file from
+  [`experiments/astronomy/single-source/`](../experiments/astronomy/single-source/).
+- phyphox has no light sensor input on iPhones and iPads: the phone paths of
+  `albedo.phyphox` and `transitmethode.phyphox` stay empty there, so use a
+  SensorTag or, for transits, the Owon meter. Some Android phones update the
+  light sensor only for coarse changes; test with a small dip first.
+- With two SensorTags, the scan dialog names which tag it is asking for. Do not
+  pair the SensorTags in the Android Bluetooth settings: Android would then pick
+  the same paired tag twice.
 - Pairing, wiring, and live device behavior still need to be checked against the
   equipment you actually have in the room.
 
 Every activity includes a translated **Setup** view. Measure calibration and
-baseline values on the actual apparatus; the example CSVs do not supply those
-values for a new experiment. Enter settled interval means, keep the intervals
+baseline values on the actual apparatus for each new experiment. Enter settled interval means, keep the intervals
 and their spread in the lab record, and export settings along with measurements.
 Changing settings recomputes the recorded analysis. Clear data between different
 physical configurations and re-enter any settings restored to their defaults.
@@ -72,6 +85,10 @@ each infrared sample; repeated analysis cycles do not duplicate temperatures.
 The raw counts remain available, with an optional measured distance origin and
 metres-per-count scale for a fixed, one-sided rail.
 
+Use a Bluetooth Low Energy mouse and an Android device; iOS does not give apps
+access to mice. Start at the position nearest the lamp and move away from it,
+because displacement is never negative.
+
 Keep the mouse axes fixed, calibrate travel against a ruler, hold at each
 position until temperatures settle, and repeat the outward/return sequence.
 Keep target emissivity and the filled field of view constant. Detector die
@@ -83,7 +100,8 @@ inverse-square law or habitable-zone boundary.
 
 Uses a phone or SensorTag pressure sensor to record ambient pressure in `hPa`
 and report whole-record minimum, maximum, mean and range. The external path
-still works when the phone barometer is unavailable. Compare settled windows
+still works when the phone barometer is unavailable. The reverse does not hold:
+without a SensorTag, use `single-source/missiontomars-phone.phyphox`. Compare settled windows
 against an independent absolute-pressure reference in the same volume, retain
 vent access, and allow thermal equilibration. Leakage requires a pressure,
 temperature and volume model; the experiment does not measure Mars's atmosphere.
@@ -96,7 +114,10 @@ instead of falling through to the binary decoder. Raw fields and receive times
 are retained for diagnosis. It supports the transit activity as an integration
 utility; W18B packet fixtures check the declared interpretation, not current
 hardware compatibility. Confirm the meter mode and units against its display
-and a stable reference before connecting a solar-cell circuit.
+and a stable reference before connecting a solar-cell circuit. An overload
+reading stays in the record as a gap. Some B35T+ meters made after mid-2017 send
+the W18B-style packet; if model 1 shows no values, test model 2 against the
+display.
 
 ### `pt-star.phyphox`
 
@@ -141,7 +162,8 @@ threshold-dependent durations for up to six complete events and averages the
 available valid durations/periods. An initially incomplete dip is excluded;
 absent events are not filled with zeros. Finite timing pairs exclude invalid
 meter readings, while raw exports retain gaps. Gaps and sample cadence still
-limit edge timing. These are model-transit measurements, not geometric contact
+limit edge timing. SensorTag light values arrive every 0.8 s, so use transits
+that last many seconds. These are model-transit measurements, not geometric contact
 times or exoplanet-discovery precision.
 
 ## Teaching and maintenance
@@ -160,5 +182,5 @@ make validate
 Implementation checks follow the official [phyphox analysis semantics](https://phyphox.org/docs/file-format/analysis/),
 [BLE timestamp documentation](https://phyphox.org/docs/file-format/bluetooth-low-energy/)
 and [format validators](https://phyphox.org/docs/reference/validators/).
-The [TMP007 datasheet](https://www.ti.com/lit/ds/sbos685c/sbos685c.pdf) specifies
+The [TMP007 datasheet](https://www.ti.com/document-viewer/TMP007/datasheet/detailed_description) specifies
 the signed temperature words.

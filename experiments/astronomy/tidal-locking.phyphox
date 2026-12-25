@@ -1,8 +1,10 @@
-<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0, see the repository LICENSE. -->
+<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.7" locale="en">
     <title>Tidal locking</title>
     <category>*Astrolab University of Cologne</category>
     <description>Use two SensorTags to compare temperature and light conditions on model sides with different illumination. This is a classroom analogue for tidal locking: it illustrates persistent day-side and night-side differences and does not model a complete planetary climate.</description>
+    <icon format="base64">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</icon>
+    <color>2b50a8</color>
     <translations>
         <translation locale="de">
             <title>Gezeitenbindung</title>
@@ -17,17 +19,11 @@
             <string original="Min. Temp. S2">Min. Temp. S2</string>
             <string original="Combined comparison">Gemeinsamer Vergleich</string>
             <string original="IR">IR</string>
-            <string original="Ambient Temperature">Umgebungstemperatur</string>
-            <string original="Max. Amb. S1">Max. Umg. S1</string>
-            <string original="Min. Amb. S1">Min. Umg. S1</string>
             <string original="IR Temperature">IR-Temperatur</string>
             <string original="Max. IR S1">Max. IR S1</string>
             <string original="Min. IR S1">Min. IR S1</string>
-            <string original="Max. Amb. S2">Max. Umg. S2</string>
-            <string original="Min. Amb. S2">Min. Umg. S2</string>
             <string original="Max. IR S2">Max. IR S2</string>
             <string original="Min. IR S2">Min. IR S2</string>
-            <string original="Ambient temperature">Umgebungstemperatur</string>
             <string original="Object Temperature">Objekttemperatur</string>
             <string original="Light">Licht</string>
             <string original="Illuminance">Beleuchtungsstärke</string>
@@ -35,24 +31,12 @@
             <string original="Min. Illum. S1">Min. Beleucht. S1</string>
             <string original="Max. Illum. S2">Max. Beleucht. S2</string>
             <string original="Min. Illum. S2">Min. Beleucht. S2</string>
-            <string original="Temperature (BMP280)">Temperatur (BMP280)</string>
             <string original="Time (s)">Zeit (s)</string>
             <string original="Temperature 1 (°C)">Temperatur 1 (°C)</string>
             <string original="Temperature 2 (°C)">Temperatur 2 (°C)</string>
-            <string original="Temperature (TMP007)">Temperatur (TMP007)</string>
-            <string original="Ambient temperature 1 (°C)">Umgebungstemperatur 1 (°C)</string>
             <string original="Object temperature 1 (°C)">Objekttemperatur 1 (°C)</string>
-            <string original="Ambient temperature 2 (°C)">Umgebungstemperatur 2 (°C)</string>
             <string original="Object temperature 2 (°C)">Objekttemperatur 2 (°C)</string>
-            <string original="Light (OPT3001)">Licht (OPT3001)</string>
-            <string original="Illuminance (lx)">Beleuchtungsstärke (lx)</string>
-            <string original="BMP280 die temperature">BMP280-Chiptemperatur</string>
-            <string original="Max. BMP280 die 1">Max. BMP280-Chip 1</string>
-            <string original="Min. BMP280 die 1">Min. BMP280-Chip 1</string>
-            <string original="Max. BMP280 die 2">Max. BMP280-Chip 2</string>
-            <string original="Min. BMP280 die 2">Min. BMP280-Chip 2</string>
             <string original="TMP007 detector die temperature">TMP007-Detektorchiptemperatur</string>
-            <string original="TMP007 object temperature">TMP007-Objekttemperatur</string>
             <string original="Max. TMP007 die 1">Max. TMP007-Chip 1</string>
             <string original="Min. TMP007 die 1">Min. TMP007-Chip 1</string>
             <string original="Max. TMP007 die 2">Max. TMP007-Chip 2</string>
@@ -69,17 +53,11 @@
             <string original="Initial TMP007 die 2">Anfangswert TMP007-Detektorchip 2</string>
             <string original="TMP007 detector temperature rises">TMP007-Detektortemperaturanstiege</string>
             <string original="BMP280 1">BMP280-Chip 1</string>
-            <string original="Time 1 (s)">Zeit 1 (s)</string>
-            <string original="BMP280 die temperature 1 (°C)">BMP280-Chip-Temperatur 1 (°C)</string>
             <string original="Temperature rise 1 (K)">Temperaturanstieg 1 (K)</string>
             <string original="BMP280 2">BMP280-Chip 2</string>
-            <string original="Time 2 (s)">Zeit 2 (s)</string>
-            <string original="BMP280 die temperature 2 (°C)">BMP280-Chip-Temperatur 2 (°C)</string>
             <string original="Temperature rise 2 (K)">Temperaturanstieg 2 (K)</string>
             <string original="TMP007 object 1">TMP007-Objekt 1</string>
-            <string original="TMP007 object temperature 1 (°C)">TMP007-Objekt-Temperatur 1 (°C)</string>
             <string original="TMP007 object 2">TMP007-Objekt 2</string>
-            <string original="TMP007 object temperature 2 (°C)">TMP007-Objekt-Temperatur 2 (°C)</string>
             <string original="TMP007 die 1">TMP007-Detektorchip 1</string>
             <string original="TMP007 die temperature 1 (°C)">TMP007-Detektorchip-Temperatur 1 (°C)</string>
             <string original="TMP007 die 2">TMP007-Detektorchip 2</string>
@@ -114,17 +92,11 @@
             <string original="Min. Temp. S2">Temp. min. S2</string>
             <string original="Combined comparison">Comparaison combinée</string>
             <string original="IR">IR</string>
-            <string original="Ambient Temperature">Température ambiante</string>
-            <string original="Max. Amb. S1">Amb. max. S1</string>
-            <string original="Min. Amb. S1">Amb. min. S1</string>
             <string original="IR Temperature">Température IR</string>
             <string original="Max. IR S1">IR max. S1</string>
             <string original="Min. IR S1">IR min. S1</string>
-            <string original="Max. Amb. S2">Amb. max. S2</string>
-            <string original="Min. Amb. S2">Amb. min. S2</string>
             <string original="Max. IR S2">IR max. S2</string>
             <string original="Min. IR S2">IR min. S2</string>
-            <string original="Ambient temperature">Température ambiante</string>
             <string original="Object Temperature">Température de l'objet</string>
             <string original="Light">Lumière</string>
             <string original="Illuminance">Éclairement</string>
@@ -132,24 +104,12 @@
             <string original="Min. Illum. S1">Écl. min. S1</string>
             <string original="Max. Illum. S2">Écl. max. S2</string>
             <string original="Min. Illum. S2">Écl. min. S2</string>
-            <string original="Temperature (BMP280)">Température (BMP280)</string>
             <string original="Time (s)">Temps (s)</string>
             <string original="Temperature 1 (°C)">Température 1 (°C)</string>
             <string original="Temperature 2 (°C)">Température 2 (°C)</string>
-            <string original="Temperature (TMP007)">Température (TMP007)</string>
-            <string original="Ambient temperature 1 (°C)">Température ambiante 1 (°C)</string>
             <string original="Object temperature 1 (°C)">Température de l'objet 1 (°C)</string>
-            <string original="Ambient temperature 2 (°C)">Température ambiante 2 (°C)</string>
             <string original="Object temperature 2 (°C)">Température de l'objet 2 (°C)</string>
-            <string original="Light (OPT3001)">Lumière (OPT3001)</string>
-            <string original="Illuminance (lx)">Éclairement (lx)</string>
-            <string original="BMP280 die temperature">Température de puce BMP280</string>
-            <string original="Max. BMP280 die 1">Max. puce BMP280 1</string>
-            <string original="Min. BMP280 die 1">Min. puce BMP280 1</string>
-            <string original="Max. BMP280 die 2">Max. puce BMP280 2</string>
-            <string original="Min. BMP280 die 2">Min. puce BMP280 2</string>
             <string original="TMP007 detector die temperature">Température de puce détectrice TMP007</string>
-            <string original="TMP007 object temperature">Température d'objet TMP007</string>
             <string original="Max. TMP007 die 1">Max. puce TMP007 1</string>
             <string original="Min. TMP007 die 1">Min. puce TMP007 1</string>
             <string original="Max. TMP007 die 2">Max. puce TMP007 2</string>
@@ -166,17 +126,11 @@
             <string original="Initial TMP007 die 2">Niveau initial puce détectrice TMP007 2</string>
             <string original="TMP007 detector temperature rises">Élévations de température du détecteur TMP007</string>
             <string original="BMP280 1">puce BMP280 1</string>
-            <string original="Time 1 (s)">Temps 1 (s)</string>
-            <string original="BMP280 die temperature 1 (°C)">Température puce BMP280 1 (°C)</string>
             <string original="Temperature rise 1 (K)">Élévation de température 1 (K)</string>
             <string original="BMP280 2">puce BMP280 2</string>
-            <string original="Time 2 (s)">Temps 2 (s)</string>
-            <string original="BMP280 die temperature 2 (°C)">Température puce BMP280 2 (°C)</string>
             <string original="Temperature rise 2 (K)">Élévation de température 2 (K)</string>
             <string original="TMP007 object 1">objet TMP007 1</string>
-            <string original="TMP007 object temperature 1 (°C)">Température objet TMP007 1 (°C)</string>
             <string original="TMP007 object 2">objet TMP007 2</string>
-            <string original="TMP007 object temperature 2 (°C)">Température objet TMP007 2 (°C)</string>
             <string original="TMP007 die 1">puce détectrice TMP007 1</string>
             <string original="TMP007 die temperature 1 (°C)">Température puce détectrice TMP007 1 (°C)</string>
             <string original="TMP007 die 2">puce détectrice TMP007 2</string>
@@ -258,7 +212,7 @@
         <container size="0" static="false">ambCal2_rise</container>
     </data-containers>
     <input>
-        <bluetooth name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
+        <bluetooth id="SensorTag 1" name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
             <config char="F000AA44-0451-4000-B000-000000000000" conversion="hexadecimal">64</config>
             <config char="F000AA42-0451-4000-B000-000000000000" conversion="hexadecimal">01</config>
             <output char="F000AA41-0451-4000-B000-000000000000" conversion="int24LittleEndian" offset="0" length="3">tempRaw1</output>
@@ -273,7 +227,7 @@
             <output char="F000AA01-0451-4000-B000-000000000000" extra="time">ir_t1</output>
             <output char="F000AA71-0451-4000-B000-000000000000" extra="time">light_t1</output>
         </bluetooth>
-        <bluetooth name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
+        <bluetooth id="SensorTag 2" name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
             <config char="F000AA44-0451-4000-B000-000000000000" conversion="hexadecimal">64</config>
             <config char="F000AA42-0451-4000-B000-000000000000" conversion="hexadecimal">01</config>
             <output char="F000AA41-0451-4000-B000-000000000000" conversion="int24LittleEndian" offset="0" length="3">tempRaw2</output>
@@ -452,35 +406,35 @@
         </formula>
     </analysis>
     <views>
-        <view label="BMP280 die temperature">
+        <view label="Temperature">
             <info label="Sensor #1 (S1), orange" />
-            <graph label="BMP280 die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">bmp_t1</input>
                 <input axis="y" color="orange">tempCal1</input>
             </graph>
             <separator height="1" />
-            <value label="Max. BMP280 die 1" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Max. Temp. S1" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_max1</input>
             </value>
-            <value label="Min. BMP280 die 1" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Min. Temp. S1" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_min1</input>
             </value>
             <separator height="1" />
             <info label="Sensor #2 (S2), blue" />
-            <graph label="BMP280 die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">bmp_t2</input>
                 <input axis="y" color="blue">tempCal2</input>
             </graph>
             <separator height="1" />
-            <value label="Max. BMP280 die 2" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Max. Temp. S2" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_max2</input>
             </value>
-            <value label="Min. BMP280 die 2" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Min. Temp. S2" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_min2</input>
             </value>
             <separator height="1" />
             <info label="Combined comparison" />
-            <graph label="BMP280 die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">bmp_t1</input>
                 <input axis="y" color="orange">tempCal1</input>
                 <input axis="x">bmp_t2</input>
@@ -489,7 +443,7 @@
         </view>
         <view label="IR">
             <info label="Sensor #1 (S1), orange" />
-            <graph label="TMP007 detector die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="TMP007 detector die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">ir_t1</input>
                 <input axis="y" color="orange">ambCal1</input>
             </graph>
@@ -501,7 +455,7 @@
                 <input>T_min1_amb</input>
             </value>
             <separator height="1" />
-            <graph label="TMP007 object temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="IR Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">ir_t1</input>
                 <input axis="y" color="orange">objCal1</input>
             </graph>
@@ -514,7 +468,7 @@
             </value>
             <separator height="1" />
             <info label="Sensor #2 (S2), blue" />
-            <graph label="TMP007 detector die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="TMP007 detector die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">ir_t2</input>
                 <input axis="y" color="blue">ambCal2</input>
             </graph>
@@ -526,7 +480,7 @@
                 <input>T_min2_amb</input>
             </value>
             <separator height="1" />
-            <graph label="TMP007 object temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C" xPrecision="0" yPrecision="1">
+            <graph label="IR Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="s" unitY="°C">
                 <input axis="x">ir_t2</input>
                 <input axis="y" color="blue">objCal2</input>
             </graph>
@@ -545,7 +499,7 @@
                 <input axis="x">ir_t2</input>
                 <input axis="y" color="blue">ambCal2</input>
             </graph>
-            <graph label="TMP007 object temperature" labelX="t" unitX="s" labelY="T" unitY="°C" partialUpdate="false">
+            <graph label="Object Temperature" labelX="t" unitX="s" labelY="T" unitY="°C" partialUpdate="false">
                 <input axis="x">ir_t1</input>
                 <input axis="y" color="orange">objCal1</input>
                 <input axis="x">ir_t2</input>
@@ -595,7 +549,7 @@
             <edit label="Initial BMP280 2" unit="°C" signed="true" decimal="true" default="0">
                 <output>tempCalBaseline2</output>
             </edit>
-            <graph label="BMP280 temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false" yPrecision="2">
+            <graph label="BMP280 temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false">
                 <input axis="x">bmp_t1</input>
                 <input axis="y" color="orange">tempCal1_rise</input>
                 <input axis="x">bmp_t2</input>
@@ -607,7 +561,7 @@
             <edit label="Initial TMP007 object 2" unit="°C" signed="true" decimal="true" default="0">
                 <output>objCalBaseline2</output>
             </edit>
-            <graph label="TMP007 object temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false" yPrecision="2">
+            <graph label="TMP007 object temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false">
                 <input axis="x">ir_t1</input>
                 <input axis="y" color="orange">objCal1_rise</input>
                 <input axis="x">ir_t2</input>
@@ -619,7 +573,7 @@
             <edit label="Initial TMP007 die 2" unit="°C" signed="true" decimal="true" default="0">
                 <output>ambCalBaseline2</output>
             </edit>
-            <graph label="TMP007 detector temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false" yPrecision="2">
+            <graph label="TMP007 detector temperature rises" labelX="t" unitX="s" labelY="ΔT" unitY="K" partialUpdate="false">
                 <input axis="x">ir_t1</input>
                 <input axis="y" color="orange">ambCal1_rise</input>
                 <input axis="x">ir_t2</input>
@@ -635,41 +589,41 @@
     </views>
     <export>
         <set name="BMP280 1">
-            <data name="Time 1 (s)">bmp_t1</data>
-            <data name="BMP280 die temperature 1 (°C)">tempCal1</data>
+            <data name="Time (s)">bmp_t1</data>
+            <data name="Temperature 1 (°C)">tempCal1</data>
             <data name="Temperature rise 1 (K)">tempCal1_rise</data>
         </set>
         <set name="BMP280 2">
-            <data name="Time 2 (s)">bmp_t2</data>
-            <data name="BMP280 die temperature 2 (°C)">tempCal2</data>
+            <data name="Time (s)">bmp_t2</data>
+            <data name="Temperature 2 (°C)">tempCal2</data>
             <data name="Temperature rise 2 (K)">tempCal2_rise</data>
         </set>
         <set name="TMP007 object 1">
-            <data name="Time 1 (s)">ir_t1</data>
-            <data name="TMP007 object temperature 1 (°C)">objCal1</data>
+            <data name="Time (s)">ir_t1</data>
+            <data name="Object temperature 1 (°C)">objCal1</data>
             <data name="Temperature rise 1 (K)">objCal1_rise</data>
         </set>
         <set name="TMP007 object 2">
-            <data name="Time 2 (s)">ir_t2</data>
-            <data name="TMP007 object temperature 2 (°C)">objCal2</data>
+            <data name="Time (s)">ir_t2</data>
+            <data name="Object temperature 2 (°C)">objCal2</data>
             <data name="Temperature rise 2 (K)">objCal2_rise</data>
         </set>
         <set name="TMP007 die 1">
-            <data name="Time 1 (s)">ir_t1</data>
+            <data name="Time (s)">ir_t1</data>
             <data name="TMP007 die temperature 1 (°C)">ambCal1</data>
             <data name="Temperature rise 1 (K)">ambCal1_rise</data>
         </set>
         <set name="TMP007 die 2">
-            <data name="Time 2 (s)">ir_t2</data>
+            <data name="Time (s)">ir_t2</data>
             <data name="TMP007 die temperature 2 (°C)">ambCal2</data>
             <data name="Temperature rise 2 (K)">ambCal2_rise</data>
         </set>
         <set name="OPT3001 1">
-            <data name="Time 1 (s)">light_t1</data>
+            <data name="Time (s)">light_t1</data>
             <data name="Illuminance 1 (lx)">amplitude1</data>
         </set>
         <set name="OPT3001 2">
-            <data name="Time 2 (s)">light_t2</data>
+            <data name="Time (s)">light_t2</data>
             <data name="Illuminance 2 (lx)">amplitude2</data>
         </set>
         <set name="Baseline settings">

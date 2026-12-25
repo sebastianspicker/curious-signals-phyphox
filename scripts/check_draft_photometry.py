@@ -148,12 +148,14 @@ def check(root: Path) -> None:
     exp.set("crossing_mean", 98)
     exp.run()
     near(exp.last("spot_contrast"), 0.03)
+    near(exp.last("patch_contrast"), 3 / 15)
     for n, value in [("crossing_mean", 94), ("crossing_mean", 111), ("adjacent_mean", 9)]:
         exp.set("adjacent_mean", 95)
         exp.set("crossing_mean", 98)
         exp.set(n, value)
         exp.run()
         assert math.isnan(exp.last("spot_contrast"))
+        assert math.isnan(exp.last("patch_contrast"))
 
     exp = Experiment(folder / "eclipsing-binary.phyphox")
     calibrated(exp)
@@ -195,6 +197,7 @@ def check(root: Path) -> None:
     calibrated(exp)
     exp.set("source_distance", 100)
     ingest_nano(exp, struct.pack("<5f", 99, 70, 30, 40, 50), 0.1)
+    exp.run()  # The analysis cycle copies the latest sample into the Record sources.
     exp.press("Record observation")
     exp.run()
     assert len(exp.buffers["row_clear"]) == 2

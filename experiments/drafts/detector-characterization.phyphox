@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
-  <!--Original Curious Signals optics draft; see companion manuscript for source anchors, method and limitations.-->
+  <!--Original Curious Signals optics draft.-->
   <title>Draft: Detector sampling and detectability</title>
   <category>Curious Signals drafts</category>
   <description>Acquire Nano mode 6 raw light and measured device/receive clocks. Inspect actual inter-sample intervals, select a baseline interval, and estimate baseline noise, expected single-sample SNR and samples per proposed feature.</description>
-  <icon>Opt</icon>
+  <icon format="base64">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</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_t</container>
     <container size="0">clear</container>
@@ -29,6 +31,8 @@
     <container size="1" init="1">duration</container>
     <container size="0">baseline_t</container>
     <container size="0">baseline_clear</container>
+    <container size="0">baseline_t_selected</container>
+    <container size="0">baseline_clear_selected</container>
     <container size="0">baseline_mean</container>
     <container size="0">baseline_sd</container>
     <container size="0">baseline_count</container>
@@ -103,9 +107,15 @@
       <input as="min" clear="false">baseline_start</input>
       <input as="max" clear="false">baseline_end</input>
       <input as="in" clear="false">clear</input>
-      <output as="out" clear="true">baseline_t</output>
-      <output as="out" clear="true">baseline_clear</output>
+      <output as="out" clear="true">baseline_t_selected</output>
+      <output as="out" clear="true">baseline_clear_selected</output>
     </rangefilter>
+    <match>
+      <input clear="false">baseline_t_selected</input>
+      <input clear="false">baseline_clear_selected</input>
+      <output clear="true">baseline_t</output>
+      <output clear="true">baseline_clear</output>
+    </match>
     <average>
       <input as="buffer" clear="false">baseline_clear</input>
       <output as="average" clear="true">baseline_mean</output>

@@ -1,8 +1,11 @@
 <!-- Original Curious Signals draft. -->
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
   <title>Draft: Starspot crossing contrast</title>
   <category>Curious Signals drafts</category>
   <description>Nano mode 6 photometry of an opaque planet crossing a dark patch on a luminous source. Compare manually selected adjacent and crossing window means; retain raw RGBC and independent device/receive timestamps.</description>
+  <icon format="base64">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</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_time</container>
     <container size="0">receive_time</container>
@@ -20,6 +23,7 @@
     <container size="1">spot_contrast_candidate</container>
     <container size="1">spot_contrast_gated</container>
     <container size="1">spot_contrast</container>
+    <container size="1">patch_contrast</container>
   </data-containers>
   <input>
     <bluetooth id="Sense" name="phyphox-sense" mode="notification" subscribeOnStart="true">
@@ -71,6 +75,14 @@
       <input type="buffer" clear="false">dark</input>
       <input type="buffer" clear="false">baseline</input>
     </formula>
+    <!-- 0*spot_contrast passes on its validity checks. -->
+    <formula formula="([1]-[2])/([3]-[2])+0*[4]">
+      <input type="buffer" clear="false">crossing_mean</input>
+      <input type="buffer" clear="false">adjacent_mean</input>
+      <input type="buffer" clear="false">baseline</input>
+      <input type="buffer" clear="false">spot_contrast</input>
+      <output clear="true">patch_contrast</output>
+    </formula>
   </analysis>
   <views>
     <view label="Acquisition">
@@ -90,28 +102,32 @@
       <edit label="Enable reduction (0 or 1)" default="0" signed="true" decimal="true" min="0" max="1">
         <output>enabled</output>
       </edit>
-      <edit label="Dark/background mean" default="0" signed="true" decimal="true">
+      <edit label="Dark/background mean" default="0" signed="true" decimal="true" unit="counts">
         <output>dark</output>
       </edit>
-      <edit label="Unocculted baseline mean" default="0" signed="true" decimal="true">
+      <edit label="Unocculted baseline mean" default="0" signed="true" decimal="true" unit="counts">
         <output>baseline</output>
       </edit>
     </view>
     <view label="Characteristic means">
-      <edit label="Adjacent transit plateau mean" default="0" signed="true" decimal="true">
+      <edit label="Adjacent transit plateau mean" default="0" signed="true" decimal="true" unit="counts">
         <output>adjacent_mean</output>
       </edit>
-      <edit label="Spot-crossing mean" default="0" signed="true" decimal="true">
+      <edit label="Spot-crossing mean" default="0" signed="true" decimal="true" unit="counts">
         <output>crossing_mean</output>
       </edit>
       <info>Enter means from settled adjacent transit windows and the spot-crossing window in counts, using this spotted-source baseline. Contrast=(crossing-adjacent)/(baseline-dark). Adjacent windows should bracket the anomaly and match projected planet area. Inspect drift and hardware shadows. Negative contrasts are unavailable under the upward-anomaly interpretation. Compute scatter and means from exported windows; compare no-patch control.</info>
       <value label="Local upward anomaly contrast" unit="1" precision="4">
         <input>spot_contrast</input>
       </value>
+      <value label="Patch darkness (1 - patch/surface brightness)" unit="1" precision="4">
+        <input>patch_contrast</input>
+      </value>
+      <info>Patch darkness=(crossing-adjacent)/(baseline-adjacent). It holds only while the whole planet silhouette lies inside the patch and the rest of the globe is uniform; for a patch smaller than the planet the value is too low.</info>
     </view>
     <view label="Setup">
-      <info>Place a dark patch ON the emitting globe, then move an opaque planet over that patch. A planet hiding a darker source region can cause an upward anomaly. Compare no-patch, patch-without-planet, and crossing runs with matched geometry. The patch is a dim source surface, not a second foreground body. Do not infer a planet or spot radius from the total depth; nonuniform surface brightness violates the uniform-disk radius model. Source: AG2024 PDF physical p.32.</info>
-      <info>Draft software only. Import, BLE delivery, Android/iOS button behavior and physical apparatus remain to be validated. Counts are not lux. Keep source geometry and spectral output fixed; test linearity and avoid clipping. Changing current settings recalculates the live curve; export before changing runs. Device seconds and receive seconds are independent clocks. Do not infer timing precision from nominal firmware rate.</info>
+      <info>Place a dark patch ON the emitting globe, then move an opaque planet over that patch. A planet hiding a darker source region can cause an upward anomaly. Compare no-patch, patch-without-planet, and crossing runs with matched geometry. The patch is a dim source surface, not a second foreground body. Do not infer a planet or spot radius from the total depth; nonuniform surface brightness violates the uniform-disk radius model.</info>
+      <info>Draft software only. Import, BLE delivery, Android/iOS button behavior and physical apparatus remain to be validated. Counts are not lux. Keep source geometry and spectral output fixed; test linearity and avoid clipping (counts stop at 4097). Changing current settings recalculates the live curve; export before changing runs. Device seconds and receive seconds are independent clocks. Do not infer timing precision from nominal firmware rate.</info>
     </view>
   </views>
   <export>
@@ -133,6 +149,7 @@
     <set name="Reduction">
       <data name="normalized">normalized</data>
       <data name="spot_contrast">spot_contrast</data>
+      <data name="patch_contrast">patch_contrast</data>
     </set>
   </export>
 </phyphox>

@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
-  <!--Original Curious Signals optics draft; see companion manuscript for source anchors, method and limitations.-->
+  <!--Original Curious Signals optics draft.-->
   <title>Draft: RGB filter transmission</title>
   <category>Curious Signals drafts</category>
   <description>Acquire Nano mode 6 RGBC counts and both real clocks. Compare each current sample with entered same-geometry dark and unfiltered references; channel transmission is relative, not lux or spectroscopy.</description>
-  <icon>Opt</icon>
+  <icon format="base64">iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAABmJLR0QA/wD/AP+gvaeTAAAEO0lEQVR4nO3dsYpjZRjH4ffTvQgbQRsbK0sbG70FtbL1NpxCFMFGEGELRWyEvQUtBW0FBcFCwcZCEBRBdJfXYreQZfKfZM5kzneS56knmTfJ95tkcpLzVQEAAAAAAAAAAAAc0Vh7gC3q7l57husYY3i8D/TE2gPAzAQCgUAgEAgEAoFAIBAIBAKBQCAQCO6sPcApu60j11s9sr8FnkEgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCHbuD2LPicvd1p4fzMEGOmemuy/WnuEmjTEujnn9XmJBIBAIBAKBQCAQCAQCgUAgEOw86OVA4eXGGGPf++a2DirONs8p2Xmg0J0JXmJBJBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQJhKd7/e3dbllvWeznWeJR6N+l13v9rdThyyRbMtyNnmWeKxkb/p7pfXnokDzbYgZ5tniR2jf9XdL609G3uabUHONs8SV9yEL7r7hbVn5AqzLcjZ5llij5vxoLvvdfdza8/KDrMtyNnmWWLf29Ld/3b3Z9397DHn8XYaW3Wnqt6oqh+6+253P3WMX+JttGvY96+xk1cfbsEz3V9V9WFVvTfG+P2m5pn+DpvRbAtytnmWuIGXgn9W1UdV9c4Y44+l89j+4EBb3/7gjB7X36rq/ar6YIzx93WvRCAHEsjm/FJVb1fVJ2OM+4de2D/pnLqnq+puVf3Y3W9295OHXFggnItn6mEo3/YBn/MSCOfm+aq6V1Vfd/crV/2wQCAQCOfm+6p6rapeHGN8edUP79zEE07Mz1X1blV9PMZ4sO+FBMKpW/Q2r0A4VTdyoNA+6Wdm9sd1to+aeAbhVBzlw4oCYev+qapPq+qtMcavN33lAmGr7lfV5/UwjJ/WHob/me0bfLPNs8QeN8NXbmc324KcbZ4lrrgJTtqwBbMtyNnmWWLH6E77syWzLcjZ5lnisZGdOG6LZluQs82zxKNRnXp0y2ZbkLPNs0RPdvJqhV7Dvottxq/cHnuWUzNNqTAjgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAh2nnp0K1/yv22+131enJv3zHT3xdoz3KQxxsUxr99LLAgEAoFAIBAIBAKBQCAQCASCnQe9HCi83BhjzHay6NnmOSX2SYfASywIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEgp37g7CcTYi2zzMIBAKBQCAQCAQCgUAgEAgEAoFAIBAIAAAAAAAAAAAAAKzlP747x8doS2xDAAAAAElFTkSuQmCC</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_t</container>
     <container size="0">clear</container>
@@ -13,7 +15,7 @@
     <container size="0">blue</container>
     <container size="0">receive_t</container>
     <container size="1" init="0">enabled</container>
-    <container size="1" init="4100">ceiling</container>
+    <container size="1" init="4097">ceiling</container>
     <container size="1" init="0">dark_clear</container>
     <container size="1" init="0">reference_clear</container>
     <container size="0">transmission_clear</container>
@@ -99,7 +101,7 @@
       <edit label="References checked (0 or 1)" default="0" unit="" signed="true" decimal="true" min="0" max="1">
         <output>enabled</output>
       </edit>
-      <edit label="Count ceiling (screening only)" default="4100" unit="counts" signed="true" decimal="true" min="1">
+      <edit label="Count ceiling (screening only)" default="4097" unit="counts" signed="true" decimal="true" min="1">
         <output>ceiling</output>
       </edit>
       <edit label="Dark clear" default="0" unit="counts" signed="true" decimal="true">
@@ -126,7 +128,7 @@
       <edit label="Reference blue" default="0" unit="counts" signed="true" decimal="true">
         <output>reference_blue</output>
       </edit>
-      <info label="Measure covered-detector dark and unfiltered lamp references separately for all four channels. Enter stable means, then set References checked to 1. Reference must exceed dark; raw or reference counts at/above the ceiling and sample below dark give gaps. Values above 1 are retained to reveal drift. Changing settings recomputes all histories." />
+      <info label="Measure covered-detector dark and unfiltered lamp references separately for all four channels. Enter stable means, then set References checked to 1. Reference must exceed dark; raw or reference counts at/above the ceiling and sample below dark give gaps, so averages near zero transmission come out too high; average the raw counts instead. Values above 1 are retained to reveal drift. Changing settings recomputes all histories." />
     </view>
     <view label="Setup">
       <info label="Fix lamp, sensor, aperture and filter angle. Use the original Nano 33 BLE Sense with APDS-9960 and current Curious Signals firmware; compatible replacement boards need separately verified colour hardware. Keep gain, spectrum and geometry fixed; baffle ambient light." />

@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Original draft adaptation; source context and validation limits are in the companion manuscript. -->
+<!-- Original draft adaptation. -->
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
   <title>Draft: External UV detector transmission</title>
   <category>Curious Signals drafts</category>
   <description>Live Nano mode 9 A0 acquisition from an external appropriate analog UV detector. Captured sample/reference/dark ratios; absolute irradiance disabled until apparatus calibration is explicitly enabled. The APDS RGB sensor is not a UV detector.</description>
+  <icon format="base64">iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAABmJLR0QA/wD/AP+gvaeTAAAEO0lEQVR4nO3dsYpjZRjH4ffTvQgbQRsbK0sbG70FtbL1NpxCFMFGEGELRWyEvQUtBW0FBcFCwcZCEBRBdJfXYreQZfKfZM5kzneS56knmTfJ95tkcpLzVQEAAAAAAAAAAAAc0Vh7gC3q7l57husYY3i8D/TE2gPAzAQCgUAgEAgEAoFAIBAIBAKBQCAQCO6sPcApu60j11s9sr8FnkEgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCHbuD2LPicvd1p4fzMEGOmemuy/WnuEmjTEujnn9XmJBIBAIBAKBQCAQCAQCgUAgEOw86OVA4eXGGGPf++a2DirONs8p2Xmg0J0JXmJBJBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQJhKd7/e3dbllvWeznWeJR6N+l13v9rdThyyRbMtyNnmWeKxkb/p7pfXnokDzbYgZ5tniR2jf9XdL609G3uabUHONs8SV9yEL7r7hbVn5AqzLcjZ5llij5vxoLvvdfdza8/KDrMtyNnmWWLf29Ld/3b3Z9397DHn8XYaW3Wnqt6oqh+6+253P3WMX+JttGvY96+xk1cfbsEz3V9V9WFVvTfG+P2m5pn+DpvRbAtytnmWuIGXgn9W1UdV9c4Y44+l89j+4EBb3/7gjB7X36rq/ar6YIzx93WvRCAHEsjm/FJVb1fVJ2OM+4de2D/pnLqnq+puVf3Y3W9295OHXFggnItn6mEo3/YBn/MSCOfm+aq6V1Vfd/crV/2wQCAQCOfm+6p6rapeHGN8edUP79zEE07Mz1X1blV9PMZ4sO+FBMKpW/Q2r0A4VTdyoNA+6Wdm9sd1to+aeAbhVBzlw4oCYev+qapPq+qtMcavN33lAmGr7lfV5/UwjJ/WHob/me0bfLPNs8QeN8NXbmc324KcbZ4lrrgJTtqwBbMtyNnmWWLH6E77syWzLcjZ5lnisZGdOG6LZluQs82zxKNRnXp0y2ZbkLPNs0RPdvJqhV7Dvottxq/cHnuWUzNNqTAjgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAh2nnp0K1/yv22+131enJv3zHT3xdoz3KQxxsUxr99LLAgEAoFAIBAIBAKBQCAQCASCnQe9HCi83BhjzHay6NnmOSX2SYfASywIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEgp37g7CcTYi2zzMIBAKBQCAQCAQCgUAgEAgEAoFAIBAIAAAAAAAAAAAAAKzlP747x8doS2xDAAAAAElFTkSuQmCC</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="1" init="0">id_in</container>
     <container size="0">id_row</container>

@@ -9,23 +9,28 @@ from .checkout import Checkout
 from .generation import render_core_experiments, source_inventory_errors, xml_safety_errors
 from .phyphox_xml import check_astronomy_experiment, check_core_experiment
 from .protocol import Protocol, contract_errors, parse_protocol, read_contract
+from .variants import render_variants
 from .xmllint import find_xmllint, run_xmllint
 
 
 def firmware_contract_errors(sketch: str, raw: dict) -> list[str]:
     """Return contract literals the self-contained firmware sketch does not repeat."""
 
-    # shortcut: substring match, so a literal kept only in a comment also passes;
+    # shortcut: pattern match, so a literal kept only in a comment also passes;
     # parse the declarations if the sketch ever carries stale copies in comments.
 
     name = raw["device"]["name"]
     frame = raw["frame"]
     selection = frame["config"]["selection"]
+    bluetooth = raw["bluetooth"]
     expected = [
-        f'"{raw["bluetooth"][key]}"'
-        for key in ("service_uuid", "data_char_uuid", "config_char_uuid")
-    ]
-    expected += [
+        f'kPhyphoxServiceUuid = "{bluetooth["service_uuid"]}";',
+        f'kDataCharUuid = "{bluetooth["data_char_uuid"]}";',
+        f'kConfigCharUuid = "{bluetooth["config_char_uuid"]}";',
+        "kDataCharUuid, BLENotify,",
+        "kConfigCharUuid, BLERead | BLEWrite,",
+        # The sketch sends kPa; the pressure experiment converts to hPa.
+        "BARO.readPressure();",
         f'BLE.setDeviceName("{name}")',
         f'BLE.setLocalName("{name}")',
         f"kSendPeriodMs = {frame['sample_period_ms']};",
@@ -38,9 +43,20 @@ def firmware_contract_errors(sketch: str, raw: dict) -> list[str]:
         f"firmware: missing contract literal {item}" for item in expected if item not in sketch
     ]
     enum = re.search(r"enum class Mode : int \{(.*?)\};", sketch, re.DOTALL)
-    ids = {int(value) for value in re.findall(r"=\s*(\d+)", enum.group(1))} if enum else set()
+    named = dict(re.findall(r"(k\w+) = (\d+)", enum.group(1))) if enum else {}
+    ids = {int(value) for value in named.values()}
     if ids != {mode["id"] for mode in raw["modes"]["active"]}:
         errors.append(f"firmware: Mode enum {sorted(ids)} differs from the contract's active modes")
+    supported = re.search(r"kSupportedModes\[\] = \{(.*?)\};", sketch, re.DOTALL)
+    if sorted(re.findall(r"Mode::(k\w+)", supported[1] if supported else "")) != sorted(named):
+        errors.append("firmware: kSupportedModes differs from the Mode enum")
+    default = re.search(r"^Mode mode = Mode::(k\w+);", sketch, re.MULTILINE)
+    if not default or int(named.get(default[1], -1)) != raw["modes"]["default"]:
+        errors.append("firmware: start mode differs from the contract default")
+    layout = re.findall(r"writeFloat32LE\(payload, sizeof\(payload\), (\d+), (\w+)\)", sketch)
+    offsets = [str(field["offset"]) for field in frame["data"]["fields"]]
+    if layout != list(zip(offsets, ["t", "ch2", "ch3", "ch4", "ch5"])):
+        errors.append(f"firmware: payload layout {layout} differs from the contract")
     return errors
 
 
@@ -48,7 +64,7 @@ def _firmware_errors(checkout: Checkout, raw: dict, protocol: Protocol) -> list[
     sketch_path = checkout.sketch_dir / f"{checkout.sketch_dir.name}.ino"
     try:
         sketch = sketch_path.read_text(encoding="utf-8")
-    except OSError as error:
+    except (OSError, UnicodeDecodeError) as error:
         return [f"{sketch_path}: cannot read firmware: {error}"]
     errors = firmware_contract_errors(sketch, raw)
     # The guard must fire on a copy without the data UUID, or it proves nothing.
@@ -67,7 +83,7 @@ def validate(checkout: Checkout) -> list[str]:
     sources = checkout.core_sources()
     includes = checkout.includes()
     generated = checkout.generated_experiments()
-    astronomy = checkout.astronomy_experiments()
+    astronomy = [*checkout.astronomy_experiments(), *checkout.variant_experiments()]
     errors = contract_errors(raw)
     protocol = None if errors else parse_protocol(raw)
     if protocol is not None:
@@ -103,6 +119,7 @@ def validate(checkout: Checkout) -> list[str]:
             errors.append(str(error))
     try:
         render_core_experiments(checkout, protocol)
+        render_variants(checkout)
     except ToolError as error:
         errors.append(str(error))
     return errors

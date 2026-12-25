@@ -1,6 +1,6 @@
-# Preview fonts
+# Page fonts
 
-Self-hosted so the preview loads nothing from another origin.
+Self-hosted so the page loads nothing from another origin.
 
 | File | Family | Source | Licence |
 | --- | --- | --- | --- |

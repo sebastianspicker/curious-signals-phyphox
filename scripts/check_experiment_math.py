@@ -19,6 +19,10 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+if not __debug__:
+    # Here because every fixture script imports this module.
+    sys.exit("Fixture checks rely on assert; run without -O or PYTHONOPTIMIZE.")
+
 NAN = float("nan")
 
 
@@ -444,6 +448,13 @@ def ingest_nano(exp: Experiment, payload: bytes, arrival: float) -> dict[str, fl
     return decoded
 
 
+def set_b35t(exp: Experiment, fields: list[bytes], points: bytes) -> None:
+    """Feed the sign and four digits plus the decimal-point byte of 14-byte B35T frames."""
+    for i in range(5):
+        exp.set(f"b35_c{i}", [field[i] for field in fields])
+    exp.set("dec", list(points))
+
+
 def check(path: Path) -> None:
     for name in ["albedo", "transitmethode", "ir-dist_habitable", "owon_digital_multimeter-debug"]:
         root = ET.parse(path / (name + ".phyphox")).getroot()
@@ -486,8 +497,7 @@ def check(path: Path) -> None:
     exp.set("st_t", [0.2, 2.7])
     exp.set("RawInt", [1000, 2000])
     exp.set("tin", [0.4, 1.4])
-    exp.set("str", [1000, 1200])
-    exp.set("dec", [1, 1])
+    set_b35t(exp, [b"+1000", b"+1200"], b"11")
     exp.set("unit", [0, 0])
     exp.set("18value", [1, 2])
     exp.set("18bitmask", [32, 32])
@@ -506,8 +516,7 @@ def check(path: Path) -> None:
     for name in ["transitmethode", "owon_digital_multimeter-debug"]:
         exp = Experiment(path / (name + ".phyphox"))
         exp.set("tin", [0, 0.5, 2])
-        exp.set("str", [1000, 1000, 1000])
-        exp.set("dec", [1, 3, 1])
+        set_b35t(exp, [b"+1000", b"+1000", b"+1000"], b"131")
         exp.set("unit", [0, 0, 255])
         exp.set("18value", [0x03E8, 0x83E8, 0])
         exp.set("18bitmask", [32, 32, 32])
@@ -518,6 +527,25 @@ def check(path: Path) -> None:
         exp.set("meter_model", 2)
         exp.run()
         assert exp.buffers["V"] == [1000, -1000, 0]
+        # Overload frames stay rows without a value and never shift later samples.
+        exp.set("meter_model", 1)
+        set_b35t(exp, [b"+1000", b"+?0:?", b"-0900"], b"141")
+        exp.set("unit", [0, 0, 0])
+        exp.run()
+        assert exp.buffers["V"][0] == 1
+        assert math.isnan(exp.buffers["V"][1])
+        assert math.isclose(exp.buffers["V"][2], -0.9)
+        # Diode, beep and percent flags in the low nibble do not hide the reading.
+        set_b35t(exp, [b"+0600", b"+0600", b"+0600"], b"111")
+        exp.set("unit", [0x04, 0x08, 0x42])
+        exp.run()
+        assert all_close(exp.buffers["V"], [0.6, 0.6, 0.0006])
+        exp.set("meter_model", 2)
+        exp.set("18value", [0x09BD, 0x7FFF, 0x7FFF])
+        exp.set("18bitmask", [0x19, 0x1F, 0x1E])
+        exp.run()
+        assert math.isclose(exp.buffers["V"][0], 0.2493)
+        assert all(math.isnan(v) for v in exp.buffers["V"][1:])
         exp.set("meter_model", 3)
         exp.run()
         assert all(math.isnan(v) for v in exp.buffers["V"])
@@ -607,12 +635,19 @@ def check_core(path: Path) -> None:
     """Known physical inputs, independent units and immutable original readings."""
     # Opposed static orientations after a measured additive bias; the raw
     # firmware magnitude is deliberately wrong, so copying it cannot pass.
-    for stem, scale, suffix in [
-        ("accelerometer", 9.80665, "norm"),
-        ("gyroscope", math.pi / 180, "norm"),
-        ("magnetometer", 1, "cal"),
+    # The pinned LSM9DS1 library divides full scale by 32768; the datasheet gives
+    # 70 mdps and 0.014 µT per count. The default gain is the ratio of the two.
+    gyroscope_gain = 0.070 / (2000 / 32768)
+    magnetometer_gain = 0.014 / (400 / 32768)
+    for stem, scale, suffix, gain in [
+        ("accelerometer", 9.80665, "norm", 1),
+        ("gyroscope", math.pi / 180, "norm", gyroscope_gain),
+        ("magnetometer", 1, "cal", magnetometer_gain),
     ]:
         exp = Experiment(path / f"{stem}_plot_v1-2.phyphox")
+        for axis in "xyz":
+            assert math.isclose(exp.last("gain_" + axis), gain), stem
+            exp.set("gain_" + axis, 1)
         exp.set("CH1", [0, 0.05, 0.1])
         exp.set("CH0", [0.1, 0.15, 0.2])
         raw = {
@@ -643,7 +678,8 @@ def check_core(path: Path) -> None:
         exp.set(f"CH{channel}", [0, 512, 1023, NAN])
     exp.run()
     assert exp.buffers["CH2_norm"][0] == 0
-    assert math.isclose(exp.buffers["CH2_norm"][2], 3300)
+    for channel in range(2, 5):
+        assert math.isclose(exp.buffers[f"CH{channel}_norm"][2], 3300), channel
     exp.set("gain_A0", 2.5)
     exp.set("offset_A0", 12)
     exp.run()
@@ -672,14 +708,18 @@ def check_core(path: Path) -> None:
     assert exp.buffers["CH3_cal"] == [50.5, 101.5]  # No silent physical-range clipping.
     exp = Experiment(path / "light_plot_v1-2.phyphox")
     for channel in range(2, 6):
-        exp.set(f"CH{channel}", [20, 4099, 4100, NAN])
-    exp.set("dark_clear", 25)
+        exp.set(f"CH{channel}", [20, 4096, 4097, NAN])
+    darks = {2: ("clear", 25), 3: ("red", 26), 4: ("green", 27), 5: ("blue", 28)}
+    for colour, dark in darks.values():
+        exp.set("dark_" + colour, dark)
     exp.run()
-    assert exp.buffers["CH2_dark_corrected"][:3] == [-5, 4074, 4075]
+    for channel, (colour, dark) in darks.items():
+        corrected = exp.buffers[f"CH{channel}_dark_corrected"][:3]
+        assert corrected == [20 - dark, 4096 - dark, 4097 - dark], colour
     assert exp.buffers["nominal_clipping"][:3] == [0, 0, 1]
     assert math.isnan(exp.last("nominal_clipping"))
     # An unavailable channel cannot certify that the detector is below its ceiling.
-    exp.set("CH3", [NAN, 4099, 4100, NAN])
+    exp.set("CH3", [NAN, 4096, 4097, NAN])
     exp.run()
     assert math.isnan(exp.buffers["nominal_clipping"][0])
     print("Seven core calibration, units, missing-value and repeat-cycle fixtures passed.")
@@ -705,6 +745,9 @@ def check_thermal(path: Path) -> None:
     exp.set("tempRaw", [0, 2300])
     exp.run()
     assert exp.buffers["tempK"] == [273.15, 296.15]
+    exp.set("pRaw", [101325])
+    exp.run()
+    assert math.isclose(exp.last("pCal"), 1013.25)
     exp = Experiment(path / "missiontomars.phyphox")
     assert exp.root.find("./input/sensor").get("ignoreUnavailable") == "true"
     exp.set("st_pRaw", [100000, 100100])
@@ -722,7 +765,11 @@ def check_thermal(path: Path) -> None:
                 for t in values
             ]
             exp.set(output.text, signed)
+    for i in (1, 2):
+        exp.set(f"RawInt{i}", [100, 4196, 8292])
     exp.run()
+    for i in (1, 2):
+        assert all_close(exp.buffers[f"amplitude{i}"], [1, 2, 4]), i
     for name in ["ambCal1", "objCal1", "ambCal2", "objCal2"]:
         assert exp.buffers[name] == values
     clocks = {
@@ -750,9 +797,64 @@ def check_thermal(path: Path) -> None:
     print("Four thermal clock, baseline, signed-temperature and export fixtures passed.")
 
 
+def check_variants(path: Path) -> None:
+    """Each single-source variant, fed only its own source, matches the maintained file."""
+
+    def run(file: Path, feed: dict[str, list[float]]) -> Experiment:
+        exp = Experiment(file)
+        for name, values in feed.items():
+            exp.set(name, values)
+        exp.run()
+        return exp
+
+    def compare(name: str, stem: str, inputs: list[str], feed: dict, buffers: list[str], **extra):
+        maintained = run(path / f"{stem}.phyphox", feed | extra)
+        variant = run(path / "single-source" / f"{name}.phyphox", feed)
+        declared = [e.get("name") or e.get("type") for e in variant.root.findall("./input/*")]
+        assert declared == inputs, (name, declared)
+        for buffer in buffers:
+            values = variant.buffers[buffer]
+            assert values and all_close(values, maintained.buffers[buffer]), (name, buffer)
+        return variant
+
+    times = [float(t) for t in range(28)]
+    dips = [t < 2 or 5 <= t < 8 or 14 <= t < 17 or 23 <= t < 26 for t in range(28)]
+    fields = [b"+0960" if dip else b"+1000" for dip in dips]
+    owon = {"tin": times, "dec": list(b"1" * 28), "unit": [0] * 28, "baseline": [1]}
+    owon |= {f"b35_c{i}": [field[i] for field in fields] for i in range(5)}
+    for source, name, inputs, feed in [
+        (
+            1,
+            "transitmethode-phone",
+            ["light"],
+            {"phone_t": times, "phone_amplitude": [96 if d else 100 for d in dips]}
+            | {"baseline": [100]},
+        ),
+        (
+            2,
+            "transitmethode-sensortag",
+            ["SensorTag"],
+            {"st_t": times, "RawInt": [960 if d else 1000 for d in dips], "baseline": [10]},
+        ),
+        (3, "transitmethode-owon", ["BDM"], owon),
+    ]:
+        buffers = ["t", "amplitude", "complete_count", "avg_transit_time"]
+        exp = compare(name, "transitmethode", inputs, feed, buffers, source=[source])
+        assert exp.last("complete_count") == 3, name
+        assert exp.last("avg_transit_time") == 3, name
+        assert "Select one" not in ET.tostring(exp.root, encoding="unicode"), name
+    means = {"phone_dark": [10], "phone_reference": [110], "phone_sample": [46.4]}
+    means |= {"phone_use_means": [1]}
+    exp = compare("albedo-phone", "albedo", ["light"], means, ["phone_ratio"])
+    assert math.isclose(exp.last("phone_ratio"), 0.364)
+    pressure = {"phone_t": [0, 1, 2], "phone_p": [1000, 1003, 999]}
+    buffers = ["phone_p_max", "phone_p_min"]
+    exp = compare("missiontomars-phone", "missiontomars", ["pressure"], pressure, buffers)
+    assert [exp.last(name) for name in buffers] == [1003, 999]
+    print("Five single-source variant fixtures passed.")
+
+
 def main() -> None:
-    if not __debug__:
-        sys.exit("Fixture checks rely on assert; run without -O or PYTHONOPTIMIZE.")
     assert Experiment._formula("sqrt([1_]^2+[2_]^2)", [[-3, 4], [0]]) == [3]
     assert Experiment._formula("[1]+0*[2]", [[], [1]]) == []
     assert Experiment._formula("[1]", [[1, 2], [0]]) == [2, 2]
@@ -775,6 +877,7 @@ def main() -> None:
     check(args.directory)
     check_core(args.directory.parent)
     check_thermal(args.directory)
+    check_variants(args.directory)
 
 
 if __name__ == "__main__":

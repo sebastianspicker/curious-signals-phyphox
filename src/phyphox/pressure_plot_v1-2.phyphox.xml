@@ -11,11 +11,10 @@
             <title>Pression</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace la pression atmosphérique ambiante mesurée par le baromètre LPS22HB du Arduino Nano 33 BLE Sense ; le fichier convertit kPa en hPa et l'altitude n'est valable qu'avec une pression de référence.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Pressure">Pression</string>
-            <string original="time">temps</string>
             <string original="Simple">Valeur</string>
-            <string original="Raw Data">Raw Data</string>
+            <string original="Raw Data">Données brutes</string>
         <string original="Calibration">Étalonnage</string>
 <string original="Pressure bias">Biais de pression</string>
 <string original="Reference pressure">Pression de référence</string>
@@ -23,16 +22,16 @@
 <string original="Enter a positive reference pressure in Calibration to show p minus reference.">Saisir une pression de référence positive dans Étalonnage pour afficher p moins la référence.</string>
 <string original="Setup">Montage</string>
 <string original="Keep the pressure vent open and let the powered board reach thermal equilibrium. Compare with an absolute-pressure reference in the same equilibrated volume and at the same height. Enter bias as indicated pressure minus reference pressure. For pressure changes enter a settled reference mean, then bracket each event with baseline observations to assess drift. Height or leakage cannot be inferred from pressure alone without a temperature and physical model.">Laisser l’orifice de pression libre et attendre l’équilibre thermique de la carte sous tension. Comparer à une référence de pression absolue dans le même volume équilibré et à la même hauteur. Saisir le biais comme pression indiquée moins pression de référence. Pour les variations, saisir une moyenne de référence stable et encadrer chaque événement par des observations de référence afin d’évaluer la dérive. Hauteur et fuite nécessitent aussi température et modèle physique.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée et un filtre anti-repliement.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée indépendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesurés sur ce montage. Les valeurs initiales sont nominales, sans étalonnage. Un changement recalcule toute la courbe ; mesures originales et réglages sont exportés séparément. Effacer les données rétablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
         </translation>
         <translation locale="de">
             <title>Druck</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Den Umgebungsdruck mit dem LPS22HB-Barometer des Arduino Nano 33 BLE Sense messen; die Datei wandelt kPa in hPa um und eine Höhe ist nur relativ zu einem Referenzdruck sinnvoll.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Pressure">Druck</string>
-            <string original="time">Zeit</string>
             <string original="Simple">Einfach</string>
             <string original="Raw Data">Rohdaten</string>
         <string original="Calibration">Kalibrierung</string>
@@ -67,7 +66,7 @@
     </output>
     <views>
         <view label="Graph">
-            <graph label="Pressure" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="p" labelZ="" unitX="s" unitY="hPa" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Pressure" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="p" labelZ="" unitX="s" unitY="hPa" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_norm</input>
             </graph>
@@ -81,7 +80,7 @@
         
         <!-- original view of raw sensor data: kPa -->
         <view label="Raw Data">
-            <graph label="Pressure" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="p" labelZ="" unitX="s" unitY="kPa" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Pressure" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="p" labelZ="" unitX="s" unitY="kPa" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2</input>
             </graph>

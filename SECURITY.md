@@ -2,6 +2,9 @@
 
 > **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
 
+The two sections below describe how reports were handled while the project was
+maintained, for forks that want to keep the process.
+
 ## Supported versions
 
 Releases are GitHub releases built from `v*` tags (none has been published

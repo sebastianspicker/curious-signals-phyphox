@@ -1,0 +1,194 @@
+<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0-or-later, see the repository LICENSE. -->
+<!-- Generated from ../missiontomars.phyphox by make build; edit that file instead. -->
+<phyphox version="1.8" locale="en">
+  <title>Checking a Spaceship Atmosphere (phone sensor)</title>
+  <category>*Astrolab University of Cologne</category>
+  <description>
+        Testing of self-built spaceship prototypes with the air pressure sensor.
+
+        In this experiment air pressure is used as an analogue for atmosphere and safety questions around a spaceship prototype. Different measurements are performed and compared with reference values. The setup is a classroom model and not a complete mission simulation.
+
+        The file records air pressure [hPa] as a function of time [s] and reports duration, maximum, minimum, average value, and pressure range. This version of the file records only with the phone sensor.
+  </description>
+  <icon format="base64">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</icon>
+  <color>2b50a8</color>
+  <translations>
+        <translation locale="de">
+            <title>Raumschiffatmosphäre prüfen (Smartphone-Sensor)</title>
+            <category>*Astrolabor Universität zu Köln</category>
+            <description>
+        Überprüfen von selbstgebauten Raumschiff-Prototypen mit dem Luftdrucksensor.
+
+        In diesem Experiment wird der Luftdruck als Analogie für Atmosphären- und Sicherheitsfragen eines Raumschiff-Prototyps untersucht. Verschiedene Messungen werden durchgeführt und mit Referenzwerten verglichen. Der Versuch ist ein Klassenzimmermodell und keine vollständige Missionssimulation.
+
+        Die Datei erfasst den Luftdruck [hPa] in Abhängigkeit von der Zeit [s] und gibt Messdauer, Maximum, Minimum, Mittelwert und Druckspanne aus. Diese Fassung der Datei misst nur mit dem Smartphone-Sensor.
+    </description>
+            <string original="Smartphone Air Pressure Data">Smartphone Luftdruckwerte</string>
+            <string original="Use this tab for measurements with the phone pressure sensor.">Nutze diesen Tab für Messungen mit dem Drucksensor des Smartphones.</string>
+            <string original="Current value">aktueller Messwert</string>
+            <string original="Maximum">Maximum</string>
+            <string original="Minimum">Minimum</string>
+            <string original="Pressure range">Druckspanne</string>
+            <string original="⌀ Air pressure">⌀-Luftdruck</string>
+            <string original="Smartphone Graph">Smartphone Graph</string>
+            <string original="Pressure-time diagram">Druck-Zeit-Diagramm</string>
+            <string original="Measuring time">Messdauer</string>
+            <string original="Smartphone Raw Data">Smartphone Rohdaten</string>
+            <string original="Time (s)">Zeit (s)</string>
+            <string original="Pressure (hPa)">Druck (hPa)</string>
+            <string original="Setup">Aufbau</string>
+            <string original="Leave the pressure port unobstructed. Compare the sensor and an absolute-pressure reference in the same equilibrated volume and at the same height. Allow the powered device to settle.">Halte den Druckanschluss frei. Vergleiche Sensor und Absolutdruckreferenz im selben ausgeglichenen Volumen auf gleicher Höhe. Lasse das eingeschaltete Gerät einschwingen.</string>
+            <string original="Maximum, minimum, range and mean describe the entire record. For a pressure change, compare settled intervals against a nearby baseline; distinguish absolute pressure from pressure excess.">Maximum, Minimum, Spanne und Mittelwert beschreiben die ganze Messung. Vergleiche für eine Druckänderung eingeschwungene Intervalle mit einem benachbarten Ausgangsintervall; unterscheide Absolutdruck und Überdruck.</string>
+            <string original="Cooling can lower pressure without a leak. A leakage or gas-law calculation also needs gas temperature in kelvin, chamber volume and a stated model. This file provides pressure measurements.">Abkühlung kann den Druck ohne Leck senken. Eine Leckage- oder Gasgesetzrechnung benötigt zusätzlich Gastemperatur in Kelvin, Kammervolumen und ein festgelegtes Modell. Diese Datei liefert Druckmessungen.</string>
+        </translation>
+        <translation locale="fr">
+            <title>Vérifier une atmosphère de vaisseau spatial (capteur du téléphone)</title>
+            <category>*Astrolab University of Cologne</category>
+            <description>
+        Tester des prototypes de vaisseaux spatiaux construits en classe avec le capteur de pression de l'air.
+
+        Dans cette expérience, la pression de l'air est utilisée comme analogie pour des questions d'atmosphère et de sécurité autour d'un prototype de vaisseau spatial. Différentes mesures sont effectuées et comparées à des valeurs de référence. Le montage est un modèle de salle de classe et non une simulation complète de mission.
+
+        Le fichier enregistre la pression de l'air [hPa] en fonction du temps [s] et donne la durée, la valeur maximale, la valeur minimale, la moyenne et l'étendue de pression. Cette version du fichier mesure uniquement avec le capteur du téléphone.
+    </description>
+            <string original="Smartphone Air Pressure Data">Données de pression du smartphone</string>
+            <string original="Use this tab for measurements with the phone pressure sensor.">Utilise cet onglet pour les mesures avec le capteur de pression du téléphone.</string>
+            <string original="Current value">Valeur actuelle</string>
+            <string original="Maximum">Maximum</string>
+            <string original="Minimum">Minimum</string>
+            <string original="Pressure range">Étendue de pression</string>
+            <string original="⌀ Air pressure">⌀ pression de l'air</string>
+            <string original="Smartphone Graph">Graphique smartphone</string>
+            <string original="Pressure-time diagram">Diagramme pression-temps</string>
+            <string original="Measuring time">Durée de mesure</string>
+            <string original="Smartphone Raw Data">Données brutes smartphone</string>
+            <string original="Time (s)">Temps (s)</string>
+            <string original="Pressure (hPa)">Pression (hPa)</string>
+            <string original="Setup">Montage</string>
+            <string original="Leave the pressure port unobstructed. Compare the sensor and an absolute-pressure reference in the same equilibrated volume and at the same height. Allow the powered device to settle.">Laisse l'orifice de pression dégagé. Compare le capteur à une référence de pression absolue dans le même volume stabilisé et à la même hauteur. Laisse l'appareil alimenté se stabiliser.</string>
+            <string original="Maximum, minimum, range and mean describe the entire record. For a pressure change, compare settled intervals against a nearby baseline; distinguish absolute pressure from pressure excess.">Le maximum, le minimum, l'étendue et la moyenne décrivent toute la série. Pour une variation de pression, compare des intervalles stabilisés à un niveau initial proche ; distingue pression absolue et surpression.</string>
+            <string original="Cooling can lower pressure without a leak. A leakage or gas-law calculation also needs gas temperature in kelvin, chamber volume and a stated model. This file provides pressure measurements.">Un refroidissement peut abaisser la pression sans fuite. Un calcul de fuite ou de loi des gaz nécessite aussi la température du gaz en kelvins, le volume de l'enceinte et un modèle explicite. Ce fichier fournit des mesures de pression.</string>
+        </translation>
+    </translations>
+  <data-containers>
+        <container size="0">phone_p</container>
+        <container size="0">phone_p_max</container>
+        <container size="0">phone_p_min</container>
+        <container size="0">phone_p_diff</container>
+        <container size="0">phone_p_avg</container>
+        <container size="0">phone_t</container>
+        <container size="0" static="false">phone_t_max</container>
+        <container size="0" static="false">st_tempRaw</container>
+        <container size="0" static="false">st_pRaw</container>
+        <container size="0" static="false">st_tempCal</container>
+        <container size="0" static="false">st_p</container>
+        <container size="0" static="false">st_t</container>
+        <container size="0">st_p_max</container>
+        <container size="0">st_p_min</container>
+        <container size="0">st_p_diff</container>
+        <container size="0">st_p_avg</container>
+        <container size="0" static="false">st_t_max</container>
+    </data-containers>
+  <input>
+        <sensor type="pressure" ignoreUnavailable="true">
+            <output component="t">phone_t</output>
+            <output component="x">phone_p</output>
+        </sensor>
+    </input>
+  <analysis>
+        <max>
+            <input as="y" clear="false">phone_p</input>
+            <output as="max">phone_p_max</output>
+        </max>
+        <min>
+            <input as="y" clear="false">phone_p</input>
+            <output as="min">phone_p_min</output>
+        </min>
+        <subtract>
+            <input as="minuend" clear="false">phone_p_max</input>
+            <input as="subtrahend" clear="false">phone_p_min</input>
+            <output as="difference">phone_p_diff</output>
+        </subtract>
+        <average>
+            <input as="buffer" clear="false">phone_p</input>
+            <output as="average">phone_p_avg</output>
+        </average>
+        <max>
+            <input as="y" clear="false">phone_t</input>
+            <output as="max">phone_t_max</output>
+        </max>
+        <multiply>
+            <input as="factor" clear="false">st_tempRaw</input>
+            <input as="factor" type="value">0.01</input>
+            <output as="product">st_tempCal</output>
+        </multiply>
+        <multiply>
+            <input as="factor" clear="false">st_pRaw</input>
+            <input as="factor" type="value">0.01</input>
+            <output as="product">st_p</output>
+        </multiply>
+        <max>
+            <input as="y" clear="false">st_p</input>
+            <output as="max">st_p_max</output>
+        </max>
+        <min>
+            <input as="y" clear="false">st_p</input>
+            <output as="min">st_p_min</output>
+        </min>
+        <subtract>
+            <input as="minuend" clear="false">st_p_max</input>
+            <input as="subtrahend" clear="false">st_p_min</input>
+            <output as="difference">st_p_diff</output>
+        </subtract>
+        <average>
+            <input as="buffer" clear="false">st_p</input>
+            <output as="average">st_p_avg</output>
+        </average>
+        <max>
+            <input as="y" clear="false">st_t</input>
+            <output as="max">st_t_max</output>
+        </max>
+    </analysis>
+  <views>
+        <view label="Smartphone Air Pressure Data">
+            <info label="Use this tab for measurements with the phone pressure sensor." />
+            <separator height="1" />
+            <value label="Current value" size="2" precision="2" unit="hPa">
+                <input>phone_p</input>
+            </value>
+            <value label="Maximum" size="2" precision="2" unit="hPa">
+                <input>phone_p_max</input>
+            </value>
+            <value label="Minimum" size="2" precision="2" unit="hPa">
+                <input>phone_p_min</input>
+            </value>
+            <value label="Pressure range" size="2" precision="2" unit="hPa">
+                <input>phone_p_diff</input>
+            </value>
+            <value label="⌀ Air pressure" size="2" precision="2" unit="hPa">
+                <input>phone_p_avg</input>
+            </value>
+        </view>
+        <view label="Smartphone Graph">
+            <graph label="Pressure-time diagram" labelX="t" unitX="s" labelY="p" unitY="hPa" partialUpdate="false">
+                <input axis="x">phone_t</input>
+                <input axis="y">phone_p</input>
+            </graph>
+            <separator height="1" />
+            <value label="Measuring time" size="1" precision="1" scientific="false" unit="s" factor="1">
+                <input>phone_t_max</input>
+            </value>
+        </view>
+        <view label="Setup">
+            <info label="Leave the pressure port unobstructed. Compare the sensor and an absolute-pressure reference in the same equilibrated volume and at the same height. Allow the powered device to settle." />
+            <info label="Maximum, minimum, range and mean describe the entire record. For a pressure change, compare settled intervals against a nearby baseline; distinguish absolute pressure from pressure excess." />
+            <info label="Cooling can lower pressure without a leak. A leakage or gas-law calculation also needs gas temperature in kelvin, chamber volume and a stated model. This file provides pressure measurements." />
+        </view>
+    </views>
+  <export>
+    <set name="Smartphone Raw Data">
+      <data name="Time (s)">phone_t</data>
+      <data name="Pressure (hPa)">phone_p</data>
+    </set>
+  </export>
+</phyphox>

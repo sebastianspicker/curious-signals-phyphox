@@ -1,10 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.17" locale="en">
-  <!--Original Curious Signals optics draft; see companion manuscript for source anchors, method and limitations.-->
+  <!--Original Curious Signals optics draft.-->
   <title>Draft: Malus law with observed angle</title>
   <category>Curious Signals drafts</category>
   <description>Acquire Nano mode 6 clear counts and record settled protractor-angle observations. Calibrate angular zero, parallel signal and background, then compare normalized transmission with cos squared and inspect residuals.</description>
-  <icon>Opt</icon>
+  <icon format="base64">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</icon>
+  <color>5a6872</color>
   <data-containers>
     <container size="0">device_t</container>
     <container size="0">clear</container>
@@ -24,7 +26,7 @@
     <container size="1" init="0">angle_zero</container>
     <container size="1" init="0">background</container>
     <container size="1" init="0">parallel</container>
-    <container size="1" init="4100">ceiling</container>
+    <container size="1" init="4097">ceiling</container>
     <container size="0">theta</container>
     <container size="0">prediction</container>
     <container size="0">normalized</container>
@@ -44,9 +46,6 @@
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="12">green</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="16">blue</output>
       <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">receive_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="0">current_device_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" extra="time">current_receive_t</output>
-      <output char="cddf1002-30f7-4671-8b43-5e40ba53514a" conversion="float32LittleEndian" offset="4">current_clear</output>
     </bluetooth>
   </input>
   <output>
@@ -55,6 +54,19 @@
     </bluetooth>
   </output>
   <analysis sleep="0.1" onUserInput="false">
+    <!-- Android reads each time stamp only once per characteristic, so the latest sample is copied here. -->
+    <append>
+      <input clear="false">device_t</input>
+      <output clear="false">current_device_t</output>
+    </append>
+    <append>
+      <input clear="false">receive_t</input>
+      <output clear="false">current_receive_t</output>
+    </append>
+    <append>
+      <input clear="false">clear</input>
+      <output clear="false">current_clear</output>
+    </append>
     <if equal="true">
       <input as="a" type="buffer" clear="false">record_request</input>
       <input as="b" type="value" clear="false">1</input>
@@ -165,7 +177,7 @@
       <edit label="Parallel signal" default="0" unit="counts" signed="true" decimal="true">
         <output>parallel</output>
       </edit>
-      <edit label="Count ceiling (screening only)" default="4100" unit="counts" signed="true" decimal="true">
+      <edit label="Count ceiling (screening only)" default="4097" unit="counts" signed="true" decimal="true">
         <output>ceiling</output>
       </edit>
     </view>

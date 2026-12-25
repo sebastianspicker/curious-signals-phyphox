@@ -53,14 +53,14 @@ values from 0.5 inclusive to 9.5 exclusive are rounded to the nearest integer.
 
 | Mode | Values |
 | --- | --- |
-| 1 | acceleration x, y, z, magnitude |
-| 2 | angular velocity x, y, z, magnitude |
-| 3 | magnetic field x, y, z, magnitude |
+| 1 | acceleration x, y, z, magnitude in g |
+| 2 | angular velocity x, y, z, magnitude in deg/s |
+| 3 | magnetic field x, y, z, magnitude in µT |
 | 4 | pressure in kPa, followed by three `NaN` values |
 | 5 | temperature in degrees Celsius, relative humidity, two `NaN` values |
 | 6 | clear, red, green, blue APDS9960 counts |
 | 7, 8 | reserved and ignored |
-| 9 | raw A0, A1, A2 ADC readings, followed by `NaN` |
+| 9 | raw A0, A1, A2 ADC readings (10 bit, 0–1023), followed by `NaN` |
 
 Writes that are invalid, non-finite, reserved, or the wrong size leave the
 active mode alone. After any write attempt the characteristic holds the
@@ -72,13 +72,16 @@ The loop polls BLE continuously. While a central is connected it notifies no
 more often than every 50 ms, and it reads only the inputs for the active mode.
 
 Sensor initialization results are captured during `setup()`. If a required
-sensor did not initialize, or has no fresh sample, its output channels stay
-`NaN`. Analog mode reads A0, A1, and A2 for every sample.
+sensor did not initialize, does not answer, or has no fresh sample, its output
+channels stay `NaN`. Analog mode reads A0, A1, and A2 for every sample.
 
 Device time counts seconds since the phone connected and restarts at every
 connection. Sent as float32, it keeps sub-millisecond resolution for the first
 4.5 hours of a connection; counted from power-on instead, its steps would exceed
 the 50 ms sample period after about six days.
+
+If the BLE library stalls for 10 seconds, for example after the phone goes out of
+range, the board restarts and advertises again.
 
 ## Diagnostics
 

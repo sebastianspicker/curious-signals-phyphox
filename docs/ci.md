@@ -18,9 +18,12 @@ make check-generated
 ```
 
 Validation covers the protocol catalog, the firmware's UUID, device-name,
-timing, frame-size and mode literals, source inventory, XInclude safety, core
-XML, the expanded core experiments, the committed generated artifacts, and the
-astronomy XML and locales. It also runs `scripts/check_experiment_math.py`:
+timing, frame-size, mode and packet-layout declarations, source inventory,
+XInclude safety, core XML, the expanded core experiments, the committed
+generated artifacts, and the astronomy XML and locales, including the
+single-source variants. All experiment XML is also checked for empty buffer
+references, conflicting units, translation strings and SensorTag packet fields.
+It also runs `scripts/check_experiment_math.py`:
 known-input fixtures exercise the actual XML analysis for calibration, optical
 ratios, decoder selection, missing values, complete-event timing and independent
 sensor clocks. The focused interpreter covers the modules used by the fixtures;
@@ -38,9 +41,15 @@ not part of the default dependency set.
 `scripts/check_doc_links.py` fails if a tracked Markdown file links to
 a path the repository does not contain, such as the gitignored `output/`.
 
-`make check-generated` rebuilds in a temporary directory and compares bytes. CI
+`make check-generated` renders every generated file and compares bytes. It also
+checks `demo/catalog.js` and the example data against the protocol contract. CI
 never runs `make build`, so a job can fail on drift but can never rewrite a
 tracked artifact.
+
+The comparison is byte for byte, so it depends on how `xmllint` writes XML. CI uses
+the libxml2 of `ubuntu-24.04` (2.9.14).
+libxml2 2.14 changed attribute escaping; with a newer version, `check-generated`
+can report drift although no source changed.
 
 ## Firmware
 
@@ -73,14 +82,14 @@ firmware review, hardware or electrical testing, or content-provenance review.
 
 ## Preview deployment
 
-`.github/workflows/pages.yml` publishes the static preview in `demo/` to GitHub
+`.github/workflows/pages.yml` publishes the experiment finder in `demo/` to GitHub
 Pages. It runs only when manually dispatched on the repository's default
-branch. Pushes and pull requests do not publish the preview.
+branch. Pushes and pull requests do not publish the page.
 
 This workflow needs a one-time repository setup: under **Settings → Pages**, set
-**Source** to **GitHub Actions**. Once that is done, the preview is served at
+**Source** to **GitHub Actions**. Once that is done, the page is served at
 `https://<owner>.github.io/curious-signals-phyphox/`. The job uploads the `demo/`
-directory as a Pages artifact, so the published site contains only the preview
+directory as a Pages artifact, so the published site contains only the page
 and nothing else from the repository.
 
 ## Releases
@@ -91,10 +100,13 @@ exact tag and refuses tags whose commit is not on the default branch. It
 reruns `make validate` and
 `make check-generated`, then publishes a GitHub release for that tag with the
 `make bundle` ZIP of the seven core experiments, a ZIP of the astronomy
-collection, a ZIP of the twenty-eight drafts, and every core, astronomy and
-draft `.phyphox` file as a separate asset; it fails if two of those files share
-a name. Only this job gets
-`contents: write`.
+collection with its single-source variants, a ZIP of the twenty-eight drafts,
+every core, astronomy, variant and draft `.phyphox` file as a separate asset,
+and both licence texts; it fails if two experiment files share a name. The three
+ZIPs are reproducible and carry `LICENSE` and `COPYING.LESSER`; the core ZIP adds
+`ATTRIBUTION.md`. The `build` job runs the tagged code with a read-only token;
+only the `publish` job, which downloads the packaged files and runs no
+repository code, gets `contents: write`.
 
 To cut a release from a commit that is already on `main`:
 

@@ -6,6 +6,8 @@
 #include <Arduino_HTS221.h>
 #include <Arduino_LPS22HB.h>
 #include <Arduino_LSM9DS1.h>
+#include <Wire.h>
+#include <mbed.h>
 
 namespace {
 
@@ -60,8 +62,22 @@ bool htsOk = false;
 bool baroOk = false;
 bool apdsOk = false;
 
+// ArduinoBLE can wait forever inside sendAclPkt() after a lost link (ArduinoBLE
+// issue 45). loop() clears this counter; if it stalls, the board restarts.
+constexpr uint32_t kStallLimitSeconds = 10;
+volatile uint32_t stalledSeconds = 0;
+mbed::Ticker stallTicker;
+
+void countStalledSecond() {
+  stalledSeconds = stalledSeconds + 1;
+  if (stalledSeconds >= kStallLimitSeconds) {
+    NVIC_SystemReset();
+  }
+}
+
 uint32_t startMs = 0;
 uint32_t lastSendMs = 0;
+uint32_t lastHtsReadMs = 0;
 
 Mode mode = Mode::kAcceleration;
 
@@ -125,8 +141,16 @@ void setChannelsFromXYZ(float x, float y, float z, float& ch2, float& ch3, float
   ch5 = sqrtf(x * x + y * y + z * z);
 }
 
+// The sensor libraries report a failed I2C read as data (or, for pressure, never
+// return). Check that the sensor acknowledges its address first.
+bool sensorResponds(uint8_t address, uint8_t idRegister) {
+  Wire1.beginTransmission(address);
+  Wire1.write(idRegister);
+  return Wire1.endTransmission() == 0;
+}
+
 void readAcceleration(float& ch2, float& ch3, float& ch4, float& ch5) {
-  if (!imuOk || !IMU.accelerationAvailable()) {
+  if (!imuOk || !sensorResponds(0x6B, 0x0F) || !IMU.accelerationAvailable()) {
     return;
   }
   float x = 0, y = 0, z = 0;
@@ -135,7 +159,7 @@ void readAcceleration(float& ch2, float& ch3, float& ch4, float& ch5) {
 }
 
 void readGyroscope(float& ch2, float& ch3, float& ch4, float& ch5) {
-  if (!imuOk || !IMU.gyroscopeAvailable()) {
+  if (!imuOk || !sensorResponds(0x6B, 0x0F) || !IMU.gyroscopeAvailable()) {
     return;
   }
   float x = 0, y = 0, z = 0;
@@ -144,7 +168,7 @@ void readGyroscope(float& ch2, float& ch3, float& ch4, float& ch5) {
 }
 
 void readMagnetometer(float& ch2, float& ch3, float& ch4, float& ch5) {
-  if (!imuOk || !IMU.magneticFieldAvailable()) {
+  if (!imuOk || !sensorResponds(0x1E, 0x0F) || !IMU.magneticFieldAvailable()) {
     return;
   }
   float x = 0, y = 0, z = 0;
@@ -153,25 +177,34 @@ void readMagnetometer(float& ch2, float& ch3, float& ch4, float& ch5) {
 }
 
 void readPressure(float& ch2) {
-  if (baroOk) {
+  if (baroOk && sensorResponds(0x5C, 0x0F)) {
     // kPa (matches pressure_plot_v1-2.phyphox, which converts to hPa in analysis)
     ch2 = BARO.readPressure();
   }
 }
 
 void readTemperatureHumidity(float& ch2, float& ch3) {
-  if (htsOk) {
+  if (htsOk && sensorResponds(0x5F, 0x0F)) {
+    // The one-shot started by the last read leaves its result and ready flags
+    // behind. After a pause, read once and discard, or the first frame is old.
+    if (static_cast<uint32_t>(millis() - lastHtsReadMs) > 500) {
+      HTS.readTemperature();
+      HTS.readHumidity();
+    }
     ch2 = HTS.readTemperature();
     ch3 = HTS.readHumidity();
+    lastHtsReadMs = millis();
   }
 }
 
 void readLightRgb(float& ch2, float& ch3, float& ch4, float& ch5) {
-  if (!apdsOk || !APDS.colorAvailable()) {
+  if (!apdsOk || !sensorResponds(0x39, 0x92) || !APDS.colorAvailable()) {
     return;
   }
   int r = 0, g = 0, b = 0, c = 0;
-  APDS.readColor(r, g, b, c);
+  if (!APDS.readColor(r, g, b, c)) {
+    return;
+  }
   // readColor() switches the colour engine off. Re-arm it now so a fresh
   // integration (about 14 ms) is complete before the next 50 ms frame;
   // otherwise every second frame carries NaN.
@@ -280,6 +313,9 @@ void setup() {
     blinkBleFailurePattern();
   }
 
+  // A failed BLE.begin() clears the advertising flags; set them again.
+  BLEAdvertisingData advertisingData;
+  BLE.setAdvertisingData(advertisingData);
   BLE.setDeviceName("phyphox-sense");
   BLE.setLocalName("phyphox-sense");
 
@@ -291,6 +327,7 @@ void setup() {
 
   BLE.advertise();
   Serial.println("phyphox-sense: advertising");
+  stallTicker.attach(mbed::Callback<void()>(countStalledSecond), std::chrono::seconds(1));
 }
 
 void pollConfigCharacteristic() {
@@ -308,6 +345,7 @@ void pollConfigCharacteristic() {
 }
 
 void loop() {
+  stalledSeconds = 0;
   BLE.poll();
   pollConfigCharacteristic();
 
@@ -323,6 +361,7 @@ void loop() {
   printSensorStatus();
 
   while (central.connected()) {
+    stalledSeconds = 0;
     BLE.poll();
     pollConfigCharacteristic();
 

@@ -2,13 +2,15 @@
 
 > **This repository is archived.** It no longer accepts issues, pull requests or security reports, and no fixes will be released. You are welcome to fork it; see [ARCHIVE.md](ARCHIVE.md).
 
+The workflows below are kept for forks.
+
 Thanks for looking. This is a small set of teaching artifacts, so the most
 useful contributions tend to be corrections, clearer explanations, or a
 genuinely missing capability rather than broad rewrites.
 
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before you change a boundary
 between components. It explains why the firmware, the experiment files, the
-preview, and the tooling are kept apart, and which of them may depend on which.
+page, and the tooling are kept apart, and which of them may depend on which.
 
 ## Set up a working environment
 
@@ -43,7 +45,7 @@ shared fragments under `src/phyphox/includes/`, then rebuild and check parity:
 make build
 make check-generated
 make validate
-git diff -- src/phyphox experiments
+git diff -- src/phyphox experiments demo/catalog.js
 ```
 
 `make check-generated` has to pass once you are happy with the generated diff.
@@ -58,12 +60,21 @@ French translations. Preserve the activity's real input path — phone sensor,
 SensorTag, HID input, or Owon multimeter — and do not reroute it through
 `phyphox-sense`.
 
+`make build` derives the files in `experiments/astronomy/single-source/` from
+`albedo`, `missiontomars` and `transitmethode`, because phyphox records only when
+every declared Bluetooth device is connected. Edit the maintained file and
+rebuild; never edit the derived ones.
+
 `owon_digital_multimeter-debug.phyphox` is an intentional integration helper.
 Its name does not make it disposable build output.
 
 ```sh
+make build
 make validate
 ```
+
+A new experiment, or a changed title or description, also needs `make build` for
+the page catalogue. Topic and equipment tags are in `scripts/catalog_meta.json`.
 
 If you change an activity's input path, model, or scope limit, update its note
 in [docs/ASTRONOMY_EXPERIMENTS_COMPANION.md](docs/ASTRONOMY_EXPERIMENTS_COMPANION.md)
@@ -76,6 +87,7 @@ promotion. These files do not pass through the core generator.
 
 ```sh
 make check-drafts
+make build   # after changing a title or description: updates demo/catalog.js
 ```
 
 The checks evaluate actual XML, including repeated processing, missing inputs,
@@ -92,7 +104,7 @@ still required.
 `protocol/contract.json` owns the shared device name, UUIDs, frame layout,
 timing, mode numbers, channel meanings, and filenames. When you change a fact
 there, update every concrete implementation that depends on it, including the
-preview example data. The sketch keeps its own literals so it stays a single file,
+page example data. The sketch keeps its own literals so it stays a single file,
 so keep them consistent with the contract by hand.
 
 ```sh

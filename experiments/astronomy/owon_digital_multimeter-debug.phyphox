@@ -1,8 +1,10 @@
-<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0, see the repository LICENSE. -->
+<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.7" locale="en">
     <title>Digital Multimeter</title>
     <category>Owon</category>
     <description>Debug utility for reading out Owon digital multimeters via phyphox. This file is an instrument helper and not an astronomy teaching experiment.</description>
+    <icon format="base64">iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAABmJLR0QA/wD/AP+gvaeTAAAPeUlEQVR4nO3de8xkdX3H8c9XXBYCwirIJdxSa9lYuggKLV4Q4R8bBIqKlDQVLDE0FmilTRPUP7goBQrVUBBLm5heYsA2RA0UWmhYFPDSBCnatHGtUnApiLDssuwue3n23T/OLO7z7LNnvmfmnDnnzHxeyZOQ5cz8PvM7852Zc36/8zuSmZmZmZmZmZmZmfVYtB2gTsBSSe+QdKqkYyUtl3SIpH0lLWkx2jTaImmDpGckrZL0uKSVkr4TEZvbDFanqSgQ4O2SLpJ0rqRlLceZdS9K+idJt0XE99oOM65eFwhwvKRrJb2v7Sy2qHslfSoi/qPtIKPqZYEAe6sojEsk7dFyHCu3TdLNki6PiC1th6mqdwUCLFfxFb6i7SxWycOSPhQRz7UdpIpeFQhwoqR7JB3YdhYbyWpJZ0fEo20HyepNgQAnSbpfxRkp66/1kk6OiMfbDpLRiwIBjpb0LUkHtJ3FavGkpBMj4udtBxnmNW0HGAbYS9JX5OKYJkdJ+upg3KrTOl8gkq6TdFzbIax275J0Zdsheg04HthGdc8DNwOnA4cDHkWvGfDaQd++H7hl0OdVbQKObPu19BZwb8UO3wB8Etin7eyzBtgH+DSwseI++9u2s/cS8LaKHf1j4Ji2c8864O3A6gr7bQ7wmFZVwG0VOvl/gEPbzmwF4LCKRfLFtjP3CrAUeDHZuRvwN0fnACdQHGNkvADs2Xbm3gDeW+HT55Nt57XFAddW2I/vaTvvYrp6mvfU5HbPS7qpySA2lutVTH/PyO7ziepqgbw1ud0dEbGx0SQ2sohYK+n25ObZfT5RXS2Qo5Pb3dtoCqtDdh9l9/lEdbVADkpu14sJbzMuu48ObjTFiDo5WRHYLClzVmPPiNjadB4bHcV8q1cSm26OiL2azlNVVwuEzHYR0cn8Nl+f92dXf2KZdcJr2w4wadlPM1tcFz/lm+RvELMSLhCzEi4QsxIuELMSLhCzEi4QsxIuELMSMzcOMsysnedfyONE8/kbxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshAvErIQLxKyEC8SshFd3X8Crm9vO/A1iVsIFYlbCBWJWwgViVsIFYlbCBWJWwgViVmLmxkFm/S62Vo2/QcxKuEDMSrhAzEq4QMxKuEDMSrhAzEq4QMxKuEDMSrhAzEq4QMxKuEDMSrhAzEq4QMxKuEDMSszcdPeuAJZIepOkoyUdKGmfwZ8kbRj8PS9plaSfRMTWNnLOOhfIhAAHSzp18HeypDdLWpJ8+FbgR5IekrRS0sqIeK6RoNZ9JLWdcxhgb+DDwF3A1uzrSpgDHgYuAl7X9uscZlr2Z2f0vUOBQ4EbgJeqvvNH8BLw58Ahbb/u3cm+kLZz9kZfOxRYBtwEbKr8Nh/fRuDzwLK2+2Gh7AtoO2dv9LFDKX5KPVv9fV27Z4Hzgc5ce58N3nbOxXSmE3eW7awuLMAAHCjp7ySd3naWBe6W9NGIeKHtIH3anwt5HGQMwLslPabuFYcknSHpMeCdbQfpMxfIiIAPSLpf0uFtZylxhKSVwHltB+krj4OMALhE0k0a/wPmRRUDgaskrVMxOCgVA4bLVAwiHj3471HtKenLwIERccsYz2Nd0eWDOuCSbL5FzAH3ARcDv5psL4BjgEuBfxs8x6gubrp/dvMaUtrI1ktd7VDgPEZ7g64BrgbG/jkGHAF8BnhxhBxzwLl19EXFzCmTztVbXexQ4N3A5opvyE3AVcB+DeTZD/gssK1ipleAd9SdZ0jWlElmyvJBegLFqdzbVfyez/qmpBURcUVEvFR3psFzzknao+JDl0q6A3hD3ZlsQrr0iUNxDPDPFT6htwPXAI2eAKGYhzWOrzeZb0HWlEnl6b0udShwQYU33TbgwglkOpN6Jj/+TtNZB3lTJpFlKnSlQ4HXAz9LxtkCnDmBTCcBG7J9NMT/AftPIHNK0zmmRlc6lGLiYcZ24CMTyHMM8EK2f5L+YgK5U5rOMTW60KEUU9azs3KvaTLLIM9hwJPZvqE4W5WxkeJiriazpzSZYVQ+i7V7fyxpr8R2D0m6oskgFD+D7pF0ZPIhr0j6TUnfSmy7t6TLRoxmbWj7Ewd4HbA+EWET8CtN5Rhk2Rt4KNsnFCcKPjR47HJy3yQvAfsMyzLGa0hpqv2p03aHAh9NRriqqQyDHHsAd2b7Y+DSBc9xTfJxjR1DZYM31f7UabtDgQcSza+l4TNAwM3Zvhi4cpHn2I/ctJR/bfB1pDTV/tRps0OBQ8jNt7q6ifZ3ynFVth8G/rrkuT6bePw2ihkDTbyWlCbankptdijFhMRh5oAjmmh/kKHqKPldlIzcA0eSK/pzGno9KU20PS6fxdrVqYltHoiInzbROMVg4xcqPOS7ks6LiG272yAinlIxN2yYzGufKS6QXZ2c2KaReUzASZLuUP5Ctv+SdHpEbBi6pfS1xDanJNu1NrX1lQwsoZgyMkzqYqeKbVcdJV8NHFXh+Y9NPOdmGphkmX1BdbdbB3+DzPfLGr4c6FpJ/11no8BhKgYCs1PQ10l6f0Q8WaGZHwweV2ZPFesF24ALZL6jE9v8MCJq+7RjtFHyMyPi8SrtDDKvSmya6YOZ4QKZL/MJ/qOa29wm6enktnOSfjciHhqxrUz2A0Z87qnkApkvsxD0mjobHBxgnyXpS4nNL4uIO8do7sXENvuO8fxTxwUyX6ZAXq670cEp2o9Jur5ks6si4uYxm8pc+lv79fN95gLpiIggIi6X9AlJ2xf877+JiCsnn8pcIPOtT2zT6E+QiLhJ0vmStgz+6W5Jf1DT02e+HWpfYKLPvLLifJkCaXw1kIj4MvBzFdeknFs2Sl5RJnumD2aGC2S+zErojV7/sUNE3Cfpvpqf9s2JbVpfDb5L/BNrvsw4wXI6dO+NrEHm5YlNM30wM1wg8/1E0rC7yS6TVPtUkwlYoeHHIFskPTGBLL3hAtnJ4FbLmcG0Ps56PS2xzaoaj3emggtkV5lR6t9qPEX9zk5s843GU/SMC2RXKxPbnEaDF0zVDThSuWn8mdc+U1wgu3pQuw7ULfQaSRc1H6U2v6/h+3pO/gbph7avH6C4Uc0wa+ngLZcXAvYnt2jDvzSYodX9OQ5/gyzu7xPb7C/pT5oOUoPLlbuF2z80HcRq0vYnDrAvxWJqw7wCdPb6CeAt5G76sw4vHLcof4MsIiJelvRXiU2XSvoSDd8LZBTAEhVT6DM3/bk1eV27dUEXPnEo1sfamIxybZNZRgHckMy+ATio4Syt78+p0pUOBT6fjLIduKDpPFnA7w0yZdwwgTyd2J9ToysdCiwDnk3G2Qq0PoAInE3+7lNP08ANRhfJ1In9OTW61KHAR7J5KJbv/Ngkcu0m6/nkli3a4bwJ5erM/pwKXepQipt43l3hTbcduJ4JHrhTrOd1A/mfVQCZheTqyteZ/TkVutahwAHAUxXefACPAJnp5eNmewvw7YrZ/hd4fdPZdsqYMqk8vdfFDgXeSW5MYWebKe7PUfttEiiOj64bIdMm4DfqzjMka8okM/VaVzsUOJfcKukLraW4BUF2cbiyDEcBf0YxuFfVq3efmqRsuEnn6q0udyhw8QhvzB3mgJXAHwErSFyZSHEMdCzwCeAbVDvOWOjjk+ijRV5DShvZhunkpaPZzoqIVvIDF0v6S40/E2GdiktcV6lY83fHmlv7qpg/tVzFUqDjnoqdk3RpRHxxzOcZSdf3Z5nOBZL60aHA2ZJuV+5OuG3aLOn8iPjHtgL0YX/ujudijSgivqbiMtan2s5S4klJp7RZHH3nAhlDRHxb0vGS7mo7yyK+Lun4iPhu20H6zAUypohYExFnqViAenXbeSQ9I+kCSR+IiMxi1dY3fT3rQXH13ufIzwKu0wbgRiYwt6qq7AtoO2dv9L1DgYMpBvEyF12Nax1wLQ1PWR9H9oW0nbM3pqVDgb2AD1Pcpjk7wzZjDniY4nbRmVs2tKrP+7Nzp9Wkfp8W3B3gjZLeq2LRufeoGN8Ydj/EHbaoGCv5poqleR6MiOcbiNmIPu/PzgWS+t2hWRSzfX9JxWDgASoGB3fcWuHlwd8Lkn4o6Yk+r3jY5/3ZuUBSvzvUdtXn/enTvGYlXCBmJVwgZiVcIGYlXCBmJVwgZiVcIGYlXCALAAdRXD/+GPDy4O97wGdoYL7TtLdnDWhr7g7FvKmyCYYvAee4vcrttrI/p1YbHTp482QWRNhex5to2ttb0HZKnW1OtUl3KMXPjipT09dRTD50e7n2U+pqr04+Bin8oaQq08b3k3Sp25t+LpDCGRN6zKy0NzU6N3tSmvzsT2C9fjHVPGt9RIx0eeu0t7dI+57NW7MtmY2AzO3FUk81ocfMSnu/eBJYmtx0cx3t1a2rBbI+uV1d5+1/PKHHzEp7Ozs4uV12n09UVwvkueR2b62pvbtHeMw4a2FNe3s7Oy653c9qam/6AV9Nnhm8pab2qp4GXQsc6PZSbd+abPPOOtqrW1e/QR5PbnceNdzfOyKek3Shcr+7kXThOIsmTHt7rz5RseJK9jZv3x+3vZkBnFLh0+7TNbZ7DuX33VgLfNDtpdu7osJ+PLmudqcesBRYk+zYjcAJNbb9RuBq4FFg/eDvUeAqavrZMQvtASdS3M0q43kguwSSSRJwW7JzAX4KHNZ2ZisAhwOrK+y/W9vO3DvA2yp0MIMdUts3iY2G4pvj6Qr7bTuQPdNlOwPuqVgkmyjWqa39pplWDtiX4pgj+7Nqhy7eOqIfgOMYbU3bNcAXgDOBI6lvxN0GgD0HfXsGxanc7DHjzrYAv9b2aynTubkvCwGfk3RZ2zmsETdGxJ+2HaJMHwpkiaT7JZ3Sdhar1SOSTouI1Ly7tnS+QCQJOEDSv0t6U9tZrBZPSvr1wQBmp3V1JH2eiHhB0gfV0QltVsl6SWf1oTiknhSIJEXE45LeJemJtrPYyFZLOjUiejOtpDcFIkkR8QNJJ0p6sOUoVt0jkk6IiEfbDlJFrwpEevXn1vskXSfplZbj2HDbJN2o4oC8d1Pae3GQvjvAEZKulnS+eljsUw4V16F8KiL+s+0wo+p1gewArJD0cUm/LekNLceZdWskfUXSbYPjxl6bigLZYTBifpKk0yStUHGjzENVLHnj0fR6bVFxRuoZFTcY/b6kByR9JyK2thnMzMzMzMzMzMzMzGzg/wFZ3DpKwZAV7gAAAABJRU5ErkJggg==</icon>
+    <color>2b50a8</color>
     <translations>
   <translation locale="de">
     <title>Digitalmultimeter</title>
@@ -13,31 +15,21 @@
     <string original="Raw Data">Rohdaten</string>
     <string original="Time (s)">Zeit (s)</string>
     <string original="Setup">Aufbau</string>
-    <string original="Calibration">Kalibrierung</string>
-    <string original="Full-record contrast">Kontrast der gesamten Messung</string>
-    <string original="Use entered means (0 or 1)">Eingegebene Mittelwerte nutzen (0 oder 1)</string>
-    <string original="Dark/background mean">Dunkel-/Hintergrundmittelwert</string>
-    <string original="Reference mean">Referenzmittelwert</string>
-    <string original="Sample mean">Probenmittelwert</string>
-    <string original="Relative reflectance">Relativer Reflexionsfaktor</string>
-    <string original="Signal source (1 phone, 2 SensorTag, 3 Owon)">Signalquelle (1 Telefon, 2 SensorTag, 3 Owon)</string>
     <string original="Owon model (1 B35T, 2 W18B)">Owon-Modell (1 B35T, 2 W18B)</string>
-    <string original="Baseline mean">Basislinienmittelwert</string>
-    <string original="Transit plateau mean">Mittelwert des Transitplateaus</string>
-    <string original="Distance ratio dp/ds">Abstandsverhältnis dp/ds</string>
-    <string original="Local transit depth">Lokale Transittiefe</string>
-    <string original="Complete events">Vollständige Ereignisse</string>
-    <string original="Mean threshold duration">Mittlere Schwellwertdauer</string>
-    <string original="Mean onset period">Mittlere Eintrittsperiode</string>
-    <string original="Lower normalized threshold">Untere normierte Schwelle</string>
-    <string original="Upper normalized threshold">Obere normierte Schwelle</string>
-    <string original="Normalized signal">Normiertes Signal</string>
-    <string original="Detector die temperature">Sensortemperatur</string>
-    <string original="Distance origin">Abstandsursprung</string>
-    <string original="Distance scale">Abstandsskala</string>
-    <string original="Calibrated distance">Kalibrierter Abstand</string>
     <string original="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter.">Vor der Auswertung das tatsächliche Multimetermodell wählen. Unbekannte B35T-Dezimal- oder Einheitencodes erzeugen Lücken. Die vorläufige W18B-Dekodierung muss am Gerät mit bekannten positiven und negativen Werten geprüft werden.</string>
     <string original="Keep the meter mode fixed throughout one run and verify the indicated base unit against the display. Record a stable reference, zero and a reversed polarity where appropriate. Exported raw fields preserve the decoder evidence. Receive timestamps measure packet arrival, not the meter conversion instant.">Den Messmodus während eines Laufs beibehalten und die Basiseinheit am Display prüfen. Eine stabile Referenz, Nullpunkt und gegebenenfalls umgekehrte Polarität messen. Exportierte Rohfelder bewahren die Dekodiergrundlage. Zeitstempel kennzeichnen die Paketankunft, nicht den Wandlungszeitpunkt.</string>
+    <string original="Decoder fields">Dekodierfelder</string>
+    <string original="Meter model">Multimetermodell</string>
+    <string original="B35T numeric field">B35T-Zahlenfeld</string>
+    <string original="B35T decimal code (ASCII)">B35T-Dezimalcode (ASCII)</string>
+    <string original="B35T unit code">B35T-Einheitencode</string>
+    <string original="B35T byte 0">B35T-Byte 0</string>
+    <string original="B35T byte 1">B35T-Byte 1</string>
+    <string original="B35T byte 2">B35T-Byte 2</string>
+    <string original="B35T byte 3">B35T-Byte 3</string>
+    <string original="B35T byte 4">B35T-Byte 4</string>
+    <string original="W18B word">W18B-Wort</string>
+    <string original="W18B bitmask">W18B-Bitmaske</string>
   </translation>
   <translation locale="fr">
     <title>Multimètre numérique</title>
@@ -48,37 +40,32 @@
     <string original="Raw Data">Données brutes</string>
     <string original="Time (s)">Temps (s)</string>
     <string original="Setup">Montage</string>
-    <string original="Calibration">Étalonnage</string>
-    <string original="Full-record contrast">Contraste sur tout le relevé</string>
-    <string original="Use entered means (0 or 1)">Utiliser les moyennes saisies (0 ou 1)</string>
-    <string original="Dark/background mean">Moyenne sombre/fond</string>
-    <string original="Reference mean">Moyenne de référence</string>
-    <string original="Sample mean">Moyenne de l’échantillon</string>
-    <string original="Relative reflectance">Réflectance relative</string>
-    <string original="Signal source (1 phone, 2 SensorTag, 3 Owon)">Source (1 téléphone, 2 SensorTag, 3 Owon)</string>
     <string original="Owon model (1 B35T, 2 W18B)">Modèle Owon (1 B35T, 2 W18B)</string>
-    <string original="Baseline mean">Moyenne hors transit</string>
-    <string original="Transit plateau mean">Moyenne du plateau du transit</string>
-    <string original="Distance ratio dp/ds">Rapport des distances dp/ds</string>
-    <string original="Local transit depth">Profondeur locale du transit</string>
-    <string original="Complete events">Événements complets</string>
-    <string original="Mean threshold duration">Durée moyenne entre seuils</string>
-    <string original="Mean onset period">Période moyenne des débuts</string>
-    <string original="Lower normalized threshold">Seuil normalisé inférieur</string>
-    <string original="Upper normalized threshold">Seuil normalisé supérieur</string>
-    <string original="Normalized signal">Signal normalisé</string>
-    <string original="Detector die temperature">Température de la puce du détecteur</string>
-    <string original="Distance origin">Origine de la distance</string>
-    <string original="Distance scale">Échelle de distance</string>
-    <string original="Calibrated distance">Distance étalonnée</string>
     <string original="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter.">Choisir le modèle réel avant toute interprétation. Les codes décimaux ou d’unité B35T inconnus donnent des lacunes. Le décodage W18B est provisoire et exige des essais avec des valeurs positives et négatives connues sur l’appareil réel.</string>
     <string original="Keep the meter mode fixed throughout one run and verify the indicated base unit against the display. Record a stable reference, zero and a reversed polarity where appropriate. Exported raw fields preserve the decoder evidence. Receive timestamps measure packet arrival, not the meter conversion instant.">Conserver le mode pendant une mesure et vérifier l’unité de base sur l’afficheur. Mesurer une référence stable, le zéro et, si approprié, la polarité inversée. Les champs bruts exportés conservent les éléments du décodage. Les horodatages indiquent la réception, pas l’instant de conversion.</string>
+    <string original="Decoder fields">Champs du décodeur</string>
+    <string original="Meter model">Modèle du multimètre</string>
+    <string original="B35T numeric field">Champ numérique B35T</string>
+    <string original="B35T decimal code (ASCII)">Code décimal B35T (ASCII)</string>
+    <string original="B35T unit code">Code d'unité B35T</string>
+    <string original="B35T byte 0">Octet B35T 0</string>
+    <string original="B35T byte 1">Octet B35T 1</string>
+    <string original="B35T byte 2">Octet B35T 2</string>
+    <string original="B35T byte 3">Octet B35T 3</string>
+    <string original="B35T byte 4">Octet B35T 4</string>
+    <string original="W18B word">Mot W18B</string>
+    <string original="W18B bitmask">Masque de bits W18B</string>
   </translation>
 </translations>
 
     <data-containers>
   <container size="0">tin</container>
   <container size="0">str</container>
+  <container size="0">b35_c0</container>
+  <container size="0">b35_c1</container>
+  <container size="0">b35_c2</container>
+  <container size="0">b35_c3</container>
+  <container size="0">b35_c4</container>
   <container size="0">dec</container>
   <container size="0">unit</container>
   <container size="0">18value</container>
@@ -98,8 +85,12 @@
 </data-containers>
     <input>
   <bluetooth name="BDM" mode="notification">
-    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="string" length="5">str</output>
-    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="string" offset="6" length="1">dec</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="0" length="1">b35_c0</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="1" length="1">b35_c1</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="2" length="1">b35_c2</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="3" length="1">b35_c3</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="4" length="1">b35_c4</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="6" length="1">dec</output>
     <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="9" length="1">unit</output>
     <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt16LittleEndian" offset="4" length="2">18value</output>
     <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="0" length="1">18bitmask</output>
@@ -107,11 +98,19 @@
   </bluetooth>
 </input>
     <analysis sleep="0.05">
-  <formula formula="((1-sign(abs([1_]-0)))*1+(1-sign(abs([1_]-1)))*0.001+(1-sign(abs([1_]-2)))*0.01+(1-sign(abs([1_]-4)))*0.1)/((1-sign(abs([1_]-0)))+(1-sign(abs([1_]-1)))+(1-sign(abs([1_]-2)))+(1-sign(abs([1_]-4))))">
+  <formula formula="(44-[1_])*(1000*([2_]-48)+100*([3_]-48)+10*([4_]-48)+([5_]-48))*((1+sign([2_]-47.5))*(1+sign(57.5-[2_]))*(1+sign([3_]-47.5))*(1+sign(57.5-[3_]))*(1+sign([4_]-47.5))*(1+sign(57.5-[4_]))*(1+sign([5_]-47.5))*(1+sign(57.5-[5_])))/((1+sign([2_]-47.5))*(1+sign(57.5-[2_]))*(1+sign([3_]-47.5))*(1+sign(57.5-[3_]))*(1+sign([4_]-47.5))*(1+sign(57.5-[4_]))*(1+sign([5_]-47.5))*(1+sign(57.5-[5_])))">
+    <input clear="false" type="buffer">b35_c0</input>
+    <input clear="false" type="buffer">b35_c1</input>
+    <input clear="false" type="buffer">b35_c2</input>
+    <input clear="false" type="buffer">b35_c3</input>
+    <input clear="false" type="buffer">b35_c4</input>
+    <output clear="true">str</output>
+  </formula>
+  <formula formula="((1-sign(abs([1_]-48)))*1+(1-sign(abs([1_]-49)))*0.001+(1-sign(abs([1_]-50)))*0.01+(1-sign(abs([1_]-52)))*0.1)/((1-sign(abs([1_]-48)))+(1-sign(abs([1_]-49)))+(1-sign(abs([1_]-50)))+(1-sign(abs([1_]-52))))">
     <input clear="false" type="buffer">dec</input>
     <output clear="true">decfac</output>
   </formula>
-  <formula formula="((1-sign(abs([1_]-0)))*1+(1-sign(abs([1_]-16)))*1000000.0+(1-sign(abs([1_]-32)))*1000.0+(1-sign(abs([1_]-64)))*0.001+(1-sign(abs([1_]-128)))*1e-06)/((1-sign(abs([1_]-0)))+(1-sign(abs([1_]-16)))+(1-sign(abs([1_]-32)))+(1-sign(abs([1_]-64)))+(1-sign(abs([1_]-128))))">
+  <formula formula="((1-sign(abs(floor([1_]/16)-0)))*1+(1-sign(abs(floor([1_]/16)-1)))*1000000.0+(1-sign(abs(floor([1_]/16)-2)))*1000.0+(1-sign(abs(floor([1_]/16)-4)))*0.001+(1-sign(abs(floor([1_]/16)-8)))*1e-06)/((1-sign(abs(floor([1_]/16)-0)))+(1-sign(abs(floor([1_]/16)-1)))+(1-sign(abs(floor([1_]/16)-2)))+(1-sign(abs(floor([1_]/16)-4)))+(1-sign(abs(floor([1_]/16)-8))))">
     <input clear="false" type="buffer">unit</input>
     <output clear="true">unitfac</output>
   </formula>
@@ -125,7 +124,7 @@
     <input clear="false" type="buffer">18value</input>
     <output clear="true">18signedvalue</output>
   </formula>
-  <formula formula="10^(-([1_]%4))">
+  <formula formula="10^(-([1_]%8))*(1+sign(5.5-[1_]%8))/(1+sign(5.5-[1_]%8))">
     <input clear="false" type="buffer">18bitmask</input>
     <output clear="true">18decfac</output>
   </formula>
@@ -189,6 +188,7 @@
     <value label="18bitmask" precision="3">
       <input>18bitmask</input>
     </value>
+    <info label="Since the mode dial of the multimeter can be changed any time, we cannot show the correct units here. They always match the base units of the used mode (i.e. volt for voltage, not milli volts)." />
   </view>
   <view label="Setup">
     <info label="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter." />
@@ -204,8 +204,13 @@
     <data name="Time (s)">tin</data>
     <data name="Meter model">meter_model</data>
     <data name="B35T numeric field">str</data>
-    <data name="B35T decimal code">dec</data>
+    <data name="B35T decimal code (ASCII)">dec</data>
     <data name="B35T unit code">unit</data>
+    <data name="B35T byte 0">b35_c0</data>
+    <data name="B35T byte 1">b35_c1</data>
+    <data name="B35T byte 2">b35_c2</data>
+    <data name="B35T byte 3">b35_c3</data>
+    <data name="B35T byte 4">b35_c4</data>
     <data name="W18B word">18value</data>
     <data name="W18B bitmask">18bitmask</data>
   </set>

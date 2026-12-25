@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -10,6 +11,26 @@ from defusedxml import ElementTree as ET
 from defusedxml.common import DefusedXmlException
 
 from .protocol import Protocol
+
+TRANSLATED_ATTRIBUTES = tuple("label labelX labelY labelZ unit unitX unitY unitZ".split())
+# Tab names, the link to phyphox.org and the Owon decoder fields stay as they are.
+UNTRANSLATED_LABELS = {"Graph", "Multi", "Find more", "str", "dec", "unit", "18value", "18bitmask"}
+# Units accepted in export headings; other parentheses there are remarks, not units.
+HEADING_UNITS = set(
+    "s ms min h Pa hPa kPa °C K lx cm m mm % g m/s² rad/s °/s deg/s µT mT V mV A mA ° dB counts "
+    "a.u. arb. W/m² 1/m²".split()
+)
+SENSORTAG_UUID = "{}-0451-4000-B000-000000000000"
+# Characteristic, conversion, offset, length of each TI SensorTag (CC2650) data field.
+SENSORTAG_FIELDS = {
+    ("F000AA01", "int16LittleEndian", "0", "2"),
+    ("F000AA01", "int16LittleEndian", "2", "2"),
+    ("F000AA21", "uInt16LittleEndian", "0", "2"),
+    ("F000AA21", "uInt16LittleEndian", "2", "2"),
+    ("F000AA41", "int24LittleEndian", "0", "3"),
+    ("F000AA41", "uInt24LittleEndian", "3", "3"),
+    ("F000AA71", "uInt16LittleEndian", "0", "2"),
+}
 
 
 def _local_name(tag: str) -> str:
@@ -72,6 +93,7 @@ def _references(root: ET.Element) -> Iterator[str]:
         ("views", {"input", "output"}),
         ("analysis", {"input", "output"}),
         ("export", {"data"}),
+        ("output", {"input"}),
     )
     for parent_name, tags in sections:
         parent = _child(root, parent_name)
@@ -85,6 +107,145 @@ def _references(root: ET.Element) -> Iterator[str]:
                     yield target
 
 
+def _empty_reference_errors(path: str, root: ET.Element) -> list[str]:
+    errors: list[str] = []
+    for section in ("input", "analysis", "views", "export", "output"):
+        parent = _child(root, section)
+        for element in parent.iter() if parent is not None else ():
+            if (
+                element is not parent
+                and _local_name(element.tag) in {"input", "output", "data"}
+                and len(element) == 0
+                and element.get("type", "buffer") == "buffer"
+                and _text(element) is None
+            ):
+                errors.append(f"{path}: empty buffer reference in <{section}>")
+    return errors
+
+
+def _shown_units(root: ET.Element) -> Iterator[tuple[str | None, str | None]]:
+    """Yield (buffer, unit) from graph axes, unscaled values and export headings."""
+
+    for graph in root.findall("./views/view/graph"):
+        for item in graph.findall("input"):
+            attribute = {"x": "unitX", "y": "unitY"}.get(item.get("axis", ""))
+            if attribute:
+                yield _text(item), graph.get(attribute)
+    for value in root.findall("./views/view/value"):
+        if value.get("factor", "1") in {"1", "1.0"}:
+            yield _text(value.find("input")), value.get("unit")
+    units = HEADING_UNITS | {
+        element.get(name) for element in root.iter() for name in ("unit", "unitX", "unitY")
+    }
+    for data in root.findall("./export/set/data"):
+        heading = data.get("name", "")
+        # ln(x) is a function of the value, not its unit.
+        match = None if heading.startswith("ln(") else re.search(r"\(([^()]*)\)\s*$", heading)
+        if match and match[1] in units:
+            yield _text(data), match[1]
+
+
+def _unit_errors(path: str, root: ET.Element) -> list[str]:
+    units: dict[str, set[str]] = {}
+    for buffer, unit in _shown_units(root):
+        if buffer and unit:
+            units.setdefault(buffer, set()).add(unit)
+    errors = [
+        f"{path}: buffer {buffer} is shown with different units {sorted(found)}"
+        for buffer, found in units.items()
+        if len(found) > 1
+    ]
+    for dataset in root.findall("./export/set"):
+        buffers = [_text(column) for column in dataset.findall("data")]
+        if len(set(buffers)) != len(buffers):
+            errors.append(f"{path}: export {dataset.get('name')!r} lists a buffer twice")
+    return errors
+
+
+def _view_elements(root: ET.Element) -> Iterator[ET.Element]:
+    for view in root.findall("./views/view"):
+        yield from view.iter()
+
+
+def translatable_originals(root: ET.Element) -> set[str]:
+    """Return every string a translation's ``original`` can match."""
+
+    shown = {
+        element.get(attribute)
+        for element in _view_elements(root)
+        for attribute in TRANSLATED_ATTRIBUTES
+    }
+    named = {element.get("name") for element in root.iter()}
+    return (shown | named) - {None}
+
+
+def _translation_errors(path: str, root: ET.Element) -> list[str]:
+    labels = {element.get("label") for element in _view_elements(root)} - {None, ""}
+    known = translatable_originals(root)
+    errors: list[str] = []
+    for translation in root.findall("./translations/translation"):
+        locale = translation.get("locale")
+        originals = {string.get("original") for string in translation.findall("string")}
+        if missing := labels - originals - UNTRANSLATED_LABELS:
+            errors.append(f"{path}: {locale} lacks translations for {sorted(missing)}")
+        if unused := originals - known:
+            errors.append(f"{path}: {locale} translates unknown strings {sorted(map(str, unused))}")
+    return errors
+
+
+def _sensortag_errors(path: str, root: ET.Element) -> list[str]:
+    # The CC2541 SensorTag and PocketLab drafts use other packet layouts.
+    if Path(path).name.startswith(("cc2541", "pocketlab")):
+        return []
+    errors: list[str] = []
+    for source in root.findall("./input/bluetooth"):
+        outputs = source.findall("output")
+        if source.get("name") != "SensorTag" and not any(
+            output.get("char", "").upper().startswith("F000AA") for output in outputs
+        ):
+            continue
+        if source.get("name") != "SensorTag":
+            errors.append(f"{path}: SensorTag source is named {source.get('name')!r}")
+        configs = {
+            (c.get("char", "").upper(), c.get("conversion"), _text(c))
+            for c in source.findall("config")
+        }
+        reads = []
+        for output in outputs:
+            uuid = output.get("char", "").upper()
+            char = uuid[:8]
+            if uuid != SENSORTAG_UUID.format(char):
+                errors.append(f"{path}: {uuid} is not a SensorTag characteristic")
+            # The enable characteristic of service F000AAx0 is F000AAx2.
+            if (SENSORTAG_UUID.format(char[:-1] + "2"), "hexadecimal", "01") not in configs:
+                errors.append(f"{path}: SensorTag service of {char} is not enabled")
+            if output.get("extra") == "time":
+                continue
+            offset, length = output.get("offset", "0"), output.get("length", "0")
+            reads.append((char, offset))
+            if (char, output.get("conversion"), offset, length) not in SENSORTAG_FIELDS:
+                errors.append(
+                    f"{path}: packet field of {_text(output)} is not listed in SENSORTAG_FIELDS"
+                )
+        if len(set(reads)) != len(reads):
+            errors.append(f"{path}: two SensorTag outputs read the same bytes")
+    return errors
+
+
+def _clock_errors(path: str, root: ET.Element) -> list[str]:
+    errors: list[str] = []
+    for source in root.findall("./input/bluetooth"):
+        clocks = [
+            output.get("char", "").lower()
+            for output in source.findall("output")
+            if output.get("extra") == "time"
+        ]
+        if len(clocks) != len(set(clocks)):
+            # The Android app refuses to load such a file.
+            errors.append(f'{path}: extra="time" is allowed only once per characteristic')
+    return errors
+
+
 def _data_errors(path: str, root: ET.Element) -> list[str]:
     names, errors = _container_errors(path, root)
     unknown = sorted(set(_references(root)) - set(names))
@@ -94,6 +255,14 @@ def _data_errors(path: str, root: ET.Element) -> list[str]:
         headings = [column.get("name") for column in dataset.findall("data")]
         if len(set(headings)) != len(headings):
             errors.append(f"{path}: duplicate column names in export {dataset.get('name')!r}")
+    for check in (
+        _empty_reference_errors,
+        _unit_errors,
+        _translation_errors,
+        _sensortag_errors,
+        _clock_errors,
+    ):
+        errors.extend(check(path, root))
     return errors
 
 

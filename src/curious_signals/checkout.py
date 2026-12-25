@@ -43,6 +43,10 @@ class Checkout:
         return self.experiments_dir / "astronomy"
 
     @property
+    def variants_dir(self) -> Path:
+        return self.astronomy_dir / "single-source"
+
+    @property
     def sketch_dir(self) -> Path:
         return self.root / "arduino" / "phyphox_ble_sense"
 
@@ -61,3 +65,9 @@ class Checkout:
 
     def astronomy_experiments(self) -> list[Path]:
         return sorted(self.astronomy_dir.glob("*.phyphox"))
+
+    def variant_experiments(self) -> list[Path]:
+        return sorted(self.variants_dir.glob("*.phyphox"))
+
+    def draft_experiments(self) -> list[Path]:
+        return sorted((self.experiments_dir / "drafts").glob("*.phyphox"))

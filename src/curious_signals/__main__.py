@@ -14,17 +14,18 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m curious_signals")
     commands = parser.add_subparsers(dest="command", required=True)
     build_parser = commands.add_parser(
-        "build", help="expand core source XML into phyphox artifacts"
+        "build", help="expand core source XML and derive the single-source variants"
     )
     build_parser.add_argument("--output", type=Path, help="output directory")
     commands.add_parser("validate", help="validate protocol, XML, and astronomy contracts")
     commands.add_parser("check-generated", help="compare generated artifacts without writing")
     bundle_parser = commands.add_parser(
-        "bundle", help="build core artifacts and create a deterministic ZIP"
+        "bundle", help="create a deterministic, licensed ZIP of one collection"
     )
     bundle_parser.add_argument(
-        "--output", type=Path, default=Path("phyphox-experiments.zip"), help="archive path"
+        "--collection", choices=("core", "astronomy", "drafts"), default="core"
     )
+    bundle_parser.add_argument("--output", type=Path, help="archive path")
     commands.add_parser("provision", help="install pinned Arduino core and libraries")
     commands.add_parser("compile", help="verify installed pins and compile the Arduino sketch")
     return parser
@@ -54,9 +55,10 @@ def _run(command: str, args: argparse.Namespace, checkout: Checkout) -> int:
 
         return _report(validate(checkout))
     if command == "bundle":
-        from .generation import bundle
+        from .generation import BUNDLES, bundle
 
-        print(f"Created {bundle(checkout, args.output)}")
+        output = args.output or Path(BUNDLES[args.collection])
+        print(f"Created {bundle(checkout, output, args.collection)}")
         return 0
     if command == "provision":
         from .arduino import provision

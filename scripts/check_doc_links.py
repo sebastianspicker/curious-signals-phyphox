@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 LINKS = (
     re.compile(r"\]\((<[^>]+>|[^)\s]+)"),  # inline [text](target) and [text](<target>)
     re.compile(r"^ {0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]+>|\S+)", re.MULTILINE),  # [ref]: target
-    re.compile(r"""\b(?:href|src)=["']([^"']+)["']"""),  # inline HTML
+    re.compile(r"""\b(?:href|srcset|src)=["']([^"']+)["']"""),  # inline HTML
 )
 FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1", re.DOTALL | re.MULTILINE)
 
@@ -58,6 +58,7 @@ def broken_links(files: list[str]) -> list[str]:
 
 
 def main() -> int:
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     problems = broken_links(tracked_files())
     for problem in problems:
         print(problem, file=sys.stderr)

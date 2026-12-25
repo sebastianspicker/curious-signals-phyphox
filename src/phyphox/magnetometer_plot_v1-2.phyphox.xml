@@ -11,11 +11,10 @@
             <title>Champ magnétique</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace le vecteur du champ magnétique local mesuré par l'IMU LSM9DS1 du Arduino Nano 33 BLE Sense ; le métal proche, les courants et la calibration influencent le résultat.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Magnetometer x">champ magnétique selon x</string>
             <string original="Magnetometer y">champ magnétique selon y</string>
             <string original="Magnetometer z">champ magnétique selon z</string>
-            <string original="Magnetometer">champ magnétique</string>
             <string original="Absolute magnetic field">Norme du champ magnétique</string>
             <string original="time">temps</string>
             <string original="Magnetic field">Champ magnétique</string>
@@ -30,18 +29,18 @@
 <string original="Gain z">Facteur z</string>
 <string original="Setup">Montage</string>
 <string original="Use a nonmagnetic mount away from steel, magnets, power cables and changing currents. Rotate the complete assembly through many orientations at one location. Axis bias and gain provide only a diagonal correction; soft-iron coupling and misalignment require a full matrix calibration outside this view. Preserve missing readings as gaps. A field direction is not a compass heading without tilt and local-field corrections. The pinned library scale (400/32768 µT per count) differs from the datasheet nominal 0.014 µT per count: 1.14688 is only a nominal gain comparison, not a board calibration.">Utiliser un support non magnétique loin de l’acier, des aimants, des câbles et des courants variables. Tourner tout le montage dans de nombreuses orientations au même endroit. Biais et facteurs par axe ne donnent qu’une correction diagonale ; les couplages et désalignements nécessitent un étalonnage matriciel externe. Garder les lacunes des mesures manquantes. Une direction de champ ne donne pas un cap sans correction de l’inclinaison et du champ local. L’échelle de la bibliothèque (400/32768 µT par compte) diffère de la valeur nominale de la fiche technique (0,014 µT par compte) : 1,14688 n’est qu’une comparaison nominale, pas un étalonnage de la carte.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée et un filtre anti-repliement.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée indépendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesurés sur ce montage. Les valeurs initiales sont nominales, sans étalonnage. Un changement recalcule toute la courbe ; mesures originales et réglages sont exportés séparément. Effacer les données rétablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
         </translation>
         <translation locale="de">
             <title>Magnetfeld</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Das lokale Magnetfeld mit dem LSM9DS1-IMU des Arduino Nano 33 BLE Sense messen; nahe Metallteile, Ströme und die Kalibrierung beeinflussen das Ergebnis.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Magnetometer x">Magnetometer x</string>
             <string original="Magnetometer y">Magnetometer y</string>
             <string original="Magnetometer z">Magnetometer z</string>
-            <string original="Magnetometer">Magnetometer</string>
             <string original="Absolute magnetic field">Betrag des Magnetfelds</string>
             <string original="time">Zeit</string>
             <string original="Magnetic field">Magnetfeld</string>
@@ -63,13 +62,13 @@
     <data-containers>
 	    <xi:include href="includes/containers_ch0_ch5.xml" xpointer="xpointer(/containers/node())" />
     <container size="1" init="0">bias_x</container>
-<container size="1" init="1">gain_x</container>
+<container size="1" init="1.14688">gain_x</container>
 <container size="0">CH2_cal</container>
 <container size="1" init="0">bias_y</container>
-<container size="1" init="1">gain_y</container>
+<container size="1" init="1.14688">gain_y</container>
 <container size="0">CH3_cal</container>
 <container size="1" init="0">bias_z</container>
-<container size="1" init="1">gain_z</container>
+<container size="1" init="1.14688">gain_z</container>
 <container size="0">CH4_cal</container>
 <container size="0">CH5_cal</container>
     </data-containers>
@@ -85,22 +84,22 @@
     </output>
     <views>
         <view label="Graph">
-            <graph label="Magnetometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Magnetometer x" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_cal</input>
             </graph>
-            <graph label="Magnetometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Magnetometer y" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_cal</input>
             </graph>
-            <graph label="Magnetometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Magnetometer z" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4_cal</input>
             </graph>
         </view>
         
         <view label="Absolute">
-            <graph label="Absolute magnetic field" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Absolute magnetic field" aspectRatio="2.5" style="lines" lineWidth="1" color="white" partialUpdate="false" labelX="time" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH5_cal</input>
             </graph>
@@ -110,7 +109,7 @@
         </view>
         
         <view label="Multi">
-            <graph label="Magnetic field" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Magnetic field" aspectRatio="2.5" style="lines" lineWidth="1" partialUpdate="false" labelX="t" labelY="B" labelZ="" unitX="s" unitY="µT" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x" color="green">CH1</input>
                 <input axis="y">CH2_cal</input>
                 <input axis="x" color="blue">CH1</input>
@@ -157,19 +156,19 @@
     <edit label="Bias x" unit="µT" default="0" decimal="true" signed="true">
         <output>bias_x</output>
     </edit>
-    <edit label="Gain x" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain x" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_x</output>
     </edit>
     <edit label="Bias y" unit="µT" default="0" decimal="true" signed="true">
         <output>bias_y</output>
     </edit>
-    <edit label="Gain y" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain y" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_y</output>
     </edit>
     <edit label="Bias z" unit="µT" default="0" decimal="true" signed="true">
         <output>bias_z</output>
     </edit>
-    <edit label="Gain z" unit="" default="1" decimal="true" signed="false" min="0.000000001">
+    <edit label="Gain z" unit="" default="1.14688" decimal="true" signed="false" min="0.000000001">
         <output>gain_z</output>
     </edit>
 </view>

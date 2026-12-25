@@ -1,13 +1,15 @@
-<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0, see the repository LICENSE. -->
+<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0-or-later, see the repository LICENSE. -->
 <phyphox version="1.7" locale="en">
     <title>Greenhouse effect</title>
     <category>*Astrolab University of Cologne</category>
-    <description>Compare two SensorTags in matched enclosures under the same illumination. The BMP280 channels measure sensor die temperatures influenced by their mounting and radiation. This classroom analogue supports comparative warming measurements; it does not isolate a planetary greenhouse mechanism.</description>
+    <description>Use two SensorTags to record how enclosed gas setups warm up under the same illumination. This is a classroom analogue of the greenhouse effect: it supports relative comparison between setups and is not a full climate model. The BMP280 channels measure sensor die temperatures influenced by their mounting and radiation.</description>
+    <icon format="base64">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</icon>
+    <color>2b50a8</color>
     <translations>
         <translation locale="de">
             <title>Treibhauseffekt</title>
             <category>*Astrolabor Universität zu Köln</category>
-            <description>Vergleiche zwei SensorTags in gleichartigen Gefäßen unter derselben Beleuchtung. Die BMP280-Kanäle messen Chiptemperaturen, die von Montage und Strahlung beeinflusst werden. Diese Unterrichtsanalogie erlaubt vergleichende Erwärmungsmessungen; sie isoliert keinen planetaren Treibhausmechanismus.</description>
+            <description>Nutze zwei SensorTags, um aufzuzeichnen, wie sich eingeschlossene Gasaufbauten unter derselben Beleuchtung erwärmen. Dies ist eine Klassenzimmer-Analogie des Treibhauseffekts: Sie erlaubt einen relativen Vergleich zwischen Aufbauten und ist kein vollständiges Klimamodell. Die BMP280-Kanäle messen Chiptemperaturen, die von Montage und Strahlung beeinflusst werden.</description>
             <string original="Comparison">Vergleich</string>
             <string original="Gas #1 (G1), orange">Gas Nr. 1 (G1), orange</string>
             <string original="Temperature">Temperatur</string>
@@ -16,31 +18,17 @@
             <string original="Gas #2 (G2), blue">Gas Nr. 2 (G2), blau</string>
             <string original="Max. Temp. G2">Max. Temp. G2</string>
             <string original="Min. Temp. G2">Min. Temp. G2</string>
-            <string original="Max. Temp.">Max. Temp.</string>
-            <string original="Min. Temp.">Min. Temp.</string>
-            <string original="T1(t), T2(t)">T1(t), T2(t)</string>
             <string original="Time (min)">Zeit (min)</string>
             <string original="Temperature 1 (°C)">Temperatur 1 (°C)</string>
             <string original="Temperature 2 (°C)">Temperatur 2 (°C)</string>
-            <string original="BMP280 die temperature">BMP280-Chiptemperatur</string>
-            <string original="SensorTag 1: BMP280 die">SensorTag 1: BMP280-Chip</string>
-            <string original="SensorTag 2: BMP280 die">SensorTag 2: BMP280-Chip</string>
-            <string original="Maximum BMP280 1">Maximum BMP280 1</string>
-            <string original="Minimum BMP280 1">Minimum BMP280 1</string>
-            <string original="Maximum BMP280 2">Maximum BMP280 2</string>
-            <string original="Minimum BMP280 2">Minimum BMP280 2</string>
             <string original="Temperature rise">Temperaturanstieg</string>
             <string original="Enter each sensor's mean during the same equilibrated lamp-off interval. Zero defaults are placeholders; enter the measured baselines before interpreting temperature rises.">Trage für jeden Sensor den Mittelwert desselben eingeschwungenen Zeitintervalls bei ausgeschalteter Lampe ein. Die Vorgaben null sind Platzhalter; setze die gemessenen Ausgangswerte vor der Auswertung der Temperaturanstiege.</string>
             <string original="Initial BMP280 1">Anfangswert BMP280 1</string>
             <string original="Initial BMP280 2">Anfangswert BMP280 2</string>
             <string original="BMP280 temperature rises">BMP280-Temperaturanstiege</string>
             <string original="SensorTag 1">SensorTag 1</string>
-            <string original="Time 1 (min)">Zeit 1 (min)</string>
-            <string original="BMP280 die temperature 1 (°C)">BMP280-Chiptemperatur 1 (°C)</string>
             <string original="Temperature rise 1 (K)">Temperaturanstieg 1 (K)</string>
             <string original="SensorTag 2">SensorTag 2</string>
-            <string original="Time 2 (min)">Zeit 2 (min)</string>
-            <string original="BMP280 die temperature 2 (°C)">BMP280-Chiptemperatur 2 (°C)</string>
             <string original="Temperature rise 2 (K)">Temperaturanstieg 2 (K)</string>
             <string original="Baseline settings">Ausgangswerte</string>
             <string original="Initial BMP280 1 (°C)">Anfangswert BMP280 1 (°C)</string>
@@ -54,7 +42,7 @@
         <translation locale="fr">
             <title>Effet de serre</title>
             <category>*Astrolab University of Cologne</category>
-            <description>Compare deux SensorTags dans des enceintes comparables sous le même éclairage. Les canaux BMP280 mesurent la température des puces, influencée par leur montage et le rayonnement. Cette analogie pédagogique permet de comparer les réchauffements ; elle n'isole pas un mécanisme d'effet de serre planétaire.</description>
+            <description>Utilise deux SensorTags pour enregistrer comment des montages gazeux fermés se réchauffent sous le même éclairage. Il s'agit d'une analogie de salle de classe de l'effet de serre : elle permet une comparaison relative entre montages et ne constitue pas un modèle climatique complet. Les canaux BMP280 mesurent la température des puces, influencée par leur montage et le rayonnement.</description>
             <string original="Comparison">Comparaison</string>
             <string original="Gas #1 (G1), orange">Gaz n° 1 (G1), orange</string>
             <string original="Temperature">Température</string>
@@ -63,31 +51,17 @@
             <string original="Gas #2 (G2), blue">Gaz n° 2 (G2), bleu</string>
             <string original="Max. Temp. G2">Temp. max. G2</string>
             <string original="Min. Temp. G2">Temp. min. G2</string>
-            <string original="Max. Temp.">Temp. max.</string>
-            <string original="Min. Temp.">Temp. min.</string>
-            <string original="T1(t), T2(t)">T1(t), T2(t)</string>
             <string original="Time (min)">Temps (min)</string>
             <string original="Temperature 1 (°C)">Température 1 (°C)</string>
             <string original="Temperature 2 (°C)">Température 2 (°C)</string>
-            <string original="BMP280 die temperature">Température de puce BMP280</string>
-            <string original="SensorTag 1: BMP280 die">SensorTag 1 : puce BMP280</string>
-            <string original="SensorTag 2: BMP280 die">SensorTag 2 : puce BMP280</string>
-            <string original="Maximum BMP280 1">Maximum BMP280 1</string>
-            <string original="Minimum BMP280 1">Minimum BMP280 1</string>
-            <string original="Maximum BMP280 2">Maximum BMP280 2</string>
-            <string original="Minimum BMP280 2">Minimum BMP280 2</string>
             <string original="Temperature rise">Élévation de température</string>
             <string original="Enter each sensor's mean during the same equilibrated lamp-off interval. Zero defaults are placeholders; enter the measured baselines before interpreting temperature rises.">Saisis pour chaque capteur sa moyenne pendant le même intervalle stabilisé, lampe éteinte. Les zéros sont des valeurs provisoires ; saisis les niveaux mesurés avant d'interpréter les élévations de température.</string>
             <string original="Initial BMP280 1">Niveau initial BMP280 1</string>
             <string original="Initial BMP280 2">Niveau initial BMP280 2</string>
             <string original="BMP280 temperature rises">Élévations de température BMP280</string>
             <string original="SensorTag 1">SensorTag 1</string>
-            <string original="Time 1 (min)">Temps 1 (min)</string>
-            <string original="BMP280 die temperature 1 (°C)">Température de puce BMP280 1 (°C)</string>
             <string original="Temperature rise 1 (K)">Élévation de température 1 (K)</string>
             <string original="SensorTag 2">SensorTag 2</string>
-            <string original="Time 2 (min)">Temps 2 (min)</string>
-            <string original="BMP280 die temperature 2 (°C)">Température de puce BMP280 2 (°C)</string>
             <string original="Temperature rise 2 (K)">Élévation de température 2 (K)</string>
             <string original="Baseline settings">Niveaux initiaux</string>
             <string original="Initial BMP280 1 (°C)">Niveau initial BMP280 1 (°C)</string>
@@ -118,13 +92,13 @@
         <container size="0" static="false">tempCal2_rise</container>
     </data-containers>
     <input>
-        <bluetooth name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
+        <bluetooth id="SensorTag 1" name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
             <config char="F000AA44-0451-4000-B000-000000000000" conversion="hexadecimal">64</config>
             <config char="F000AA42-0451-4000-B000-000000000000" conversion="hexadecimal">01</config>
             <output char="F000AA41-0451-4000-B000-000000000000" conversion="int24LittleEndian" offset="0" length="3">tempRaw1</output>
             <output char="F000AA41-0451-4000-B000-000000000000" extra="time">receive_t1</output>
         </bluetooth>
-        <bluetooth name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
+        <bluetooth id="SensorTag 2" name="SensorTag" mode="notification" rate="1" subscribeOnStart="false">
             <config char="F000AA44-0451-4000-B000-000000000000" conversion="hexadecimal">64</config>
             <config char="F000AA42-0451-4000-B000-000000000000" conversion="hexadecimal">01</config>
             <output char="F000AA41-0451-4000-B000-000000000000" conversion="int24LittleEndian" offset="0" length="3">tempRaw2</output>
@@ -181,29 +155,29 @@
     </analysis>
     <views>
         <view label="Comparison">
-            <info label="SensorTag 1: BMP280 die" />
-            <graph label="BMP280 die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="min" unitY="°C" xPrecision="0" yPrecision="1">
+            <info label="Gas #1 (G1), orange" />
+            <graph label="Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="min" unitY="°C">
                 <input axis="x">t</input>
                 <input axis="y" color="orange">tempCal1</input>
             </graph>
             <separator height="1" />
-            <value label="Maximum BMP280 1" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Max. Temp. G1" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_max1</input>
             </value>
-            <value label="Minimum BMP280 1" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Min. Temp. G1" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_min1</input>
             </value>
             <separator height="1" />
-            <info label="SensorTag 2: BMP280 die" />
-            <graph label="BMP280 die temperature" partialUpdate="false" labelX="t" labelY="T" unitX="min" unitY="°C" xPrecision="0" yPrecision="1">
+            <info label="Gas #2 (G2), blue" />
+            <graph label="Temperature" partialUpdate="false" labelX="t" labelY="T" unitX="min" unitY="°C">
                 <input axis="x">t2</input>
                 <input axis="y" color="blue">tempCal2</input>
             </graph>
             <separator height="1" />
-            <value label="Maximum BMP280 2" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Max. Temp. G2" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_max2</input>
             </value>
-            <value label="Minimum BMP280 2" size="2" precision="2" scientific="false" unit="°C" factor="1">
+            <value label="Min. Temp. G2" size="2" precision="2" scientific="false" unit="°C" factor="1">
                 <input>T_min2</input>
             </value>
         </view>
@@ -215,7 +189,7 @@
             <edit label="Initial BMP280 2" unit="°C" signed="true" decimal="true" default="0">
                 <output>baseline2</output>
             </edit>
-            <graph label="BMP280 temperature rises" labelX="t" unitX="min" labelY="ΔT" unitY="K" partialUpdate="false" yPrecision="2">
+            <graph label="BMP280 temperature rises" labelX="t" unitX="min" labelY="ΔT" unitY="K" partialUpdate="false">
                 <input axis="x">t</input>
                 <input axis="y" color="orange">tempCal1_rise</input>
                 <input axis="x">t2</input>
@@ -231,13 +205,13 @@
     </views>
     <export>
         <set name="SensorTag 1">
-            <data name="Time 1 (min)">t</data>
-            <data name="BMP280 die temperature 1 (°C)">tempCal1</data>
+            <data name="Time (min)">t</data>
+            <data name="Temperature 1 (°C)">tempCal1</data>
             <data name="Temperature rise 1 (K)">tempCal1_rise</data>
         </set>
         <set name="SensorTag 2">
-            <data name="Time 2 (min)">t2</data>
-            <data name="BMP280 die temperature 2 (°C)">tempCal2</data>
+            <data name="Time (min)">t2</data>
+            <data name="Temperature 2 (°C)">tempCal2</data>
             <data name="Temperature rise 2 (K)">tempCal2_rise</data>
         </set>
         <set name="Baseline settings">

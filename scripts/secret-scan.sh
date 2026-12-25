@@ -34,6 +34,10 @@ secret_patterns=(
   "[rs]k_live_[0-9A-Za-z]{20,}"
   "xapp-[0-9A-Za-z-]{10,}"
   "hooks\\.slack\\.com/services/"
+  "npm_[0-9A-Za-z]{36}"
+  "pypi-[0-9A-Za-z_-]{20,}"
+  "GOCSPX-[0-9A-Za-z_-]{20,}"
+  "PuTTY-User-Key-File-[0-9]"
 )
 
 matches="$(mktemp "${TMPDIR:-/tmp}/secret-scan.XXXXXX")"
@@ -42,7 +46,7 @@ trap 'rm -f "$matches" "$files"' EXIT
 
 git ls-files -z --cached --others --exclude-standard -- . >"$files"
 # --text: a match inside a binary file is still reported with its file name.
-scan_arguments=(--null --line-number --with-filename --text)
+scan_arguments=(--no-config --null --line-number --with-filename --text)
 for pattern in "${secret_patterns[@]}"; do
   scan_arguments+=(--regexp "$pattern")
 done

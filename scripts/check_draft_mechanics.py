@@ -124,6 +124,22 @@ def check(root: Path) -> None:
         bad.run()
         assert math.isnan(bad.last("mu"))
 
+    # Tilt about the other axis counts too, and gravity far from 9.8 m/s² is rejected.
+    for scale, expected in [(1.0, 20.0), (10.35 / 9.81, None)]:
+        exp = Experiment(paths / "static-friction.phyphox")
+        load_friction(exp, times[:21], acc[:21], angles[:21])
+        exp.press("Arm first slip")
+        flat = [20.0] * len(times)
+        load_friction(exp, times, acc, flat)
+        exp.set("gy", [scale * v for v in exp.buffers["gx"]])
+        exp.set("gx", [0.0] * len(times))
+        exp.set("gz", [scale * v for v in exp.buffers["gz"]])
+        exp.run()
+        if expected is None:
+            assert math.isnan(exp.last("slip_angle"))
+        else:
+            close(exp.last("slip_angle"), expected)
+
     exp = Experiment(paths / "audio-magnetic.phyphox")
     exp.set("audio_rate", 48000)
     exp.set("mag_t", [0.03, 0.08])
@@ -179,6 +195,9 @@ def check(root: Path) -> None:
     assert all(math.isnan(x) for x in exp.buffers["level"])
 
     exp = Experiment(paths / "magnetic-current.phyphox")
+    # The plotted current must be the calibration-gated one.
+    plotted = [n.text for n in exp.root.findall("./views/view/graph/input[@axis='y']")]
+    assert plotted == ["bz", "current"]
     exp.set("mag_t", [0.0, 0.1, 0.2])
     exp.set("bz", [30, 42, 50])
     exp.run()

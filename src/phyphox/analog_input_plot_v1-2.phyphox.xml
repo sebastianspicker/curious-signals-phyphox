@@ -11,17 +11,15 @@
             <title>Entrée analogique</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Trace la tension déduite des entrées analogiques du Arduino Nano 33 BLE Sense. La vue en mV utilise une conversion nominale 3,3 V / 10 bits et les comptes ADC bruts restent disponibles.</description>
-            <link label="Plus d'infos">https://vulgarisation.fr/</link>
+            <link label="Find more" translation="Plus d'infos">https://vulgarisation.fr/</link>
             <string original="Voltage at A0">Tension mesurée en A0</string>
             <string original="Voltage at A1">Tension mesurée en A1</string>
             <string original="Voltage at A2">Tension mesurée en A2</string>
-            <string original="time">temps</string>
             <string original="Analog Input A0">Valeur de l'entrée A0</string>
             <string original="Analog Input A1">Valeur de l'entrée A1</string>
             <string original="Analog Input A2">Valeur de l'entrée A2</string>
-            <string original="Voltage">Tension</string>
             <string original="Simple">Simple</string>
-            <string original="Raw Data">Raw Data</string>
+            <string original="Raw Data">Données brutes</string>
         <string original="Calibration">Étalonnage</string>
 <string original="Gain A0">Facteur A0</string>
 <string original="Offset A0">Décalage A0</string>
@@ -30,23 +28,24 @@
 <string original="Gain A2">Facteur A2</string>
 <string original="Offset A2">Décalage A2</string>
 <string original="Setup">Montage</string>
-<string original="Use a common ground, short leads and inputs within 0–3.3 V; do not connect mains or negative voltages. Check the terminal voltage with a calibrated meter at two or more levels. Fit U=kq+c for each input, recording source resistance and meter loading. The default 3300/1023 mV/count is a nominal endpoint scale, not a measured ADC reference. High source impedance, sequential channel acquisition and RC loading can alter the result. Use slow signals or an appropriate anti-alias filter.">Utiliser une masse commune, des fils courts et des entrées entre 0 et 3,3 V ; ne pas connecter le secteur ni de tensions négatives. Vérifier la tension aux bornes à au moins deux niveaux avec un instrument étalonné. Ajuster U=kq+c pour chaque entrée en relevant résistance de source et charge de mesure. La valeur 3300/1023 mV/compte est une échelle nominale aux extrémités, sans mesure de la référence ADC. Impédance élevée, acquisition séquentielle et charge RC modifient le résultat. Utiliser des signaux lents ou un filtre anti-repliement adapté.</string>
-<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée et un filtre anti-repliement.</string>
+<string original="Use a common ground, short leads and inputs within 0–3.3 V; do not connect mains or negative voltages. Check the terminal voltage with a calibrated meter at two or more levels. Fit U=kq+c for each input, recording source resistance and meter loading. The default 3300/1023 mV/count is a nominal endpoint scale, not a measured ADC reference. High source impedance, sequential channel acquisition and RC loading can alter the result. Use slow signals or an appropriate anti-alias filter.">Utiliser une masse commune, des fils courts et des entrées entre 0 et 3,3 V ; ne pas connecter le secteur ni de tensions négatives. Vérifier la tension aux bornes à au moins deux niveaux avec un instrument étalonné. Ajuster U=kq+c pour chaque entrée en relevant résistance de source et charge de mesure. La valeur 3300/1023 mV/compte est une échelle nominale aux extrémités, sans mesure de la référence ADC. Impédance élevée, acquisition séquentielle et charge RC peuvent modifier le résultat. Utiliser des signaux lents ou un filtre anti-repliement adapté.</string>
+<string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Enregistrer une référence stable avant et après chaque essai. L’intervalle BLE est d’au moins 50 ms ; les mesures indisponibles restent NaN. Les signaux rapides nécessitent une bande passante vérifiée indépendamment et un filtre anti-repliement.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Saisir les coefficients mesurés sur ce montage. Les valeurs initiales sont nominales, sans étalonnage. Un changement recalcule toute la courbe ; mesures originales et réglages sont exportés séparément. Effacer les données rétablit les valeurs initiales.</string>
+<string original="Graph">Graphique</string>
+<string original="ADC code">code ADC</string>
+<string original="mV/count">mV/compte</string>
         </translation>
         <translation locale="de">
             <title>Analogeingänge</title>
             <category>Arduino Nano 33 BLE Sense</category>
             <description>Die aus den Analogeingängen des Arduino Nano 33 BLE Sense abgeleitete Spannung messen. Die mV-Ansicht nutzt eine nominale 3,3-V-Umrechnung für einen 10-Bit-ADC, und die rohen ADC-Zählwerte bleiben verfügbar.</description>
-            <link label="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
+            <link label="Find more" translation="Weitere Informationen (englisch)">https://vulgarisation.fr/?lang=en</link>
             <string original="Voltage at A0">Spannung an A0</string>
             <string original="Voltage at A1">Spannung an A1</string>
             <string original="Voltage at A2">Spannung an A2</string>
-            <string original="time">Zeit</string>
             <string original="Analog Input A0">Analogeingang A0</string>
             <string original="Analog Input A1">Analogeingang A1</string>
             <string original="Analog Input A2">Analogeingang A2</string>
-            <string original="Voltage">Spannung</string>
             <string original="Simple">Einfach</string>
             <string original="Raw Data">Rohdaten</string>
         <string original="Calibration">Kalibrierung</string>
@@ -57,9 +56,11 @@
 <string original="Gain A2">Faktor A2</string>
 <string original="Offset A2">Offset A2</string>
 <string original="Setup">Aufbau</string>
-<string original="Use a common ground, short leads and inputs within 0–3.3 V; do not connect mains or negative voltages. Check the terminal voltage with a calibrated meter at two or more levels. Fit U=kq+c for each input, recording source resistance and meter loading. The default 3300/1023 mV/count is a nominal endpoint scale, not a measured ADC reference. High source impedance, sequential channel acquisition and RC loading can alter the result. Use slow signals or an appropriate anti-alias filter.">Gemeinsame Masse, kurze Leitungen und Eingänge innerhalb 0–3,3 V verwenden; keine Netzspannung oder negativen Spannungen anschließen. Klemmenspannung an mindestens zwei Pegeln mit kalibriertem Messgerät prüfen. Für jeden Eingang U=kq+c anpassen; Quellwiderstand und Messgerätebelastung erfassen. 3300/1023 mV/Zählwert ist eine nominale Endpunktskala, keine gemessene ADC-Referenz. Hoher Quellwiderstand, sequenzielle Abtastung und RC-Belastung beeinflussen das Ergebnis. Langsame Signale oder geeignete Anti-Aliasing-Filter verwenden.</string>
+<string original="Use a common ground, short leads and inputs within 0–3.3 V; do not connect mains or negative voltages. Check the terminal voltage with a calibrated meter at two or more levels. Fit U=kq+c for each input, recording source resistance and meter loading. The default 3300/1023 mV/count is a nominal endpoint scale, not a measured ADC reference. High source impedance, sequential channel acquisition and RC loading can alter the result. Use slow signals or an appropriate anti-alias filter.">Gemeinsame Masse, kurze Leitungen und Eingänge innerhalb 0–3,3 V verwenden; keine Netzspannung oder negativen Spannungen anschließen. Klemmenspannung an mindestens zwei Pegeln mit kalibriertem Messgerät prüfen. Für jeden Eingang U=kq+c anpassen; Quellwiderstand und Messgerätebelastung erfassen. 3300/1023 mV/Zählwert ist eine nominale Endpunktskala, keine gemessene ADC-Referenz. Hoher Quellwiderstand, sequenzielle Abtastung und RC-Belastung können das Ergebnis beeinflussen. Langsame Signale oder geeignete Anti-Aliasing-Filter verwenden.</string>
 <string original="Record a stable reference before and after each trial. The BLE interval is at least 50 ms; unavailable sensor readings remain NaN. Fast signals need an independently verified bandwidth and anti-alias filtering.">Vor und nach jedem Versuch eine stabile Referenz aufzeichnen. Das BLE-Intervall beträgt mindestens 50 ms; nicht verfügbare Sensormesswerte bleiben NaN. Schnelle Signale benötigen eine unabhängig geprüfte Bandbreite und einen Anti-Aliasing-Filter.</string>
 <string original="Enter coefficients measured on this apparatus. Defaults are nominal, not a calibration. Changing a coefficient recalculates the entire trace; original readings and settings are exported separately. Clearing data restores the defaults.">Am eigenen Aufbau gemessene Koeffizienten eingeben. Vorgaben sind Nennwerte, keine Kalibrierung. Änderungen berechnen die gesamte Kurve neu; ursprüngliche Messwerte und Einstellungen werden getrennt exportiert. Daten löschen setzt die Vorgaben zurück.</string>
+<string original="ADC code">ADC-Zählwert</string>
+<string original="mV/count">mV/Zählwert</string>
         </translation>
     </translations>
     <data-containers>
@@ -88,15 +89,15 @@
     <views>
         
         <view label="Graph">
-            <graph label="Voltage at A0" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Voltage at A0" aspectRatio="2.5" style="lines" lineWidth="1" color="green" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2_norm</input>
             </graph>
-            <graph label="Voltage at A1" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Voltage at A1" aspectRatio="2.5" style="lines" lineWidth="1" color="blue" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3_norm</input>
             </graph>
-            <graph label="Voltage at A2" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Voltage at A2" aspectRatio="2.5" style="lines" lineWidth="1" color="yellow" partialUpdate="false" labelX="t" labelY="U" labelZ="" unitX="s" unitY="mV" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4_norm</input>
             </graph>
@@ -116,15 +117,15 @@
         
         <!-- original view of raw sensor data: about 3.3mV per unit -->
         <view label="Raw Data">
-            <graph label="Analog Input A0" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Analog Input A0" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH2</input>
             </graph>
-            <graph label="Analog Input A1" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Analog Input A1" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH3</input>
             </graph>
-            <graph label="Analog Input A2" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" xPrecision="3" yPrecision="3" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
+            <graph label="Analog Input A2" aspectRatio="2.5" style="lines" lineWidth="1" color="ff7e22" partialUpdate="false" labelX="t" labelY="ADC code" labelZ="" unitX="s" unitY="" unitZ="" logX="false" logY="false" logZ="false" zPrecision="3" scaleMinX="auto" scaleMaxX="auto" scaleMinY="auto" scaleMaxY="auto" scaleMinZ="auto" scaleMaxZ="auto" minX="0" maxX="0" minY="0" maxY="0" minZ="0" maxZ="0" mapWidth="0">
                 <input axis="x">CH1</input>
                 <input axis="y">CH4</input>
             </graph>

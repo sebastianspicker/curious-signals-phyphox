@@ -10,6 +10,7 @@ import re
 import struct
 from pathlib import Path
 
+from check_draft_adapters import packet
 from check_experiment_math import Experiment, all_nan, ingest_nano, reference_errors
 
 SLUGS = (
@@ -76,13 +77,17 @@ def check(root: Path) -> None:
             # Check syntax even when missing buffers mean no numerical output rows.
             code = re.sub(r"\[\d+_?\]", "(1)", formula.get("formula")).replace("^", "**")
             ast.parse(code, mode="eval")
+        for edit in exp.root.findall("./views/view/edit"):
+            box = exp.root.find(f"./data-containers/container[.='{edit.findtext('output')}']")
+            if box.get("init") is not None:
+                assert float(box.get("init")) == float(edit.get("default")), edit.get("label")
         return exp
 
     experiments = {slug: load(slug) for slug in SLUGS}
     nan = math.nan
     rgb = experiments["rgb-filter-transmission"]
     for channel in ["clear", "red", "green", "blue"]:
-        rgb.set(channel, [10, 510, 1010, 4100, 5])
+        rgb.set(channel, [10, 510, 1010, 4097, 5])
         rgb.set("dark_" + channel, 10)
         rgb.set("reference_" + channel, 1010)
     rgb.set("device_t", [1, 2, 3, 4, 5])
@@ -90,11 +95,21 @@ def check(root: Path) -> None:
     assert all_nan(rgb.buffers["transmission_red"])
     rgb.set("enabled", 1)
     rgb.run()
-    rows(rgb.buffers["transmission_red"], [0, 0.5, 1, nan, nan])
+    for channel in ["clear", "red", "green", "blue"]:
+        rows(rgb.buffers["transmission_" + channel], [0, 0.5, 1, nan, nan])
     unchanged(rgb)
     rgb.set("reference_red", 10)
     rgb.run()
     assert all_nan(rgb.buffers["transmission_red"])
+
+    for slug in ["rgb-filter-transmission", "colour-temperature", "detector-characterization"]:
+        nano_frame(load(slug), (1, 100, 20, 30, 40), 0.25)
+
+    wire = load("illuminance-distance")
+    packet(wire, "00002A33", b"\x00\x05\xfd", 0.1)
+    packet(wire, "F000AA71", struct.pack("<H", 4096 + 500), 0.5)
+    assert wire.buffers["dx"] == [5] and wire.buffers["dy"] == [-3]
+    assert wire.buffers["light_raw"] == [4596] and wire.buffers["light_t"] == [0.5]
 
     distance = experiments["illuminance-distance"]
     distance.set("dx", [0, 10, 10])
@@ -210,7 +225,7 @@ def check(root: Path) -> None:
             colour.set(
                 "m" + coord + channel, float(channel == dict(X="red", Y="green", Z="blue")[coord])
             )
-    colour.set("clear", [100, 100, 0, 4100, 100, 100])
+    colour.set("clear", [100, 100, 0, 4097, 100, 100])
     colour.set("red", [33.2, 35, 33.2, 33.2, 33.2, -1])
     colour.set("green", [30, 35, 30, 30, 18.58, 30])
     colour.set("blue", [36.8, 30, 36.8, 36.8, 48.22, 71])
@@ -253,6 +268,11 @@ def check(root: Path) -> None:
     close(detector.last("snr"), 4.5)
     close(detector.last("samples_per_feature"), 3)
     unchanged(detector)
+    # Frames without a colour value are not baseline samples.
+    detector.set("clear", [99, nan, 101, 100])
+    detector.run()
+    close(detector.last("baseline_count"), 2)
+    close(detector.last("baseline_sd"), math.sqrt(2))
     detector.set("clear", [100, 100, 100, 100])
     detector.run()
     close(detector.last("baseline_sd"), 0)

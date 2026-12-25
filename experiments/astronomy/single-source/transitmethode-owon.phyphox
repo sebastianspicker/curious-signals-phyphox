@@ -1,0 +1,1137 @@
+<!-- Written by Sebastian J. Spicker at the Astrolab, University of Cologne. Licence: GPL-3.0-or-later, see the repository LICENSE. -->
+<!-- Generated from ../transitmethode.phyphox by make build; edit that file instead. -->
+<phyphox version="1.8" locale="en">
+  <title>Transit Method (Owon)</title>
+  <category>*Astrolab University of Cologne</category>
+  <description>
+       Search for exoplanets using the transit method.
+
+       This experiment uses a classroom analogue to study how the signal from a light source decreases during a planetary transit. It reproduces the logic of a transit light curve, but it is not a real astronomical observing system.
+
+       The total duration of the eclipse (total transit duration) and the time between two transits (orbital period around the star) are determined with an optical stopwatch built into this experiment.
+
+       Measure local background and plateau means, and use projected geometry for radius inference. Timing uses lower/upper normalized crossings and reports available complete threshold durations and onset intervals. This version of the file records only with the Owon multimeter.
+    </description>
+  <icon format="base64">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</icon>
+  <color>2b50a8</color>
+
+  <data-containers>
+  <container size="0">phone_t</container>
+  <container size="0">phone_amplitude</container>
+  <container size="0">RawInt</container>
+  <container size="0">st_t</container>
+  <container size="0">st_amplitude</container>
+  <container size="0">tin</container>
+  <container size="0">str</container>
+  <container size="0">b35_c0</container>
+  <container size="0">b35_c1</container>
+  <container size="0">b35_c2</container>
+  <container size="0">b35_c3</container>
+  <container size="0">b35_c4</container>
+  <container size="0">dec</container>
+  <container size="0">unit</container>
+  <container size="0">18value</container>
+  <container size="0">18bitmask</container>
+  <container size="1" init="3">source</container>
+  <container size="1">dark</container>
+  <container size="1">baseline</container>
+  <container size="1">plateau</container>
+  <container size="1">use_means</container>
+  <container size="1">R_star</container>
+  <container size="1">distance_ratio</container>
+  <container size="1">threshold_low</container>
+  <container size="1">threshold_high</container>
+  <container size="0">meter_t</container>
+  <container size="0">amp3</container>
+  <container size="0">t3</container>
+  <container size="0">amp23</container>
+  <container size="0">t23</container>
+  <container size="0">amplitude</container>
+  <container size="0">t</container>
+  <container size="0">signal_candidate</container>
+  <container size="0">signal_invalid</container>
+  <container size="0">normalized</container>
+  <container size="0">norm_thresholded</container>
+  <container size="0">depth_den</container>
+  <container size="0">depth_candidate</container>
+  <container size="0">depth_nonnegative</container>
+  <container size="0">depth_bounded</container>
+  <container size="0">depth_guard</container>
+  <container size="0">depth_enabled</container>
+  <container size="0">transit_depth</container>
+  <container size="0">R_planet</container>
+  <container size="0">Quot_R</container>
+  <container size="0">max_amplitude</container>
+  <container size="0">min_amplitude</container>
+  <container size="0">max_t</container>
+  <container size="0">duration_list</container>
+  <container size="0">period_list</container>
+  <container size="0">valid_durations</container>
+  <container size="0">complete_count</container>
+  <container size="0">avg_transit_time</container>
+  <container size="0">avg_year_duration</container>
+  <container size="0">threshold_gap</container>
+  <container size="0">search_t_candidate</container>
+  <container size="0">search_a_candidate</container>
+  <container size="0">search_t</container>
+  <container size="0">search_a</container>
+  <container size="0">timing_t</container>
+  <container size="0">timing_signal</container>
+  <container size="1">on0</container>
+  <container size="1">off0</container>
+  <container size="1">don0</container>
+  <container size="1">duration_candidate0</container>
+  <container size="1">on1</container>
+  <container size="1">off1</container>
+  <container size="1">don1</container>
+  <container size="1">duration_candidate1</container>
+  <container size="1">on2</container>
+  <container size="1">off2</container>
+  <container size="1">don2</container>
+  <container size="1">duration_candidate2</container>
+  <container size="1">on3</container>
+  <container size="1">off3</container>
+  <container size="1">don3</container>
+  <container size="1">duration_candidate3</container>
+  <container size="1">on4</container>
+  <container size="1">off4</container>
+  <container size="1">don4</container>
+  <container size="1">duration_candidate4</container>
+  <container size="1">on5</container>
+  <container size="1">off5</container>
+  <container size="1">don5</container>
+  <container size="1">duration_candidate5</container>
+  <container size="1">dt01</container>
+  <container size="1">period_candidate0</container>
+  <container size="1">dt12</container>
+  <container size="1">period_candidate1</container>
+  <container size="1">dt23</container>
+  <container size="1">period_candidate2</container>
+  <container size="1">dt34</container>
+  <container size="1">period_candidate3</container>
+  <container size="1">dt45</container>
+  <container size="1">period_candidate4</container>
+  <container size="0">b35_value</container>
+  <container size="0">w18_value</container>
+  <container size="0">meter_candidate</container>
+  <container size="0">meter_invalid</container>
+  <container size="0">decfac</container>
+  <container size="0">unitfac</container>
+  <container size="0">18signedvalue</container>
+  <container size="0">18decfac</container>
+  <container size="0">18prefac</container>
+  <container size="0">V</container>
+  <container size="1">meter_model</container>
+</data-containers>
+  <translations>
+  <translation locale="de">
+    <title>Transitmethode (Owon)</title>
+    <category>*Astrolabor Universität zu Köln</category>
+    <description>
+       Suche nach Exoplaneten mit der Transitmethode.
+
+       In diesem Experiment wird die Abschwächung des Signals einer Lichtquelle während eines Planetentransits in einem Analogieversuch untersucht. Die Messung bildet die Logik einer Transitlichtkurve im Klassenzimmer nach; sie ist kein echtes astronomisches Beobachtungssystem.
+
+       Die Gesamtdauer der Verdunkelung (totale Transitdauer) und der Zeitraum zwischen zwei Transits (Umlaufzeit um den Stern) werden mit einer in dieses Experiment integrierten optischen Stoppuhr bestimmt.
+
+       Lokale Hintergrund- und Plateaumittelwerte messen und für den Radius die Projektionsgeometrie verwenden. Die Zeitmessung nutzt untere/obere normierte Schwellen und zeigt verfügbare vollständige Schwellwertdauern und Eintrittsintervalle. Diese Fassung der Datei misst nur mit dem Owon-Multimeter.
+    </description>
+    <string original="Relative Signal">Relatives Signal</string>
+    <string original="Signal-time diagram">Signal-Zeit-Diagramm</string>
+    <string original="Measuring duration">Messdauer</string>
+    <string original="Maximum signal (without transit)">Maximales Signal (ohne Transit)</string>
+    <string original="Minimum signal (during transit)">Minimales Signal (bei Transit)</string>
+    <string original="Transit depth">Transittiefe</string>
+    <string original="⌀ Transit duration">⌀-Transitdauer</string>
+    <string original="⌀ Duration of one year">⌀-Dauer eines Jahres</string>
+    <string original="Transit Duration">Transitdauer</string>
+    <string original="Measures the total transit duration, i.e. the time between the beginning and end of the dimming of the star by the transit of the planet. The measured value is the time between the two thresholds.">Misst die totale Transitdauer, d.h. den Zeitraum zwischen Beginn und Ende der Verdunkelung des Sterns durch den Transit des Planeten. Der Messwert ist die Zeit zwischen den beiden Schwellen.</string>
+    <string original="Sixth transit">Sechster Transit</string>
+    <string original="First transit">Erster Transit</string>
+    <string original="Second transit">Zweiter Transit</string>
+    <string original="Third transit">Dritter Transit</string>
+    <string original="Fourth transit">Vierter Transit</string>
+    <string original="Fifth transit">Fünfter Transit</string>
+    <string original="Note: The ⌀ transit duration uses all complete transits measured so far (up to six). A transit already under way at the start is neglected, because especially in the case of hidden measurement it is not known whether the planet is already in front of the star when the measurement begins.">Hinweis: Die ⌀-Transitdauer nutzt alle bisher gemessenen vollständigen Transits (bis zu sechs). Ein beim Start bereits laufender Transit wird vernachlässigt, da man insbesondere bei der verdeckten Messung nicht weiß, ob sich der Planet bei Messbeginn nicht zufällig bereits vor dem Stern befindet.</string>
+    <string original="Orbital Period">Umlaufzeit</string>
+    <string original="Measures the time between two transits and calculates the ⌀ duration of one year on the planet.">Misst die Zeit zwischen zwei Transits und errechnet daraus die ⌀-Dauer eines Jahres auf dem Planeten.</string>
+    <string original="Year 1">Jahr 1</string>
+    <string original="Year 2">Jahr 2</string>
+    <string original="Year 3">Jahr 3</string>
+    <string original="Year 4">Jahr 4</string>
+    <string original="Year 5">Jahr 5</string>
+    <string original="Note: The ⌀ duration of one year on the planet uses all years measured so far (up to five).">Hinweis: Die ⌀-Dauer eines Jahres auf dem Planeten nutzt alle bisher gemessenen Jahre (bis zu fünf).</string>
+    <string original="Planet Size">Planetengröße</string>
+    <string original="The star radius is already known in many cases. For example, it can be approximated from the luminosity and temperature of the star using the Stefan-Boltzmann law.">Der Sternradius ist in vielen Fällen bereits bekannt. Zum Beispiel kann dieser über die Leuchtkraft und Temperatur des Sterns mit dem Stefan-Boltzmann-Gesetz näherungsweise bestimmt werden.</string>
+    <string original="Enter a suitable star radius here">Gib hier einen geeigneten Sternenradius ein</string>
+    <string original="Star radius">Sternradius</string>
+    <string original="Using the transit-depth results from the transit method, the radius of the planet can now be estimated.">Mit Hilfe der Ergebnisse aus der Transitmethode zur Transittiefe kann nun der Radius des Planeten abgeschätzt werden.</string>
+    <string original="This yields for the planet:">Damit folgt für den Planeten:</string>
+    <string original="Planet radius">Radius des Planeten</string>
+    <string original="Planet size relative to star">Größe Planet relativ zu Stern</string>
+    <string original="These are calculations for our model star and model planet. In reality the dimensions are much larger: Earth's radius is 6,371 kilometres, and the Sun's radius is another 109 times larger. In this radius ratio, the Earth is therefore about 0.92% of the Sun.">Hierbei handelt es sich um Berechnungen unseres Modellsterns und Modellplaneten. In Wirklichkeit sind die Dimensionen wesentlich größer: Der Erdradius beträgt 6 371 Kilometer, und der Sonnenradius ist etwa 109-mal größer. Für dieses Radienverhältnis ergibt sich, dass die Erde damit nur etwa 0,92% des Sonnenradius erreicht.</string>
+    <string original="Trigger Configuration">Auslösebedingung</string>
+    <string original="Place the selected sensor at the final measurement distance from the light source and determine the maximum signal. The same workflow is used for the smartphone light sensor, the TI SensorTag, and a solar cell on the Owon multimeter.">Platziere den gewählten Sensor im späteren Messabstand zur Lichtquelle und bestimme das maximale Signal. Für Smartphone-Lichtsensor, TI SensorTag und Solarzelle am Owon-Multimeter gilt derselbe Ablauf.</string>
+    <string original="These are the default values: below the lower one the time measurement is triggered and above the upper one it stops again. In this way the total transit duration is measured. The thresholds always refer to the normalized signal and not to a calibrated physical unit.">Dies sind die Vorgabewerte: Unter dem unteren wird die Zeitmessung ausgelöst und über dem oberen wieder beendet. Dadurch wird jeweils die totale Transitzeit gemessen. Die Schranken beziehen sich immer auf das normierte Signal und nicht auf eine kalibrierte physikalische Einheit.</string>
+    <string original="Setup">Aufbau</string>
+    <string original="Use entered means (0 or 1)">Eingegebene Mittelwerte nutzen (0 oder 1)</string>
+    <string original="Dark/background mean">Dunkel-/Hintergrundmittelwert</string>
+    <string original="Owon model (1 B35T, 2 W18B)">Owon-Modell (1 B35T, 2 W18B)</string>
+    <string original="Baseline mean">Basislinienmittelwert</string>
+    <string original="Transit plateau mean">Mittelwert des Transitplateaus</string>
+    <string original="Distance ratio dp/ds">Abstandsverhältnis dp/ds</string>
+    <string original="Complete events">Vollständige Ereignisse</string>
+    <string original="Lower normalized threshold">Untere normierte Schwelle</string>
+    <string original="Upper normalized threshold">Obere normierte Schwelle</string>
+    <string original="Normalized signal">Normiertes Signal</string>
+    <string original="Enter settled local baseline and transit-plateau means from one event, with a measured background in the same signal units, then enable the reduction. Depth is (baseline-plateau)/(baseline-dark). Invalid denominators and depths outside 0 to 1 are unavailable. The radius assumes a uniform source, complete overlap and linear detector response.">Lokalen Basislinien- und Transitplateaumittelwert eines Ereignisses sowie gemessenen Hintergrund in denselben Signaleinheiten eingeben, dann die Auswertung aktivieren. Tiefe=(Basislinie-Plateau)/(Basislinie-Dunkel). Ungültige Nenner und Tiefen außerhalb 0 bis 1 bleiben unbestimmt. Der Radius setzt gleichmäßige Quelle, vollständige Überdeckung und lineare Detektorantwort voraus.</string>
+    <string original="Set the local baseline/background in the Planet Size view before timing. Use lower &lt; upper, both between plateau and baseline. Falling lower crossings start an event; rising upper crossings finish it. Initial partial dips are ignored. Means use available complete events (up to six) and onset intervals. These are threshold durations; sampling, integration and receive latency limit their interpretation. Thresholds must clear the noise: keep the lower threshold at least five baseline standard deviations (plus any drift) below 1, and the upper threshold as far above the plateau; otherwise noise crossings count as events.">Vor der Zeitmessung in der Ansicht Planetengröße Basislinie und Hintergrund einstellen. Untere &lt; obere Schwelle wählen, beide zwischen Plateau und Basislinie. Fallende Kreuzung der unteren Schwelle startet, steigende Kreuzung der oberen beendet ein Ereignis. Anfangs unvollständige Dips werden ignoriert. Mittelwerte nutzen verfügbare vollständige Ereignisse (bis zu sechs) und Eintrittsintervalle. Dies sind Schwellwertdauern; Abtastung, Integration und Empfangslatenz begrenzen die Interpretation. Die Schwellen müssen außerhalb des Rauschens liegen: untere Schwelle mindestens fünf Standardabweichungen der Basislinie (zuzüglich Drift) unter 1, obere Schwelle ebenso weit über dem Plateau; sonst zählen Rauschkreuzungen als Ereignisse.</string>
+    <string original="Keep the lamp, detector and occulting track rigid. Measure source radius and both distances from the detector: Rp=Rs*(dp/ds)*sqrt(depth). Bracket each transit with nearby unobscured baseline measurements and measure background separately. Check clipping, source uniformity and detector linearity; keep solar-cell loading defined when using voltage.">Lampe, Detektor und Bahn starr befestigen. Quellenradius und beide Abstände vom Detektor messen: Rp=Rs*(dp/ds)*sqrt(Tiefe). Jeden Transit mit nahen unbedeckten Basislinienmessungen einrahmen; Hintergrund getrennt messen. Sättigung, Quellenhomogenität und Detektorlinearität prüfen; bei Spannungsmessung die Solarzellenlast festlegen.</string>
+    <string original="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter.">Vor der Auswertung das tatsächliche Multimetermodell wählen. Unbekannte B35T-Dezimal- oder Einheitencodes erzeugen Lücken. Die vorläufige W18B-Dekodierung muss am Gerät mit bekannten positiven und negativen Werten geprüft werden.</string>
+  </translation>
+  <translation locale="fr">
+    <title>Méthode du transit (Owon)</title>
+    <category>*Astrolab University of Cologne</category>
+    <description>
+       Rechercher des exoplanètes avec la méthode du transit.
+
+       Cette expérience utilise une analogie de salle de classe pour étudier la diminution du signal d'une source lumineuse pendant le transit d'une planète. Elle reproduit la logique d'une courbe de lumière de transit, mais ce n'est pas un véritable système d'observation astronomique.
+
+       La durée totale de l'assombrissement (durée totale du transit) et le temps entre deux transits (période orbitale autour de l'étoile) sont déterminés avec un chronomètre optique intégré à cette expérience.
+
+       Mesurer les moyennes locales du fond et des plateaux, puis utiliser la géométrie projetée pour le rayon. Le chronométrage utilise deux seuils normalisés et rapporte les durées complètes disponibles et les intervalles de début. Cette version du fichier mesure uniquement avec le multimètre Owon.
+    </description>
+    <string original="Relative Signal">Signal relatif</string>
+    <string original="Signal-time diagram">Diagramme signal-temps</string>
+    <string original="Measuring duration">Durée de mesure</string>
+    <string original="Maximum signal (without transit)">Signal maximal (sans transit)</string>
+    <string original="Minimum signal (during transit)">Signal minimal (pendant le transit)</string>
+    <string original="Transit depth">Profondeur du transit</string>
+    <string original="⌀ Transit duration">⌀ durée du transit</string>
+    <string original="⌀ Duration of one year">⌀ durée d'une année</string>
+    <string original="Transit Duration">Durée du transit</string>
+    <string original="Measures the total transit duration, i.e. the time between the beginning and end of the dimming of the star by the transit of the planet. The measured value is the time between the two thresholds.">Mesure la durée totale du transit, c'est-à-dire le temps entre le début et la fin de l'atténuation de l'étoile par le passage de la planète. La valeur mesurée est le temps entre les deux seuils.</string>
+    <string original="Sixth transit">Sixième transit</string>
+    <string original="First transit">Premier transit</string>
+    <string original="Second transit">Deuxième transit</string>
+    <string original="Third transit">Troisième transit</string>
+    <string original="Fourth transit">Quatrième transit</string>
+    <string original="Fifth transit">Cinquième transit</string>
+    <string original="Note: The ⌀ transit duration uses all complete transits measured so far (up to six). A transit already under way at the start is neglected, because especially in the case of hidden measurement it is not known whether the planet is already in front of the star when the measurement begins.">Remarque : la ⌀ durée du transit utilise tous les transits complets mesurés jusqu'ici (six au plus). Un transit déjà en cours au départ est négligé, car surtout dans le cas d'une mesure masquée, on ne sait pas si la planète se trouve déjà devant l'étoile au début de la mesure.</string>
+    <string original="Orbital Period">Période orbitale</string>
+    <string original="Measures the time between two transits and calculates the ⌀ duration of one year on the planet.">Mesure le temps entre deux transits et calcule la ⌀ durée d'une année sur la planète.</string>
+    <string original="Year 1">Année 1</string>
+    <string original="Year 2">Année 2</string>
+    <string original="Year 3">Année 3</string>
+    <string original="Year 4">Année 4</string>
+    <string original="Year 5">Année 5</string>
+    <string original="Note: The ⌀ duration of one year on the planet uses all years measured so far (up to five).">Remarque : la ⌀ durée d'une année sur la planète utilise toutes les années mesurées jusqu'ici (cinq au plus).</string>
+    <string original="Planet Size">Taille de la planète</string>
+    <string original="The star radius is already known in many cases. For example, it can be approximated from the luminosity and temperature of the star using the Stefan-Boltzmann law.">Le rayon de l'étoile est déjà connu dans de nombreux cas. Par exemple, il peut être estimé à partir de la luminosité et de la température de l'étoile en utilisant la loi de Stefan-Boltzmann.</string>
+    <string original="Enter a suitable star radius here">Saisis ici un rayon stellaire approprié</string>
+    <string original="Star radius">Rayon de l'étoile</string>
+    <string original="Using the transit-depth results from the transit method, the radius of the planet can now be estimated.">À partir des résultats de profondeur du transit obtenus par la méthode du transit, on peut maintenant estimer le rayon de la planète.</string>
+    <string original="This yields for the planet:">On obtient ainsi pour la planète :</string>
+    <string original="Planet radius">Rayon de la planète</string>
+    <string original="Planet size relative to star">Taille de la planète par rapport à l'étoile</string>
+    <string original="These are calculations for our model star and model planet. In reality the dimensions are much larger: Earth's radius is 6,371 kilometres, and the Sun's radius is another 109 times larger. In this radius ratio, the Earth is therefore about 0.92% of the Sun.">Il s'agit de calculs pour notre étoile et notre planète modèles. En réalité, les dimensions sont bien plus grandes : le rayon de la Terre est de 6 371 kilomètres et celui du Soleil est encore 109 fois plus grand. Dans ce rapport de rayons, la Terre représente donc environ 0,92 % du rayon du Soleil.</string>
+    <string original="Trigger Configuration">Configuration du déclenchement</string>
+    <string original="Place the selected sensor at the final measurement distance from the light source and determine the maximum signal. The same workflow is used for the smartphone light sensor, the TI SensorTag, and a solar cell on the Owon multimeter.">Place le capteur choisi à la distance finale de mesure par rapport à la source lumineuse et détermine le signal maximal. Le même déroulement est utilisé pour le capteur de lumière du smartphone, le TI SensorTag et une cellule solaire sur le multimètre Owon.</string>
+    <string original="These are the default values: below the lower one the time measurement is triggered and above the upper one it stops again. In this way the total transit duration is measured. The thresholds always refer to the normalized signal and not to a calibrated physical unit.">Ce sont les valeurs par défaut : en dessous de la valeur inférieure, la mesure du temps est déclenchée et au-dessus de la valeur supérieure, elle s'arrête à nouveau. De cette manière, on mesure la durée totale du transit. Les seuils se rapportent toujours au signal normalisé et non à une unité physique calibrée.</string>
+    <string original="Setup">Montage</string>
+    <string original="Use entered means (0 or 1)">Utiliser les moyennes saisies (0 ou 1)</string>
+    <string original="Dark/background mean">Moyenne sombre/fond</string>
+    <string original="Owon model (1 B35T, 2 W18B)">Modèle Owon (1 B35T, 2 W18B)</string>
+    <string original="Baseline mean">Moyenne hors transit</string>
+    <string original="Transit plateau mean">Moyenne du plateau du transit</string>
+    <string original="Distance ratio dp/ds">Rapport des distances dp/ds</string>
+    <string original="Complete events">Événements complets</string>
+    <string original="Lower normalized threshold">Seuil normalisé inférieur</string>
+    <string original="Upper normalized threshold">Seuil normalisé supérieur</string>
+    <string original="Normalized signal">Signal normalisé</string>
+    <string original="Enter settled local baseline and transit-plateau means from one event, with a measured background in the same signal units, then enable the reduction. Depth is (baseline-plateau)/(baseline-dark). Invalid denominators and depths outside 0 to 1 are unavailable. The radius assumes a uniform source, complete overlap and linear detector response.">Saisir les moyennes locales hors transit et du plateau d’un événement, avec le fond mesuré dans les mêmes unités, puis activer le calcul. Profondeur=(base-plateau)/(base-noir). Les dénominateurs invalides et profondeurs hors de 0 à 1 restent indisponibles. Le rayon suppose une source uniforme, un recouvrement complet et une réponse linéaire.</string>
+    <string original="Set the local baseline/background in the Planet Size view before timing. Use lower &lt; upper, both between plateau and baseline. Falling lower crossings start an event; rising upper crossings finish it. Initial partial dips are ignored. Means use available complete events (up to six) and onset intervals. These are threshold durations; sampling, integration and receive latency limit their interpretation. Thresholds must clear the noise: keep the lower threshold at least five baseline standard deviations (plus any drift) below 1, and the upper threshold as far above the plateau; otherwise noise crossings count as events.">Régler d’abord la base locale et le fond dans la vue Taille de la planète. Choisir seuil inférieur &lt; supérieur, tous deux entre plateau et base. Le franchissement descendant du seuil inférieur débute l’événement; le franchissement montant du supérieur le termine. Les baisses déjà commencées sont ignorées. Les moyennes utilisent les événements complets disponibles (six au plus) et leurs intervalles de début. Il s’agit de durées entre seuils, limitées par l’échantillonnage, l’intégration et la latence. Les seuils doivent rester hors du bruit : seuil inférieur au moins cinq écarts-types de la base (plus la dérive) sous 1, seuil supérieur aussi loin au-dessus du plateau ; sinon des franchissements dus au bruit comptent comme événements.</string>
+    <string original="Keep the lamp, detector and occulting track rigid. Measure source radius and both distances from the detector: Rp=Rs*(dp/ds)*sqrt(depth). Bracket each transit with nearby unobscured baseline measurements and measure background separately. Check clipping, source uniformity and detector linearity; keep solar-cell loading defined when using voltage.">Fixer rigidement la lampe, le détecteur et la trajectoire. Mesurer le rayon de la source et les deux distances au détecteur : Rp=Rs*(dp/ds)*sqrt(profondeur). Encadrer chaque transit de mesures proches sans occultation et mesurer le fond séparément. Vérifier saturation, uniformité et linéarité; définir la charge de la cellule pour les mesures de tension.</string>
+    <string original="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter.">Choisir le modèle réel avant toute interprétation. Les codes décimaux ou d’unité B35T inconnus donnent des lacunes. Le décodage W18B est provisoire et exige des essais avec des valeurs positives et négatives connues sur l’appareil réel.</string>
+  </translation>
+</translations>
+
+  <input>
+  <bluetooth name="BDM" mode="notification">
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="0" length="1">b35_c0</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="1" length="1">b35_c1</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="2" length="1">b35_c2</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="3" length="1">b35_c3</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="4" length="1">b35_c4</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="6" length="1">dec</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="9" length="1">unit</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt16LittleEndian" offset="4" length="2">18value</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" conversion="uInt8" offset="0" length="1">18bitmask</output>
+    <output char="0000FFF4-0000-1000-8000-00805F9B34FB" extra="time">tin</output>
+  </bluetooth>
+</input>
+
+    <analysis>
+  <formula formula="(44-[1_])*(1000*([2_]-48)+100*([3_]-48)+10*([4_]-48)+([5_]-48))*((1+sign([2_]-47.5))*(1+sign(57.5-[2_]))*(1+sign([3_]-47.5))*(1+sign(57.5-[3_]))*(1+sign([4_]-47.5))*(1+sign(57.5-[4_]))*(1+sign([5_]-47.5))*(1+sign(57.5-[5_])))/((1+sign([2_]-47.5))*(1+sign(57.5-[2_]))*(1+sign([3_]-47.5))*(1+sign(57.5-[3_]))*(1+sign([4_]-47.5))*(1+sign(57.5-[4_]))*(1+sign([5_]-47.5))*(1+sign(57.5-[5_])))">
+    <input clear="false" type="buffer">b35_c0</input>
+    <input clear="false" type="buffer">b35_c1</input>
+    <input clear="false" type="buffer">b35_c2</input>
+    <input clear="false" type="buffer">b35_c3</input>
+    <input clear="false" type="buffer">b35_c4</input>
+    <output clear="true">str</output>
+  </formula>
+  <formula formula="((1-sign(abs([1_]-48)))*1+(1-sign(abs([1_]-49)))*0.001+(1-sign(abs([1_]-50)))*0.01+(1-sign(abs([1_]-52)))*0.1)/((1-sign(abs([1_]-48)))+(1-sign(abs([1_]-49)))+(1-sign(abs([1_]-50)))+(1-sign(abs([1_]-52))))">
+    <input clear="false" type="buffer">dec</input>
+    <output clear="true">decfac</output>
+  </formula>
+  <formula formula="((1-sign(abs(floor([1_]/16)-0)))*1+(1-sign(abs(floor([1_]/16)-1)))*1000000.0+(1-sign(abs(floor([1_]/16)-2)))*1000.0+(1-sign(abs(floor([1_]/16)-4)))*0.001+(1-sign(abs(floor([1_]/16)-8)))*1e-06)/((1-sign(abs(floor([1_]/16)-0)))+(1-sign(abs(floor([1_]/16)-1)))+(1-sign(abs(floor([1_]/16)-2)))+(1-sign(abs(floor([1_]/16)-4)))+(1-sign(abs(floor([1_]/16)-8))))">
+    <input clear="false" type="buffer">unit</input>
+    <output clear="true">unitfac</output>
+  </formula>
+  <formula formula="[1_]*[2_]*[3_]">
+    <input clear="false" type="buffer">str</input>
+    <input clear="false" type="buffer">decfac</input>
+    <input clear="false" type="buffer">unitfac</input>
+    <output clear="true">b35_value</output>
+  </formula>
+  <formula formula="([1_]%32768)*(1-2*floor([1_]/32768))">
+    <input clear="false" type="buffer">18value</input>
+    <output clear="true">18signedvalue</output>
+  </formula>
+  <formula formula="10^(-([1_]%8))*(1+sign(5.5-[1_]%8))/(1+sign(5.5-[1_]%8))">
+    <input clear="false" type="buffer">18bitmask</input>
+    <output clear="true">18decfac</output>
+  </formula>
+  <formula formula="1000^(floor([1_]/8)%8-4)">
+    <input clear="false" type="buffer">18bitmask</input>
+    <output clear="true">18prefac</output>
+  </formula>
+  <formula formula="[1_]*[2_]*[3_]">
+    <input clear="false" type="buffer">18signedvalue</input>
+    <input clear="false" type="buffer">18decfac</input>
+    <input clear="false" type="buffer">18prefac</input>
+    <output clear="true">w18_value</output>
+  </formula>
+  <formula formula="[1_]*0/0">
+    <input clear="false" type="buffer">tin</input>
+    <output clear="true">meter_invalid</output>
+  </formula>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">meter_model</input>
+    <input clear="false" type="value" as="b">2</input>
+    <input clear="false" type="buffer" as="true">w18_value</input>
+    <input clear="false" type="buffer" as="false">meter_invalid</input>
+    <output clear="true">meter_candidate</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">meter_model</input>
+    <input clear="false" type="value" as="b">1</input>
+    <input clear="false" type="buffer" as="true">b35_value</input>
+    <input clear="false" type="buffer" as="false">meter_candidate</input>
+    <output clear="true">V</output>
+  </if>
+  <append>
+    <input clear="false" type="buffer">tin</input>
+    <output clear="true">meter_t</output>
+  </append>
+  <formula formula="([1_]%4096)*0.01*2^floor([1_]/4096)">
+    <input clear="false" type="buffer">RawInt</input>
+    <output clear="true">st_amplitude</output>
+  </formula>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">3</input>
+    <input clear="false" type="buffer" as="true">V</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">amp3</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">3</input>
+    <input clear="false" type="buffer" as="true">meter_t</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">t3</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">2</input>
+    <input clear="false" type="buffer" as="true">st_amplitude</input>
+    <input clear="false" type="buffer" as="false">amp3</input>
+    <output clear="true">amp23</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">2</input>
+    <input clear="false" type="buffer" as="true">st_t</input>
+    <input clear="false" type="buffer" as="false">t3</input>
+    <output clear="true">t23</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">1</input>
+    <input clear="false" type="buffer" as="true">phone_amplitude</input>
+    <input clear="false" type="buffer" as="false">amp23</input>
+    <output clear="true">amplitude</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">source</input>
+    <input clear="false" type="value" as="b">1</input>
+    <input clear="false" type="buffer" as="true">phone_t</input>
+    <input clear="false" type="buffer" as="false">t23</input>
+    <output clear="true">t</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">baseline</input>
+    <input clear="false" type="buffer">dark</input>
+    <output clear="true">depth_den</output>
+  </formula>
+  <formula formula="([1_]-[2])/([3]-[2])">
+    <input clear="false" type="buffer">amplitude</input>
+    <input clear="false" type="buffer">dark</input>
+    <input clear="false" type="buffer">baseline</input>
+    <output clear="true">signal_candidate</output>
+  </formula>
+  <formula formula="[1_]*0/0">
+    <input clear="false" type="buffer">amplitude</input>
+    <output clear="true">signal_invalid</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">depth_den</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">signal_candidate</input>
+    <input clear="false" type="buffer" as="false">signal_invalid</input>
+    <output clear="true">normalized</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">threshold_high</input>
+    <input clear="false" type="buffer">threshold_low</input>
+    <output clear="true">threshold_gap</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">threshold_gap</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">normalized</input>
+    <input clear="false" type="buffer" as="false">signal_invalid</input>
+    <output clear="true">norm_thresholded</output>
+  </if>
+  <match>
+    <input clear="false" type="buffer">t</input>
+    <input clear="false" type="buffer">norm_thresholded</input>
+    <output clear="true">timing_t</output>
+    <output clear="true">timing_signal</output>
+  </match>
+  <formula formula="([1]-[2])/([1]-[3])">
+    <input clear="false" type="buffer">baseline</input>
+    <input clear="false" type="buffer">plateau</input>
+    <input clear="false" type="buffer">dark</input>
+    <output clear="true">depth_candidate</output>
+  </formula>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">depth_candidate</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">depth_candidate</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">depth_nonnegative</output>
+  </if>
+  <if less="true" equal="true">
+    <input clear="false" type="buffer" as="a">depth_nonnegative</input>
+    <input clear="false" type="value" as="b">1</input>
+    <input clear="false" type="buffer" as="true">depth_nonnegative</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">depth_bounded</output>
+  </if>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">depth_den</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">depth_bounded</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">depth_guard</output>
+  </if>
+  <if equal="true">
+    <input clear="false" type="buffer" as="a">use_means</input>
+    <input clear="false" type="value" as="b">1</input>
+    <input clear="false" type="buffer" as="true">depth_guard</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">depth_enabled</output>
+  </if>
+  <formula formula="100*[1]">
+    <input clear="false" type="buffer">depth_enabled</input>
+    <output clear="true">transit_depth</output>
+  </formula>
+  <formula formula="[1]*[2]*sqrt([3])">
+    <input clear="false" type="buffer">R_star</input>
+    <input clear="false" type="buffer">distance_ratio</input>
+    <input clear="false" type="buffer">depth_enabled</input>
+    <output clear="true">R_planet</output>
+  </formula>
+  <formula formula="100*[1]*sqrt([2])">
+    <input clear="false" type="buffer">distance_ratio</input>
+    <input clear="false" type="buffer">depth_enabled</input>
+    <output clear="true">Quot_R</output>
+  </formula>
+  <max>
+    <input clear="false" type="buffer" as="y">amplitude</input>
+    <output clear="true" as="max">max_amplitude</output>
+  </max>
+  <min>
+    <input clear="false" type="buffer" as="y">amplitude</input>
+    <output clear="true" as="min">min_amplitude</output>
+  </min>
+  <max>
+    <input clear="false" type="buffer" as="y">t</input>
+    <output clear="true" as="max">max_t</output>
+  </max>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">timing_t</input>
+    <input clear="false" type="buffer" as="y">timing_signal</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on0</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on0</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off0</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off0</input>
+    <input clear="false" type="buffer">on0</input>
+    <output clear="true">duration_candidate0</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate0</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don0</output>
+  </if>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">off0</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on1</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on1</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off1</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off1</input>
+    <input clear="false" type="buffer">on1</input>
+    <output clear="true">duration_candidate1</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate1</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don1</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">on1</input>
+    <input clear="false" type="buffer">on0</input>
+    <output clear="true">period_candidate0</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">period_candidate0</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">period_candidate0</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">dt01</output>
+  </if>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">off1</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on2</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on2</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off2</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off2</input>
+    <input clear="false" type="buffer">on2</input>
+    <output clear="true">duration_candidate2</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate2</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don2</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">on2</input>
+    <input clear="false" type="buffer">on1</input>
+    <output clear="true">period_candidate1</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">period_candidate1</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">period_candidate1</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">dt12</output>
+  </if>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">off2</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on3</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on3</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off3</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off3</input>
+    <input clear="false" type="buffer">on3</input>
+    <output clear="true">duration_candidate3</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate3</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don3</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">on3</input>
+    <input clear="false" type="buffer">on2</input>
+    <output clear="true">period_candidate2</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">period_candidate2</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">period_candidate2</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">dt23</output>
+  </if>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">off3</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on4</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on4</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off4</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off4</input>
+    <input clear="false" type="buffer">on4</input>
+    <output clear="true">duration_candidate4</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate4</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don4</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">on4</input>
+    <input clear="false" type="buffer">on3</input>
+    <output clear="true">period_candidate3</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">period_candidate3</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">period_candidate3</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">dt34</output>
+  </if>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">off4</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">off4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="true">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_low</input>
+    <output clear="true" as="position">on5</output>
+  </threshold>
+  <rangefilter>
+    <input clear="false" type="buffer">timing_t</input>
+    <input clear="false" type="buffer" as="min">on5</input>
+    <input clear="false" type="buffer">timing_signal</input>
+    <output clear="true">search_t_candidate</output>
+    <output clear="true">search_a_candidate</output>
+  </rangefilter>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on5</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_t_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_t</output>
+  </if>
+  <if greater="true" equal="true">
+    <input clear="false" type="buffer" as="a">on5</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">search_a_candidate</input>
+    <input clear="false" type="empty" as="false" />
+    <output clear="true">search_a</output>
+  </if>
+  <threshold falling="false">
+    <input clear="false" type="buffer" as="x">search_t</input>
+    <input clear="false" type="buffer" as="y">search_a</input>
+    <input clear="false" type="buffer" as="threshold">threshold_high</input>
+    <output clear="true" as="position">off5</output>
+  </threshold>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">off5</input>
+    <input clear="false" type="buffer">on5</input>
+    <output clear="true">duration_candidate5</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">duration_candidate5</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">duration_candidate5</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">don5</output>
+  </if>
+  <formula formula="[1]-[2]">
+    <input clear="false" type="buffer">on5</input>
+    <input clear="false" type="buffer">on4</input>
+    <output clear="true">period_candidate4</output>
+  </formula>
+  <if greater="true">
+    <input clear="false" type="buffer" as="a">period_candidate4</input>
+    <input clear="false" type="value" as="b">0</input>
+    <input clear="false" type="buffer" as="true">period_candidate4</input>
+    <input clear="false" type="value" as="false">NaN</input>
+    <output clear="true">dt45</output>
+  </if>
+  <append>
+    <input clear="false" type="buffer">don0</input>
+    <input clear="false" type="buffer">don1</input>
+    <input clear="false" type="buffer">don2</input>
+    <input clear="false" type="buffer">don3</input>
+    <input clear="false" type="buffer">don4</input>
+    <input clear="false" type="buffer">don5</input>
+    <output clear="true">duration_list</output>
+  </append>
+  <append>
+    <input clear="false" type="buffer">dt01</input>
+    <input clear="false" type="buffer">dt12</input>
+    <input clear="false" type="buffer">dt23</input>
+    <input clear="false" type="buffer">dt34</input>
+    <input clear="false" type="buffer">dt45</input>
+    <output clear="true">period_list</output>
+  </append>
+  <match>
+    <input clear="false" type="buffer">duration_list</input>
+    <output clear="true">valid_durations</output>
+  </match>
+  <count>
+    <input clear="false" type="buffer" as="buffer">valid_durations</input>
+    <output clear="true" as="count">complete_count</output>
+  </count>
+  <average>
+    <input clear="false" type="buffer" as="buffer">duration_list</input>
+    <output clear="true" as="average">avg_transit_time</output>
+  </average>
+  <average>
+    <input clear="false" type="buffer" as="buffer">period_list</input>
+    <output clear="true" as="average">avg_year_duration</output>
+  </average>
+</analysis>
+
+  <views>
+  <view label="Relative Signal">
+    <edit label="Owon model (1 B35T, 2 W18B)" default="1" decimal="false" signed="true" min="1" max="2">
+      <output>meter_model</output>
+    </edit>
+    <graph label="Signal-time diagram" labelX="t" labelY="Signal" unitX="s" unitY="a.u." partialUpdate="false">
+      <input axis="x">t</input>
+      <input axis="y">amplitude</input>
+    </graph>
+    <graph label="Normalized signal" labelX="t" labelY="(S-D)/(S0-D)" unitX="s" unitY="" partialUpdate="false">
+      <input axis="x">t</input>
+      <input axis="y">normalized</input>
+    </graph>
+    <value label="Maximum signal (without transit)" precision="3">
+      <input>max_amplitude</input>
+    </value>
+    <value label="Minimum signal (during transit)" precision="3">
+      <input>min_amplitude</input>
+    </value>
+    <value label="Measuring duration" precision="1" unit="s">
+      <input>max_t</input>
+    </value>
+    <value label="Complete events" precision="0">
+      <input>complete_count</input>
+    </value>
+    <value label="⌀ Transit duration" precision="3" unit="s">
+      <input>avg_transit_time</input>
+    </value>
+    <value label="⌀ Duration of one year" precision="3" unit="s">
+      <input>avg_year_duration</input>
+    </value>
+  </view>
+  <view label="Planet Size">
+    <edit label="Use entered means (0 or 1)" default="0" decimal="false" signed="true" min="0" max="1">
+      <output>use_means</output>
+    </edit>
+    <edit label="Dark/background mean" default="0" decimal="true" signed="true" unit="a.u.">
+      <output>dark</output>
+    </edit>
+    <edit label="Baseline mean" default="0" decimal="true" signed="true" unit="a.u.">
+      <output>baseline</output>
+    </edit>
+    <edit label="Transit plateau mean" default="0" decimal="true" signed="true" unit="a.u.">
+      <output>plateau</output>
+    </edit>
+    <info label="The star radius is already known in many cases. For example, it can be approximated from the luminosity and temperature of the star using the Stefan-Boltzmann law." />
+    <info label="Enter a suitable star radius here" />
+    <edit label="Star radius" default="1" decimal="true" signed="true" unit="cm" min="1e-06">
+      <output>R_star</output>
+    </edit>
+    <edit label="Distance ratio dp/ds" default="1" decimal="true" signed="true" min="1e-06" max="1">
+      <output>distance_ratio</output>
+    </edit>
+    <info label="Using the transit-depth results from the transit method, the radius of the planet can now be estimated." />
+    <value label="Transit depth" precision="3" unit="%">
+      <input>transit_depth</input>
+    </value>
+    <info label="This yields for the planet:" />
+    <value label="Planet radius" precision="3" unit="cm">
+      <input>R_planet</input>
+    </value>
+    <value label="Planet size relative to star" precision="3" unit="%">
+      <input>Quot_R</input>
+    </value>
+    <info label="Enter settled local baseline and transit-plateau means from one event, with a measured background in the same signal units, then enable the reduction. Depth is (baseline-plateau)/(baseline-dark). Invalid denominators and depths outside 0 to 1 are unavailable. The radius assumes a uniform source, complete overlap and linear detector response." />
+    <info label="These are calculations for our model star and model planet. In reality the dimensions are much larger: Earth's radius is 6,371 kilometres, and the Sun's radius is another 109 times larger. In this radius ratio, the Earth is therefore about 0.92% of the Sun." />
+  </view>
+  <view label="Trigger Configuration">
+    <info label="Place the selected sensor at the final measurement distance from the light source and determine the maximum signal. The same workflow is used for the smartphone light sensor, the TI SensorTag, and a solar cell on the Owon multimeter." />
+    <info label="These are the default values: below the lower one the time measurement is triggered and above the upper one it stops again. In this way the total transit duration is measured. The thresholds always refer to the normalized signal and not to a calibrated physical unit." />
+    <edit label="Lower normalized threshold" default="0.98" decimal="true" signed="true" min="0" max="1">
+      <output>threshold_low</output>
+    </edit>
+    <edit label="Upper normalized threshold" default="0.99" decimal="true" signed="true" min="0" max="1">
+      <output>threshold_high</output>
+    </edit>
+    <info label="Set the local baseline/background in the Planet Size view before timing. Use lower &lt; upper, both between plateau and baseline. Falling lower crossings start an event; rising upper crossings finish it. Initial partial dips are ignored. Means use available complete events (up to six) and onset intervals. These are threshold durations; sampling, integration and receive latency limit their interpretation. Thresholds must clear the noise: keep the lower threshold at least five baseline standard deviations (plus any drift) below 1, and the upper threshold as far above the plateau; otherwise noise crossings count as events." />
+  </view>
+  <view label="Transit Duration">
+    <info label="Measures the total transit duration, i.e. the time between the beginning and end of the dimming of the star by the transit of the planet. The measured value is the time between the two thresholds." />
+    <value label="First transit" precision="3" unit="s">
+      <input>don0</input>
+    </value>
+    <value label="Second transit" precision="3" unit="s">
+      <input>don1</input>
+    </value>
+    <value label="Third transit" precision="3" unit="s">
+      <input>don2</input>
+    </value>
+    <value label="Fourth transit" precision="3" unit="s">
+      <input>don3</input>
+    </value>
+    <value label="Fifth transit" precision="3" unit="s">
+      <input>don4</input>
+    </value>
+    <value label="Sixth transit" precision="3" unit="s">
+      <input>don5</input>
+    </value>
+    <value label="⌀ Transit duration" precision="3" unit="s">
+      <input>avg_transit_time</input>
+    </value>
+    <info label="Note: The ⌀ transit duration uses all complete transits measured so far (up to six). A transit already under way at the start is neglected, because especially in the case of hidden measurement it is not known whether the planet is already in front of the star when the measurement begins." />
+  </view>
+  <view label="Orbital Period">
+    <info label="Measures the time between two transits and calculates the ⌀ duration of one year on the planet." />
+    <value label="Year 1" precision="3" unit="s">
+      <input>dt01</input>
+    </value>
+    <value label="Year 2" precision="3" unit="s">
+      <input>dt12</input>
+    </value>
+    <value label="Year 3" precision="3" unit="s">
+      <input>dt23</input>
+    </value>
+    <value label="Year 4" precision="3" unit="s">
+      <input>dt34</input>
+    </value>
+    <value label="Year 5" precision="3" unit="s">
+      <input>dt45</input>
+    </value>
+    <value label="⌀ Duration of one year" precision="3" unit="s">
+      <input>avg_year_duration</input>
+    </value>
+    <info label="Note: The ⌀ duration of one year on the planet uses all years measured so far (up to five)." />
+  </view>
+  <view label="Setup">
+    <info label="Keep the lamp, detector and occulting track rigid. Measure source radius and both distances from the detector: Rp=Rs*(dp/ds)*sqrt(depth). Bracket each transit with nearby unobscured baseline measurements and measure background separately. Check clipping, source uniformity and detector linearity; keep solar-cell loading defined when using voltage." />
+    <info label="Choose the actual meter model before interpreting a trace. Unknown B35T decimal or unit codes produce gaps. W18B decoding is provisional and needs known positive and negative packet tests on the actual meter." />
+  </view>
+</views>
+
+  <export>
+  <set name="Raw">
+    <data name="t (s)">t</data>
+    <data name="Relative Signal (a.u.)">amplitude</data>
+    <data name="Normalized signal">normalized</data>
+  </set>
+  <set name="Owon Raw">
+    <data name="t (s)">meter_t</data>
+    <data name="Signal (base unit)">V</data>
+    <data name="B35T numeric field">str</data>
+    <data name="B35T decimal code (ASCII)">dec</data>
+    <data name="B35T unit code">unit</data>
+    <data name="B35T byte 0">b35_c0</data>
+    <data name="B35T byte 1">b35_c1</data>
+    <data name="B35T byte 2">b35_c2</data>
+    <data name="B35T byte 3">b35_c3</data>
+    <data name="B35T byte 4">b35_c4</data>
+    <data name="W18B word">18value</data>
+    <data name="W18B bitmask">18bitmask</data>
+  </set>
+  <set name="Timing">
+    <data name="On 0 (s)">on0</data>
+    <data name="On 1 (s)">on1</data>
+    <data name="On 2 (s)">on2</data>
+    <data name="On 3 (s)">on3</data>
+    <data name="On 4 (s)">on4</data>
+    <data name="On 5 (s)">on5</data>
+    <data name="Off 0 (s)">off0</data>
+    <data name="Off 1 (s)">off1</data>
+    <data name="Off 2 (s)">off2</data>
+    <data name="Off 3 (s)">off3</data>
+    <data name="Off 4 (s)">off4</data>
+    <data name="Off 5 (s)">off5</data>
+  </set>
+  <set name="Reduction settings">
+    <data name="Source">source</data>
+    <data name="Meter model">meter_model</data>
+    <data name="Background">dark</data>
+    <data name="Baseline">baseline</data>
+    <data name="Plateau">plateau</data>
+    <data name="Use entered means (0 or 1)">use_means</data>
+    <data name="Star radius (cm)">R_star</data>
+    <data name="Distance ratio dp/ds">distance_ratio</data>
+    <data name="Lower normalized threshold">threshold_low</data>
+    <data name="Upper normalized threshold">threshold_high</data>
+    <data name="Local transit depth (%)">transit_depth</data>
+    <data name="Planet radius (cm)">R_planet</data>
+    <data name="Complete events">complete_count</data>
+    <data name="Mean threshold duration (s)">avg_transit_time</data>
+    <data name="Mean onset period (s)">avg_year_duration</data>
+  </set>
+</export>
+</phyphox>

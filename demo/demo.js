@@ -1,15 +1,15 @@
+// Example chart, playback and byte frame for the seven Arduino experiments.
+// app.js chooses the mode; text comes from i18n.js.
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-const EXPERIMENT_BASE_URL = "https://github.com/sebastianspicker/curious-signals-phyphox/blob/main/experiments/";
 const FIXTURE_SECONDS_PER_POINT = 0.2;
 const FRAME_FIELDS = 5;
+const DASHES = ["", "11 5", "3 5", "14 4 3 4"];
 
-const state = { modeId: 5, visiblePoints: 121, running: false, timer: null };
-const modeList = document.querySelector("#mode-list");
+const state = { modeId: 5, visiblePoints: pointCount, running: false, timer: null, status: "stReady" };
 const readouts = document.querySelector("#readouts");
 const chart = document.querySelector("#chart");
 const toggleButton = document.querySelector("#toggle-stream");
 const resetButton = document.querySelector("#reset-fixture");
-
 const streamStatus = document.querySelector("#stream-status");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -27,169 +27,108 @@ function createSvgElement(tagName, attributes = {}, content) {
   return element;
 }
 
-function currentMode() {
-  return modes.find((item) => item.id === state.modeId);
+function currentMode() { return modes.find((item) => item.id === state.modeId); }
+function penColor(mode, seriesIndex) { return `var(--pen-${mode.pens.at(seriesIndex)})`; }
+function seriesName(mode, seriesIndex) { return copy[lang].modes[mode.id]?.series?.at(seriesIndex) ?? mode.series.at(seriesIndex); }
+function modeTitle(mode) { const entry = catalog.find((item) => item.mode === mode.id); return entry.title[lang] ?? entry.title.en; }
+function fixtureSeconds(points) { return number((points - 1) * FIXTURE_SECONDS_PER_POINT, 1); }
+// Series differ by dash pattern as well as colour. Set through the style object, so a
+// Content-Security-Policy without 'unsafe-inline' does not remove the traces.
+function paintStroke(element, mode, seriesIndex) {
+  element.style.stroke = penColor(mode, seriesIndex);
+  element.style.strokeDasharray = DASHES[seriesIndex] || "none";
+  return element;
 }
 
-function penColor(mode, seriesIndex) {
-  return `var(--pen-${mode.pens.at(seriesIndex)})`;
+function filled(element, color) {
+  element.style.fill = color;
+  return element;
 }
 
-function setSeriesColor(element, color) {
-  element.style.setProperty("--series-color", color);
-}
-
-function fixtureSeconds(points) {
-  return ((points - 1) * FIXTURE_SECONDS_PER_POINT).toFixed(1);
-}
-
-function renderModes() {
-  const items = [];
-  for (const mode of modes) {
-    if (mode.id === 9) {
-      // Make the jump from 6 to 9 legible instead of looking like a missing button.
-      const gap = createElement("p", { class: "mode-gap" });
-      gap.append(createElement("span", { "aria-hidden": "true" }, "7·8"), createElement("span", {}, "Modes 7 and 8 are reserved"));
-      items.push(gap);
-    }
-    const button = createElement("button", {
-      class: "mode-button", type: "button", "data-mode": mode.id, "aria-pressed": mode.id === state.modeId,
-    });
-    button.append(
-      createElement("span", { class: "mode-number" }, mode.id),
-      createElement("span", { class: "mode-name" }, mode.name),
-      createElement("span", { class: "mode-sensor" }, mode.sensor),
-    );
-    items.push(button);
-  }
-  modeList.replaceChildren(...items);
+function swatch(mode, seriesIndex) {
+  const svg = createSvgElement("svg", { viewBox: "0 0 34 6", class: "swatch", "aria-hidden": "true" });
+  svg.append(paintStroke(createSvgElement("line", { x1: 0, x2: 34, y1: 3, y2: 3 }), mode, seriesIndex));
+  return svg;
 }
 
 function renderReadouts(mode) {
   const index = Math.max(0, state.visiblePoints - 1);
-  const items = mode.series.map((series, seriesIndex) => {
-    const value = fixtures.get(mode.id).series.at(seriesIndex).at(index).toFixed(precisionFor(mode));
-    const readout = createElement("div", { class: "readout" });
-    setSeriesColor(readout, penColor(mode, seriesIndex));
+  const items = mode.series.map((_, seriesIndex) => {
+    const value = number(fixtures.get(mode.id).series.at(seriesIndex).at(index), precisionFor(mode));
+    const item = createElement("div", { class: "readout" });
     const label = createElement("span", { class: "readout-label", id: `readout-label-${seriesIndex}` });
-    label.append(createElement("span", { class: "pen-swatch", "aria-hidden": "true" }), document.createTextNode(series));
+    label.append(swatch(mode, seriesIndex), document.createTextNode(seriesName(mode, seriesIndex)));
     const output = createElement("output", { "aria-live": "off", "aria-labelledby": `readout-label-${seriesIndex}` }, value);
-    output.append(createElement("span", { class: "unit" }, ` ${modeUnit(mode, seriesIndex)}`));
-    readout.append(label, output);
-    return readout;
+    output.append(createElement("span", { class: "unit" }, `\u00a0${modeUnit(mode, seriesIndex)}`));
+    item.append(label, output);
+    return item;
   });
   readouts.replaceChildren(...items);
-  readouts.dataset.count = items.length;
-  document.querySelector("#readout-time").textContent = `At the pen · t = ${fixtureSeconds(state.visiblePoints)} s`;
+  document.querySelector("#readout-time").textContent = t("readoutTime", { t: fixtureSeconds(state.visiblePoints) });
 }
 
-function chartSeriesRange(mode, seriesIndex) {
-  return fixtures.get(mode.id).ranges.at(seriesIndex);
+function seriesRange(mode, seriesIndex) {
+  const values = fixtures.get(mode.id).series.at(seriesIndex);
+  const shown = (value) => number(value, precisionFor(mode));
+  return `${seriesName(mode, seriesIndex)} ${shown(Math.min(...values))} – ${shown(Math.max(...values))} ${modeUnit(mode, seriesIndex)}`;
 }
 
 function chartSize() {
   // Draw in real pixels so axis text stays legible on a phone instead of shrinking with a fixed viewBox.
   const box = chart.getBoundingClientRect();
-  return { width: Math.round(box.width) || 920, height: Math.round(box.height) || 340 };
-}
-
-function gridLines(width, height, margin) {
-  // Millimetre paper: five minor divisions per labelled division.
-  const plotWidth = width - margin.left - margin.right;
-  const plotHeight = height - margin.top - margin.bottom;
-  const grid = [];
-  for (let i = 0; i <= 30; i += 1) {
-    const x = margin.left + (plotWidth * i) / 30;
-    grid.push(createSvgElement("line", {
-      class: i % 5 === 0 ? "grid-line grid-line--major" : "grid-line", x1: x, y1: margin.top, x2: x, y2: height - margin.bottom,
-    }));
-  }
-  for (let i = 0; i <= 20; i += 1) {
-    const y = margin.top + (plotHeight * i) / 20;
-    grid.push(createSvgElement("line", {
-      class: i % 5 === 0 ? "grid-line grid-line--major" : "grid-line", x1: margin.left, y1: y, x2: width - margin.right, y2: y,
-    }));
-  }
-  return grid;
+  return { width: Math.round(box.width) || 720, height: Math.round(box.height) || 280 };
 }
 
 function renderChart(mode) {
   const { width, height } = chartSize();
   const dualAxis = mode.id === 5;
-  const margin = { left: 54, right: dualAxis ? 46 : 18, top: 14, bottom: 30 };
+  const margin = { left: 52, right: dualAxis ? 48 : 16, top: 24, bottom: 28 };
   const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
-  const [min, max] = chartSeriesRange(mode, 0);
+  const axes = fixtures.get(mode.id).axes;
   chart.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
+  const grid = [];
   const labels = [];
   for (let i = 0; i <= 6; i += 1) {
     const x = margin.left + (plotWidth * i) / 6;
-    labels.push(createSvgElement("text", {
-      class: "axis-label", x: x, y: height - 10, "text-anchor": "middle",
-    }, `${(i * 4).toFixed(0)}s`));
+    grid.push(createSvgElement("line", { class: "grid-line", x1: x, y1: margin.top, x2: x, y2: height - margin.bottom }));
+    labels.push(createSvgElement("text", { class: "axis-label", x, y: height - 8, "text-anchor": "middle" }, `${number((FIXTURE_SECONDS_PER_POINT * (pointCount - 1) * i) / 6, 0)}${i === 6 ? "\u00a0s" : ""}`));
   }
   for (let i = 0; i <= 4; i += 1) {
     const y = margin.top + (plotHeight * i) / 4;
-    const value = max - ((max - min) * i) / 4;
-    labels.push(createSvgElement("text", {
-      class: "axis-label", x: margin.left - 8, y: y + 4, "text-anchor": "end",
-    }, value.toFixed(precisionFor(mode))));
-    if (dualAxis) {
-      const [rightMin, rightMax] = chartSeriesRange(mode, 1);
-      const rightValue = rightMax - ((rightMax - rightMin) * i) / 4;
-      labels.push(createSvgElement("text", {
-        class: "axis-label", style: `fill: ${penColor(mode, 1)}`, x: width - margin.right + 8, y: y + 4, "text-anchor": "start",
-      }, rightValue.toFixed(1)));
-    }
+    grid.push(createSvgElement("line", { class: "grid-line", x1: margin.left, y1: y, x2: width - margin.right, y2: y }));
+    const tick = (axis) => number(axis.max - axis.step * i, axis.digits);
+    const left = createSvgElement("text", { class: "axis-label", x: margin.left - 8, y: y + 4, "text-anchor": "end" }, tick(axes.at(0)));
+    labels.push(dualAxis ? filled(left, penColor(mode, 0)) : left);
+    if (dualAxis) labels.push(filled(createSvgElement("text", { class: "axis-label", x: width - margin.right + 8, y: y + 4, "text-anchor": "start" }, tick(axes.at(1))), penColor(mode, 1)));
   }
+  const leftUnit = createSvgElement("text", { class: "axis-label", x: 0, y: 13 }, modeUnit(mode, 0));
+  labels.push(dualAxis ? filled(leftUnit, penColor(mode, 0)) : leftUnit);
+  if (dualAxis) labels.push(filled(createSvgElement("text", { class: "axis-label", x: width, y: 13, "text-anchor": "end" }, modeUnit(mode, 1)), penColor(mode, 1)));
 
   const heads = [];
   const lines = mode.series.map((_, seriesIndex) => {
-    const [seriesMin, seriesMax] = chartSeriesRange(mode, seriesIndex);
+    const axis = axes.at(seriesIndex);
     const coordinates = Array.from({ length: state.visiblePoints }, (__, pointIndex) => {
       const x = margin.left + (plotWidth * pointIndex) / (pointCount - 1);
       const value = fixtures.get(mode.id).series.at(seriesIndex).at(pointIndex);
-      const y = margin.top + plotHeight - ((value - seriesMin) / (seriesMax - seriesMin)) * plotHeight;
-      return [x, y];
+      return [x, margin.top + plotHeight - ((value - axis.min) / (axis.max - axis.min)) * plotHeight];
     });
     const [headX, headY] = coordinates.at(-1);
-    heads.push(createSvgElement("circle", {
-      class: "pen-head", cx: headX.toFixed(2), cy: headY.toFixed(2), r: 3.5, style: `stroke: ${penColor(mode, seriesIndex)}`,
-    }));
-    return createSvgElement("polyline", {
-      class: "series-line",
-      style: `stroke: ${penColor(mode, seriesIndex)}`,
-      points: coordinates.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" "),
-    });
+    heads.push(filled(createSvgElement("circle", { cx: headX.toFixed(2), cy: headY.toFixed(2), r: 4.5 }), penColor(mode, seriesIndex)));
+    return paintStroke(createSvgElement("polyline", {
+      class: "series-line", points: coordinates.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(" "),
+    }), mode, seriesIndex);
   });
-  if (state.visiblePoints < pointCount) {
-    const x = margin.left + (plotWidth * (state.visiblePoints - 1)) / (pointCount - 1);
-    heads.unshift(createSvgElement("line", { class: "playhead", x1: x, y1: margin.top, x2: x, y2: height - margin.bottom }));
-  }
 
-  document.querySelector("#chart-grid").replaceChildren(...gridLines(width, height, margin));
+  document.querySelector("#chart-grid").replaceChildren(...grid);
+  document.querySelector("#chart-watermark").replaceChildren(createSvgElement("text", { class: "watermark", x: width / 2, y: 13, "text-anchor": "middle" }, t("watermark")));
   document.querySelector("#chart-lines").replaceChildren(...lines);
   document.querySelector("#chart-pens").replaceChildren(...heads);
   document.querySelector("#chart-labels").replaceChildren(...labels);
-  document.querySelector("#chart-label").textContent = mode.name;
-  document.querySelector("#chart-progress").textContent = `${fixtureSeconds(state.visiblePoints)} s trace`;
-  document.querySelector("#chart-title").textContent = `Example ${mode.name.toLowerCase()} traces`;
-  document.querySelector("#chart-description").textContent = `A deterministic line chart that previews the structure of mode ${mode.id} measurements. It is not recorded sensor data.`;
-  renderLegend(mode);
-}
-
-function renderLegend(mode) {
-  const legendItems = mode.series.map((series, seriesIndex) => {
-    const item = createElement("span", { class: "legend-item" });
-    setSeriesColor(item, penColor(mode, seriesIndex));
-    item.append(
-      createElement("span", { class: "pen-swatch", "aria-hidden": "true" }),
-      document.createTextNode(`${series} · ${modeUnit(mode, seriesIndex)}`),
-    );
-    return item;
-  });
-  document.querySelector("#legend").replaceChildren(...legendItems);
+  document.querySelector("#chart-title").textContent = t("chartTitle", { name: modeTitle(mode) });
+  document.querySelector("#chart-description").textContent = t("chartDesc", { series: mode.series.map((_, i) => seriesRange(mode, i)).join("; ") });
 }
 
 function wireValue(mode, shown) {
@@ -201,126 +140,85 @@ function renderFrame(mode) {
   // Encode the current sample exactly as the firmware lays out a notification.
   const index = Math.max(0, state.visiblePoints - 1);
   const frame = new DataView(new ArrayBuffer(FRAME_FIELDS * 4));
-  const scale = mode.wire.scale;
-  const fields = [{ channel: "CH1", meaning: "device time", unit: "s", value: index * FIXTURE_SECONDS_PER_POINT, precision: 2, color: "var(--ink)" }];
+  const fields = [{ meaning: t("deviceTime"), unit: "s", value: index * FIXTURE_SECONDS_PER_POINT, precision: 2 }];
   for (let slot = 0; slot < FRAME_FIELDS - 1; slot += 1) {
-    const available = slot < mode.series.length;
-    fields.push(available ? {
-      channel: `CH${slot + 2}`,
-      meaning: mode.series.at(slot),
+    fields.push(slot < mode.series.length ? {
+      meaning: seriesName(mode, slot),
       unit: wireUnit(mode, slot),
       value: wireValue(mode, fixtures.get(mode.id).series.at(slot).at(index)),
-      precision: mode.wire.integer ? 0 : precisionFor(mode) + (scale === 1 ? 0 : 1),
-      color: penColor(mode, slot),
-    } : { channel: `CH${slot + 2}`, meaning: "not available", value: Number.NaN });
+      precision: mode.wire.integer ? 0 : precisionFor(mode) + (mode.wire.scale === 1 ? 0 : 1),
+    } : { meaning: t("unused"), value: Number.NaN });
   }
-
   const items = fields.map((field, fieldIndex) => {
     const offset = fieldIndex * 4;
     frame.setFloat32(offset, field.value, true);
     const decoded = frame.getFloat32(offset, true);
-    const item = createElement("li", { class: "frame-field" });
-    if (Number.isNaN(decoded)) item.setAttribute("data-empty", "");
-    else setSeriesColor(item, field.color);
-    const meta = createElement("div", { class: "field-meta" });
-    meta.append(
-      createElement("span", { class: "field-channel" }, field.channel),
-      createElement("span", { class: "label" }, `bytes ${offset}–${offset + 3}`),
+    const item = createElement("li", Number.isNaN(decoded) ? { "data-empty": "" } : {});
+    const bytes = createElement("code", { class: "bytes" });
+    for (let byte = 0; byte < 4; byte += 1) bytes.append(createElement("span", {}, frame.getUint8(offset + byte).toString(16).padStart(2, "0")));
+    item.append(
+      createElement("strong", {}, t("channel", { n: fieldIndex + 1 })),
+      createElement("span", { class: "byte-range" }, t("bytes", { a: offset, b: offset + 3 })),
+      bytes,
+      createElement("span", { class: "frame-value" }, Number.isNaN(decoded) ? "NaN" : `${number(decoded, field.precision)}\u00a0${field.unit}`),
+      createElement("span", { class: "frame-meaning" }, field.meaning),
     );
-    const bytes = createElement("code", { class: "frame-bytes" });
-    for (let byte = 0; byte < 4; byte += 1) {
-      bytes.append(createElement("span", {}, frame.getUint8(offset + byte).toString(16).padStart(2, "0")));
-    }
-    const value = Number.isNaN(decoded) ? "NaN" : `${decoded.toFixed(field.precision)} ${field.unit}`;
-    item.append(meta, bytes, createElement("span", { class: "field-value" }, value), createElement("span", { class: "field-meaning" }, field.meaning));
     return item;
   });
   document.querySelector("#frame-fields").replaceChildren(...items);
-  document.querySelector("#frame-summary").textContent = `Sample ${index + 1} of ${pointCount} · little-endian float32`;
-  document.querySelector("#frame-note").textContent = mode.wire.note;
+  document.querySelector("#frame-summary").textContent = t("techNow", { name: modeTitle(mode), mode: mode.id, n: index + 1, total: pointCount });
 }
 
 function renderWorkspace() {
   const mode = currentMode();
-  document.querySelector("#experiment-title").textContent = mode.name;
-  document.querySelector("#experiment-description").textContent = mode.description;
-  document.querySelector("#mode-kicker").textContent = `Mode ${mode.id}`;
-  document.querySelector("#mode-sensor").textContent = mode.sensor;
-  for (const button of modeList.querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", Number(button.dataset.mode) === state.modeId);
-  }
   renderReadouts(mode);
   renderChart(mode);
   renderFrame(mode);
-  const link = document.querySelector("#experiment-link");
-  link.href = EXPERIMENT_BASE_URL + mode.experiment;
-  link.textContent = mode.experiment;
-  document.querySelector("#experiment-mode").textContent = mode.id;
+  toggleButton.textContent = t(state.running ? "pause" : "start");
+  if (streamStatus.textContent !== t(state.status)) streamStatus.textContent = t(state.status);
 }
 
-function stopStream(message) {
+function stopStream(status) {
   window.clearInterval(state.timer);
   state.timer = null;
   state.running = false;
-  streamStatus.dataset.state = "idle";
-  if (message) streamStatus.textContent = message;
-  renderToggleButton("m8 5 11 7-11 7V5Z", "Start example stream");
+  state.status = status;
+  renderWorkspace();
 }
 
-function renderToggleButton(path, label) {
-  const icon = createSvgElement("svg", { "aria-hidden": "true", viewBox: "0 0 24 24" });
-  icon.append(createSvgElement("path", { d: path }));
-  toggleButton.replaceChildren(icon, document.createTextNode(label));
+function showMode(modeId) {
+  state.modeId = modeId;
+  state.visiblePoints = pointCount;
+  stopStream("stReady");
 }
 
 function startStream() {
-  if (state.visiblePoints >= pointCount) state.visiblePoints = 1;
   if (reducedMotion.matches) {
     state.visiblePoints = pointCount;
-    renderWorkspace();
-    streamStatus.textContent = "Example stream complete. Full trace shown with reduced motion.";
+    stopStream("stReduced");
     return;
   }
+  if (state.visiblePoints >= pointCount) state.visiblePoints = 1;
   state.running = true;
-  streamStatus.dataset.state = "running";
-  streamStatus.textContent = "Example stream started.";
+  state.status = "stRunning";
   renderWorkspace();
-  renderToggleButton("M7 5h4v14H7zM13 5h4v14h-4z", "Pause example stream");
   state.timer = window.setInterval(() => {
     state.visiblePoints += 1;
-    renderWorkspace();
-    if (state.visiblePoints >= pointCount) stopStream("Example stream complete. Full trace shown.");
+    if (state.visiblePoints >= pointCount) stopStream("stDone");
+    else renderWorkspace();
   }, 90);
 }
 
-modeList.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-mode]");
-  if (!button) return;
-  stopStream();
-  state.modeId = Number(button.dataset.mode);
-  state.visiblePoints = pointCount;
-  renderWorkspace();
-  streamStatus.textContent = `${currentMode().name} example trace ready.`;
-});
-
-toggleButton.addEventListener("click", () => state.running ? stopStream("Example stream paused.") : startStream());
-resetButton.addEventListener("click", () => { stopStream("Example trace reset. Full trace shown."); state.visiblePoints = pointCount; renderWorkspace(); });
-
+toggleButton.addEventListener("click", () => (state.running ? stopStream("stPaused") : startStream()));
+resetButton.addEventListener("click", () => { state.visiblePoints = pointCount; stopStream("stReady"); });
 reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches && state.running) {
-    stopStream("Example stream complete. Full trace shown with reduced motion.");
-    state.visiblePoints = pointCount;
-    renderWorkspace();
-  }
+  if (reducedMotion.matches && state.running) { state.visiblePoints = pointCount; stopStream("stReduced"); }
 });
 
 let chartWidth = 0;
 new ResizeObserver(([entry]) => {
   const width = Math.round(entry.contentRect.width);
   if (width === chartWidth) return;
-  chartWidth = width;
-  renderChart(currentMode());
+  chartWidth = width; // 0 while hidden, so the chart is drawn again when it is shown.
+  if (width) renderChart(currentMode());
 }).observe(chart);
-
-renderModes();
-renderWorkspace();

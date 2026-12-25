@@ -59,6 +59,8 @@ def load_toolchain(path: Path) -> Toolchain:
 
 
 def _run(arguments: list[str], *, capture: bool = False) -> str:
+    if shutil.which("arduino-cli") is None:
+        raise ToolError("arduino-cli not found. Install it first (see README.md).")
     try:
         result = subprocess.run(
             ["arduino-cli", *arguments],
@@ -67,7 +69,8 @@ def _run(arguments: list[str], *, capture: bool = False) -> str:
             check=True,
         )
     except (OSError, subprocess.CalledProcessError) as error:
-        raise ToolError(f"arduino-cli {' '.join(arguments)} failed: {error}") from error
+        detail = (getattr(error, "stderr", None) or "").strip() or error
+        raise ToolError(f"arduino-cli {' '.join(arguments)} failed: {detail}") from error
     return result.stdout if capture else ""
 
 
@@ -137,7 +140,5 @@ def provision(toolchain: Path) -> None:
 
 def compile_sketch(toolchain: Path, sketch_dir: Path) -> None:
     manifest = load_toolchain(toolchain)
-    if shutil.which("arduino-cli") is None:
-        raise ToolError("arduino-cli not found. Install it first (see README.md).")
     _verified(toolchain)
     _run(["compile", "--fqbn", manifest.fqbn, str(sketch_dir)])
